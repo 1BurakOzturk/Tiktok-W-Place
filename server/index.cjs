@@ -3,7 +3,7 @@ const fs=require('node:fs/promises');
 const path=require('node:path');
 const {Game}=require('./game.cjs');
 const root=path.resolve(__dirname,'..');
-const publicFiles=new Set(['index.html','style.css','app.js','commands.js','locales.js','design/birlikte-demo.html','admin.html','admin.js','support.html','support.js']);
+const publicFiles=new Set(['index.html','style.css','app.js','commands.js','locales.js','design/birlikte-demo.html','admin.html','admin.js','support.html','support.js','overlay.html','overlay.js','overlay.css','pixel-art.js']);
 function createServer(game,adminOptions){
  const handleAdmin=require('./admin.cjs').adminHandler(game,adminOptions);
  const handleRequests=require('./requests.cjs').requestHandler(game);

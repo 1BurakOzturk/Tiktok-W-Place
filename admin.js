@@ -21,6 +21,7 @@ function render(){
  const connection=document.createElement('p');
  const status=session.state.status;const statusKey=status==='connected'?'connected':status==='connecting'?'connecting':status==='reconnecting'?'reconnecting':status==='error'?'connectionError':status==='disconnected'?'disconnected':'connectionOff';
  connection.textContent=t(statusKey);root.prepend(connection);
+ const overlay=document.createElement('a');overlay.className='secondary';overlay.href=channelBase+'/overlay.html?lang='+lang;overlay.target='_blank';overlay.rel='noopener noreferrer';overlay.textContent=t('broadcastView');root.prepend(overlay);
  document.querySelector('#action').onchange=fields;fields();requestsPanel();
 }
 function requestsPanel(){

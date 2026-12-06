@@ -78,3 +78,13 @@ Sunucu testinde iki kanal aynı kullanıcı/olay kimliğiyle kendi seçeneklerin
 Bu alt adım kanal yapılandırmasını dosyadan okur; panelden sıcak kanal/tema yönetimi, OBS ve gerçek eşzamanlı TikTok yayınları henüz doğrulanmadı.
 
 Sonuç: mevcut 46 Node testine ek açık TikTok opt-in testi geçti (47 ayrı test). Beş tarayıcı testi geçti; çoklu kanal uçtan uca senaryosu dahil. Kanal yönetimi gerçek yayın hesabı açmaz veya giriş yapmaz. Gerçek eşzamanlı TikTok yayını hâlâ dış koşulları bekler.
+
+## Aşama 7c — salt okunur 9:16 yayın ekranı
+
+Tek kanal ve `/c/KANAL/overlay.html` adreslerinde bağımsız yayın ekranı eklendi. Yönetim panelinden açılabilir. Ekranda tema/tuval, puan, sunucu tur saati, bağlantı/duraklatma ve beş dilli dönüşümlü komut rehberi var. Tek rehber dili URL'den seçilebilir. 7–12 seçenekte altışarlı sayfalar dönüşür; komut hedefi görünen sayfadadır. Duraklatma/kapanışta oy çağrısı gösterilmez. Tuval tabanı ana siteyle aynı çiziciye taşındı.
+
+Tarayıcı testi: 1080×1920 çerçeve, 390 px görünüm, önerilen yerleşim sınırları, salt okunurluk, gerçek SSE puan/piksel değişimi, duraklatma ve 12 seçenekli sayfalama. Görseller: design/overlay-arena-1080.png, overlay-arena-390.png, overlay-canvas-390.png. Gerçek OBS ve TikTok güvenli alan testi yapılmadı; örnek boşluklar cihaz evrenselliği iddiası taşımaz.
+
+Panelden sıcak kanal/tema yönetimi aşama 7'nin açık alt adımıdır; çoklu kanal dosyasıyla çalışma hâlihazırda var. Gerçek yayın koşulları aşama 6'daki dış önkoşullara bağlı kalır.
+
+Sonuç: 47 Node testi ve 6 tarayıcı testi geçti. Son URL dil doğrulaması/overlay rehberi değişikliklerinden sonra ilgili overlay testi tekrar geçti. Ekran görüntüleri açılıp incelendi. Gerçek OBS/TikTok testi ve panelden sıcak yapılandırma ayrı açık işlerdir.

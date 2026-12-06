@@ -2,6 +2,14 @@
 const LOCALES={tr:{name:'Türkçe',locale:'tr-TR',vote:'oy',paint:'boya',downvote:'eksi',colors:['mavi','yesil','sari','kirmizi','pembe','mor','beyaz','siyah'],countries:['Türkiye','Brezilya','ABD','Endonezya','Japonya','Almanya']},en:{name:'English',locale:'en-US',vote:'vote',paint:'paint',downvote:'downvote',colors:['blue','green','yellow','red','pink','purple','white','black'],countries:['Türkiye','Brazil','USA','Indonesia','Japan','Germany']},es:{name:'Español',locale:'es-ES',vote:'votar',paint:'pintar',downvote:'restar',colors:['azul','verde','amarillo','rojo','rosa','morado','blanco','negro'],countries:['Turquía','Brasil','EE. UU.','Indonesia','Japón','Alemania']},pt:{name:'Português',locale:'pt-BR',vote:'votar',paint:'pintar',downvote:'reduzir',colors:['azul','verde','amarelo','vermelho','rosa','roxo','branco','preto'],countries:['Turquia','Brasil','EUA','Indonésia','Japão','Alemanha']},id:{name:'Bahasa Indonesia',locale:'id-ID',vote:'pilih',paint:'warnai',downvote:'kurangi',colors:['biru','hijau','kuning','merah','merah muda','ungu','putih','hitam'],countries:['Turki','Brasil','AS','Indonesia','Jepang','Jerman']}};
 const MESSAGES={};
 const rows=[
+['voteInterval','Oy aralığı','Vote interval','Intervalo','Intervalo','Jeda suara'],
+['canvasBroadcastHelp','Sitede koordinat ve renk seç, oluşan komutu TikTok yorumuna yaz.','Choose coordinates and a color on the website, then post the command in the LIVE chat.','Elige coordenadas y color en la web y publica el comando en el chat LIVE.','Escolha coordenadas e cor no site e envie o comando no chat da LIVE.','Pilih koordinat dan warna di situs, lalu kirim perintah di komentar LIVE.'],
+['notAccepting','Şu anda yeni oy veya boyama kabul edilmiyor.','New votes and paint commands are not being accepted right now.','Ahora no se aceptan nuevos votos ni comandos de pintura.','Novos votos e comandos de pintura não são aceitos agora.','Suara dan perintah warna baru tidak diterima saat ini.'],
+
+['gamePaused','Oyun duraklatıldı','Game paused','Juego pausado','Jogo pausado','Permainan dijeda'],
+
+['broadcastView','Dikey yayın ekranı','Portrait broadcast view','Vista vertical de emisión','Tela vertical da live','Tampilan siaran vertikal'],
+
 ['configuredChannels','TOPLULUK KANALLARI','COMMUNITY CHANNELS','CANALES DE LA COMUNIDAD','CANAIS DA COMUNIDADE','KANAL KOMUNITAS'],
 ['channelWord','kanal','channels','canales','canais','kanal'],
 ['offline','Yayın bağlantısı kapalı','Stream disconnected','Emisión desconectada','Live desconectada','Live terputus'],

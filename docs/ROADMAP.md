@@ -11,7 +11,7 @@ Son güncelleme: 6 Aralık 2026. Bu belge tamamlanan prototipi, kalan işleri ve
 - Aşama 5 yazılımı uygulandı: yetkili panel, kontroller, audit, arşiv kapısı ve bildirim/gizlilik takibi var; gerçek operatör pilotu ve gizlilik politikasının işletilmesi açık.
 - Aşama 6 kısmi: dayanıklılık/tekrar filtreleri testli; gerçek LIVE ve güncel resmî koşul incelemesi dış önkoşulları bekliyor.
 - Aşama 7a uygulandı: tema JSON’u, bayrak/hayvan seçenekleri, çok dilli alias ve sezon izolasyonu.
-- Aşama 7b çoklu kanal çalışma zamanı uygulandı; panelden kanal/tema yönetimi ve OBS sonraki alt adımlar.
+- Aşama 7b çoklu kanal çalışma zamanı ve 7c dikey yayın görünümü uygulandı; panelden kanal/tema yönetimi açık.
 - Aşama 8–10 sıradaki bağımsız işler.
 - Ayrıntılı kanıtlar: [PROGRESS.md](PROGRESS.md).
 

@@ -58,6 +58,14 @@
 const LOCALES={tr:{name:'Türkçe',locale:'tr-TR',vote:'oy',paint:'boya',downvote:'eksi',colors:['mavi','yesil','sari','kirmizi','pembe','mor','beyaz','siyah'],countries:['Türkiye','Brezilya','ABD','Endonezya','Japonya','Almanya']},en:{name:'English',locale:'en-US',vote:'vote',paint:'paint',downvote:'downvote',colors:['blue','green','yellow','red','pink','purple','white','black'],countries:['Türkiye','Brazil','USA','Indonesia','Japan','Germany']},es:{name:'Español',locale:'es-ES',vote:'votar',paint:'pintar',downvote:'restar',colors:['azul','verde','amarillo','rojo','rosa','morado','blanco','negro'],countries:['Turquía','Brasil','EE. UU.','Indonesia','Japón','Alemania']},pt:{name:'Português',locale:'pt-BR',vote:'votar',paint:'pintar',downvote:'reduzir',colors:['azul','verde','amarelo','vermelho','rosa','roxo','branco','preto'],countries:['Turquia','Brasil','EUA','Indonésia','Japão','Alemanha']},id:{name:'Bahasa Indonesia',locale:'id-ID',vote:'pilih',paint:'warnai',downvote:'kurangi',colors:['biru','hijau','kuning','merah','merah muda','ungu','putih','hitam'],countries:['Turki','Brasil','AS','Indonesia','Jepang','Jerman']}};
 const MESSAGES={};
 const rows=[
+['voteInterval','Oy aralığı','Vote interval','Intervalo','Intervalo','Jeda suara'],
+['canvasBroadcastHelp','Sitede koordinat ve renk seç, oluşan komutu TikTok yorumuna yaz.','Choose coordinates and a color on the website, then post the command in the LIVE chat.','Elige coordenadas y color en la web y publica el comando en el chat LIVE.','Escolha coordenadas e cor no site e envie o comando no chat da LIVE.','Pilih koordinat dan warna di situs, lalu kirim perintah di komentar LIVE.'],
+['notAccepting','Şu anda yeni oy veya boyama kabul edilmiyor.','New votes and paint commands are not being accepted right now.','Ahora no se aceptan nuevos votos ni comandos de pintura.','Novos votos e comandos de pintura não são aceitos agora.','Suara dan perintah warna baru tidak diterima saat ini.'],
+
+['gamePaused','Oyun duraklatıldı','Game paused','Juego pausado','Jogo pausado','Permainan dijeda'],
+
+['broadcastView','Dikey yayın ekranı','Portrait broadcast view','Vista vertical de emisión','Tela vertical da live','Tampilan siaran vertikal'],
+
 ['configuredChannels','TOPLULUK KANALLARI','COMMUNITY CHANNELS','CANALES DE LA COMUNIDAD','CANAIS DA COMUNIDADE','KANAL KOMUNITAS'],
 ['channelWord','kanal','channels','canales','canais','kanal'],
 ['offline','Yayın bağlantısı kapalı','Stream disconnected','Emisión desconectada','Live desconectada','Live terputus'],
@@ -247,6 +255,8 @@ const rows=[
 ];
 for(const [key,...values] of rows){if(values.length!==5)throw Error('Incomplete translation: '+key);MESSAGES[key]=Object.fromEntries(Object.keys(LOCALES).map((lang,i)=>[lang,values[i]]));}
 if(typeof module!=='undefined')module.exports={LOCALES,MESSAGES};
+</script><script>// Shared base artwork renderer for the website and broadcast view.
+function paint(canvas,variant=0){const x=canvas.getContext('2d');const colors={sky:'#c8dfe0',water:'#628ca6',mount:'#80977a',dark:'#48664e',light:'#e9e8cb'};x.fillStyle=colors.sky;x.fillRect(0,0,64,48);x.fillStyle='#f6e9a8';x.fillRect(45,6,7,7);for(let col=0;col<64;col++){let h=Math.round(11+Math.sin(col*.16+variant)*6+Math.cos(col*.33)*3);x.fillStyle=colors.mount;x.fillRect(col,25-h,1,h);let h2=Math.round(7+Math.sin(col*.22+2)*5);x.fillStyle=colors.dark;x.fillRect(col,30-h2,1,h2);x.fillStyle=colors.water;x.fillRect(col,30,1,18);if(col%7<3){x.fillStyle='#a3b9bb';x.fillRect(col,33+(col%9),3,1)}}x.fillStyle='#81925d';x.fillRect(0,40,20,8);x.fillRect(51,39,13,9);x.fillStyle='#d6b187';x.fillRect(11,26,10,9);x.fillStyle='#b36650';for(let i=0;i<7;i++)x.fillRect(9+i,26-i,14-2*i,1);x.fillStyle='#3b524c';x.fillRect(14,29,3,6);x.fillStyle='#f0d47b';x.fillRect(18,29,2,2);for(let i=0;i<5;i++){let cx=4+i*13,cy=29+(i%2)*10;x.fillStyle='#344e43';x.fillRect(cx,cy,1,7);x.fillStyle='#557953';x.fillRect(cx-2,cy,5,4);x.fillRect(cx-1,cy-2,3,2)}}
 </script><script>const channelBase=location.pathname.match(/^\/c\/[a-z][a-z0-9-]{0,31}(?=\/)/)?.[0]||'';
 const main = document.querySelector('main');
 let backendState=null;
@@ -477,7 +487,6 @@ document.addEventListener('keydown',e=>{
   if(e.target.id!=='painting'||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();
   coord=[Math.min(63,Math.max(0,coord[0]+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0))),Math.min(47,Math.max(0,coord[1]+(e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0)))];updateCommand();
 });
-function paint(canvas,variant=0){const x=canvas.getContext('2d');const colors={sky:'#c8dfe0',water:'#628ca6',mount:'#80977a',dark:'#48664e',light:'#e9e8cb'};x.fillStyle=colors.sky;x.fillRect(0,0,64,48);x.fillStyle='#f6e9a8';x.fillRect(45,6,7,7);for(let col=0;col<64;col++){let h=Math.round(11+Math.sin(col*.16+variant)*6+Math.cos(col*.33)*3);x.fillStyle=colors.mount;x.fillRect(col,25-h,1,h);let h2=Math.round(7+Math.sin(col*.22+2)*5);x.fillStyle=colors.dark;x.fillRect(col,30-h2,1,h2);x.fillStyle=colors.water;x.fillRect(col,30,1,18);if(col%7<3){x.fillStyle='#a3b9bb';x.fillRect(col,33+(col%9),3,1)}}x.fillStyle='#81925d';x.fillRect(0,40,20,8);x.fillRect(51,39,13,9);x.fillStyle='#d6b187';x.fillRect(11,26,10,9);x.fillStyle='#b36650';for(let i=0;i<7;i++)x.fillRect(9+i,26-i,14-2*i,1);x.fillStyle='#3b524c';x.fillRect(14,29,3,6);x.fillStyle='#f0d47b';x.fillRect(18,29,2,2);for(let i=0;i<5;i++){let cx=4+i*13,cy=29+(i%2)*10;x.fillStyle='#344e43';x.fillRect(cx,cy,1,7);x.fillStyle='#557953';x.fillRect(cx-2,cy,5,4);x.fillRect(cx-1,cy-2,3,2)}}
 function drawArt(){document.querySelectorAll('.pixel-art').forEach((c,i)=>paint(c,i))}
 window.addEventListener('hashchange',()=>render());
 render();

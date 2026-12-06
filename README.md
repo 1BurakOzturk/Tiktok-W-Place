@@ -141,3 +141,13 @@ Ana sayfa `/api/channels` verisiyle gerçek yapılandırılmış kanalları list
 Her kanalın ayrı SQLite dosyası vardır: `.runtime/channels/KANAL.sqlite`. `CHANNEL_DATA_DIR` kök dizini değiştirir; tek kanalın `DATABASE_PATH` değişkeni çoklu modda kullanılmaz. Olay kimliği, hak, sezon, moderasyon, başvuru ve SSE akışı kanallar arasında ayrıdır. `sessionId` değişirse aynı kanal dosyasında yeni sezon açılır; geçmiş kayıt korunur. Aktif sezonun teması yeniden başlatmayla değişmez. Yapılandırma dosyası değişiklikleri şu an sunucu yeniden başlatılınca uygulanır; sıcak panelden kanal/tema düzenleme ve OBS görünümü sıradaki alt adımdır.
 
 Kanalın destek adresini ve takip kodunu birlikte saklamak gerekir; başka kanalın veritabanı o kodu tanımaz. Çoklu çalışma bir sunucu sürecinde doğrulandı; dağıtık süreçler arası fan-out/üretim ölçeği henüz doğrulanmadı.
+
+## Dikey OBS / yayın görünümü (aşama 7c)
+
+Salt okunur ekran: `/overlay.html?lang=tr`; çoklu kanalda `/c/arena/overlay.html?lang=tr`. Yönetim panelinde **Dikey yayın ekranı** bağlantısı da vardır. OBS Browser Source için 1080×1920 kullanın. Kaynak URL, OBS'nin çalıştığı bilgisayardan erişilebilir olmalıdır: Cloud içindeki localhost kullanıcı bilgisayarına otomatik yönlenmez; kimlik doğrulamalı Cloud önizlemesi de OBS'ye otomatik giriş sağlamaz. Kalıcı herkese açık URL, yayınlama aşamasında yapılandırılacak.
+
+`lang` başlık ve durum dilini seçer (tr/en/es/pt/id). Komut rehberi varsayılan olarak sekiz saniyede bir beş dil arasında döner; `&guide=tr` ile tek dilde sabitlenebilir. Oy aralığı sunucu kuralından alınır. Altıdan fazla seçenekte yayın görünümü altışarlı sayfaları 16 saniyede değiştirir; rehberin hedefi o an görünen sayfadan seçilir. Web arenası bütün seçenekleri göstermeyi sürdürür. Oyun duraklatılınca veya sezon kapanınca oy çağrısı yerine kabulün kapalı olduğu yazılır.
+
+Arena puanı, tur sayacı, bağlantı/duraklatma ve tuval pikselleri SSE üzerinden güncellenir. Tuval taban görseli siteyle aynı `pixel-art.js` çizicisinden gelir. Overlay oyun işlemi göndermez; tıklanabilir oy/ödeme/yönetim kontrolü içermez. Yerel simülasyon açıkça etiketlenir.
+
+Çerçeve 9:16 oranını korur. TikTok arayüzüne yer bırakmak için başlangıç boşlukları vardır; bunlar gerçek TikTok cihaz testiyle onaylanmış evrensel güvenli alanlar değildir. OBS özel CSS alanında `.broadcast` için `--safe-top`, `--safe-right`, `--safe-bottom`, `--safe-left` değişkenleri ayarlanabilir; cqw birimi çerçeve genişliğinin yüzde biridir. Gerçek yayındaki yorum/hediye/arayüz yerleşimine göre kontrol edin. Bu aşamada gerçek OBS veya TikTok yayını açılmadı; Chromium 1080×1920 ve telefon genişliğinde doğrulandı.
