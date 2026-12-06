@@ -51,10 +51,29 @@ Bağlantı `tiktok-live-connector@2.5.0` kullanır. Resmî TikTok API'si değild
 - Hediye serilerinin ara bildirimleri sayılmaz; tamamlanmış hediye ve takip bildirimleri yalnızca oturum sayaçlarına girer. Destekçi listesi ve parasal değer hesaplanmaz; hediye oy kredisi oluşturmaz.
 - Olaylarda kimlik yoksa olay reddedilir. Kamuya açık duruma kullanıcı kimliği veya ham yorum eklenmez.
 - Bağlantı hatası arayüzde gösterilir; otomatik yeniden bağlanma henüz yoktur.
-- **Durum bellektedir:** oylar, pikseller, tekrar önleme ve bekleme süreleri sunucu yeniden başlatılınca sıfırlanır. Sezon kalıcılığı, moderasyon ve yayın öncesi inceleme sonraki gereksinimlerdir. Haftalık gerçek sezon henüz başlatılmamalıdır.
+- **Durum SQLite’ta kalıcıdır:** oylar, pikseller, kurallar, tekrar önleme ve bekleme süreleri yeniden başlatmada korunur. Moderasyon ve gerçek yayın doğrulaması henüz eksiktir; haftalık gerçek sezon başlatılmamalıdır.
 
 `npm test` komut ayrıştırıcı, bekleme süresi, olay tekrarı, hediye serileri, v3 veri eşlemesi, mod kontrolü ve gerçek HTTP/SSE güncellemeleri için 10 test çalıştırır.
 
 Bayrağa dokunulduğunda seçilen dildeki oy komutu doğrudan panoya kopyalanır. Tarayıcı izin vermezse komut seçilip görünür alana getirilir; elle kopyalanabilir. Güncel tek dosyalık demo: `node scripts/build-demo.cjs`.
 
 Otomatik tarayıcı kontrolleri: `npm run test:ui` (Playwright Chromium gerekir). GitHub Actions Node 24 üzerinde birim/HTTP ve tarayıcı testlerini çalıştırır. `npm run build:demo` tek dosyalık demoyu günceller.
+
+
+## Kalıcı kayıt ve yedekleme
+
+Normal `npm run dev` başlangıcı `.runtime/game.sqlite`, simülasyon `.runtime/simulation.sqlite` kullanır. `.env` içindeki `DATABASE_PATH` ile yol, `SESSION_ID` ile kanal/sezon anahtarı seçilebilir. Yeni sezon için farklı bir SESSION_ID kullanılır; eski kaydı silmek gerekmez. Sezonun açılışındaki kurallar kaydedilir; yeniden başlatmada farklı COOLDOWN_MS eski sezonu değiştirmez. Mod değiştirmek yeni bir oturum anahtarı gerektirir. Varsayılan veri alanı Git ve kamuya açık HTTP sunumundan hariçtir.
+
+SQLite şema sürümü 1 otomatik kurulur. Daha yeni şemayı eski sunucu açmayı reddeder. WAL, FULL senkronizasyon ve BEGIN IMMEDIATE işlemleri kullanılır. Olay kimliği, kabul edilen komut günlüğü, oyun durumu ve haklar aynı işlemde kaydedilir; bildirim yalnızca COMMIT sonrası gönderilir. Olay kimliği sezon boyunca saklanır; ham yorum metni saklanmaz. Dosya izinleri sahip erişimiyle sınırlandırılır. Disk/veritabanı altyapısı ayrıca yedeklenmelidir; bu kayıt donanım arızasına karşı tek başına yedek değildir.
+
+```sh
+# Sunucu çalışırken de tutarlı bir SQLite yedeği alınabilir.
+node scripts/database.cjs backup .runtime/game.sqlite .runtime/backups/season-1.sqlite
+# Geri dönüşte sunucuyu durdur; mevcut dosyanın üstüne yazma.
+node scripts/database.cjs restore .runtime/backups/season-1.sqlite .runtime/restored.sqlite
+# .env içinde DATABASE_PATH=.runtime/restored.sqlite ayarla ve sunucuyu başlat.
+```
+
+Yedek/geri yükleme hedefi yeni olmalıdır; komut mevcut dosyayı veya WAL yan dosyalarını silmez. Bütünlük ve şema kontrolü yapılır. Otomatik zamanlanmış yedek, uzak kopya, saklama/silme politikası ve geri yükleme tatbikat takvimi yayınlama aşamasında kurulacaktır.
+
+`new Game()` ile kalıcı store verilmeden oluşturulan test/prototip örnekleri bellektedir; üretim başlangıcı GameStore kullanır. İki yazıcı aynı olay için test edildi; çok süreçli kamu yayını için SSE fan-out ve ölçek testi ayrıca gereklidir. Tek sunucu başlangıç hedefidir.

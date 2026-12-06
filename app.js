@@ -137,7 +137,7 @@ function applyBackend(){
     guide.innerHTML=`<h3>${t('rulesHeading')}</h3><p>${rulesDescription()}</p><h3>${t('seasonPoints')}</h3><div class="season-scores">${Object.entries(state.seasonPoints).sort((a,b)=>b[1]-a[1]).map(([id,points])=>`<div>${countryName(id)} <b>${format(points)}</b></div>`).join('')}</div>`;
     const pill=document.querySelector('.arena-panel .pill');if(pill)pill.textContent=t(state.source==='simulation'?'simulation':'connected');
     const subtitle=document.querySelector('.detail-title p');if(subtitle)subtitle.textContent=state.username?'@'+state.username:t('simulation');
-    const notice=main.querySelector('.demo-banner:not(#connection-status)');if(notice)notice.textContent=t('runtimeNotice');
+    const notice=main.querySelector('.demo-banner:not(#connection-status)');if(notice)notice.textContent=t(state.persistence?.enabled?'durableNotice':'runtimeNotice');
   }
   if(location.hash==='#arena'&&state.mode==='arena'){
     document.querySelectorAll('[data-country]').forEach(b=>{b.querySelector('small').textContent=`${format(state.scores[b.dataset.country])} ${t('votes')}`;const scale=Math.min(1.12,1+Math.log1p(state.scores[b.dataset.country])*.02);b.style.transform=`scale(${scale})`;});

@@ -54,6 +54,8 @@
 const LOCALES={tr:{name:'Türkçe',locale:'tr-TR',vote:'oy',paint:'boya',downvote:'eksi',colors:['mavi','yesil','sari','kirmizi','pembe','mor','beyaz','siyah'],countries:['Türkiye','Brezilya','ABD','Endonezya','Japonya','Almanya']},en:{name:'English',locale:'en-US',vote:'vote',paint:'paint',downvote:'downvote',colors:['blue','green','yellow','red','pink','purple','white','black'],countries:['Türkiye','Brazil','USA','Indonesia','Japan','Germany']},es:{name:'Español',locale:'es-ES',vote:'votar',paint:'pintar',downvote:'restar',colors:['azul','verde','amarillo','rojo','rosa','morado','blanco','negro'],countries:['Turquía','Brasil','EE. UU.','Indonesia','Japón','Alemania']},pt:{name:'Português',locale:'pt-BR',vote:'votar',paint:'pintar',downvote:'reduzir',colors:['azul','verde','amarelo','vermelho','rosa','roxo','branco','preto'],countries:['Turquia','Brasil','EUA','Indonésia','Japão','Alemanha']},id:{name:'Bahasa Indonesia',locale:'id-ID',vote:'pilih',paint:'warnai',downvote:'kurangi',colors:['biru','hijau','kuning','merah','merah muda','ungu','putih','hitam'],countries:['Turki','Brasil','AS','Indonesia','Jepang','Jerman']}};
 const MESSAGES={};
 const rows=[
+['durableNotice','Kalıcı sezon kaydı açık · Hediye karşılığı oy kapalı.','Persistent season storage enabled · Gift voting is disabled.','Registro persistente de temporada activo · Votos por regalos desactivados.','Registro persistente da temporada ativo · Votos por presentes desativados.','Penyimpanan musim permanen aktif · Suara dari hadiah dinonaktifkan.'],
+
 ['rulesHeading','Kurallar','Rules','Reglas','Regras','Aturan'],
 ['seasonClosed','Sezon sona erdi','Season ended','Temporada finalizada','Temporada encerrada','Musim berakhir'],
 ['seasonPoints','Sezon puanları','Season points','Puntos de temporada','Pontos da temporada','Poin musim'],
@@ -319,7 +321,7 @@ function applyBackend(){
     guide.innerHTML=`<h3>${t('rulesHeading')}</h3><p>${rulesDescription()}</p><h3>${t('seasonPoints')}</h3><div class="season-scores">${Object.entries(state.seasonPoints).sort((a,b)=>b[1]-a[1]).map(([id,points])=>`<div>${countryName(id)} <b>${format(points)}</b></div>`).join('')}</div>`;
     const pill=document.querySelector('.arena-panel .pill');if(pill)pill.textContent=t(state.source==='simulation'?'simulation':'connected');
     const subtitle=document.querySelector('.detail-title p');if(subtitle)subtitle.textContent=state.username?'@'+state.username:t('simulation');
-    const notice=main.querySelector('.demo-banner:not(#connection-status)');if(notice)notice.textContent=t('runtimeNotice');
+    const notice=main.querySelector('.demo-banner:not(#connection-status)');if(notice)notice.textContent=t(state.persistence?.enabled?'durableNotice':'runtimeNotice');
   }
   if(location.hash==='#arena'&&state.mode==='arena'){
     document.querySelectorAll('[data-country]').forEach(b=>{b.querySelector('small').textContent=`${format(state.scores[b.dataset.country])} ${t('votes')}`;const scale=Math.min(1.12,1+Math.log1p(state.scores[b.dataset.country])*.02);b.style.transform=`scale(${scale})`;});

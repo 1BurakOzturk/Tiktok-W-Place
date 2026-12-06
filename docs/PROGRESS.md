@@ -19,3 +19,14 @@ Tur/sezon zamanı sunucuda belirlenir. Tur sınırındaki olay yeni tura girer; 
 CI düzeltmesi GitHub’a pushlandı: `f9fdffa`. GitHub Actions run **47687478961** sonucu `completed/success` olarak API üzerinden doğrulandı. Aşama 1 tamamlandı.
 
 Aşama 3 doğrulaması: 15 Node testi (5 yeni kural testi dahil), 60 rota/boyut kontrolü ve UI üzerinde sunucu kuralları, sezon puanı ve sezon kapanış durumu.
+
+
+## Aşama 4 — SQLite kalıcılığı ve geri dönüş
+
+Şema sürümü 1: oturum görüntüsü, benzersiz olaylar ve kabul edilmiş komut günlüğü. İşlemler BEGIN IMMEDIATE + WAL/FULL ile atomik; kamu bildirimi COMMIT sonrası. Sunucu yeniden açılışta kalıcı sezonu ve kuralları yükler, süresi dolmuş tur/sezonu ilerletir. Simülasyon ve gerçek veri ayrı varsayılan dosyalardadır. Ham yorumlar kayda alınmaz; kullanıcı bekleme anahtarları özel veritabanındadır.
+
+24 Node testi geçti: önceki 15 + 9 SQLite/başlangıç testi. Yeniden açılış, bekleme süresi, tüm sezon boyunca tekrar olay, iki veritabanı handle'ı, iki eşzamanlı süreç, yazma hatası rollback, COMMIT öncesi süreç çıkışı, piksel/kapalı sezon, oturum ayrımı ve CLI yedek/geri yükleme doğrulandı. SQLite integrity_check sonucu ok. Tarayıcı paketi ayrıca çalıştırıldı. Gerçek cihaz, TikTok ve üretim disk arızası testi yapılmadı.
+
+Yedek komutu çalışan kaynaktan tutarlı kopya üretir; geri yükleme yeni bir dosyaya yapılır, mevcut verinin üstüne yazılmaz. Otomatik/uzak yedekleme ve veri saklama politikası yayınlama aşamasında açık iş olarak durur. Store olmadan oluşturulan test Game örnekleri bellektedir. Çok süreçli olay yazımı doğrulandı; çok süreçli SSE yayını henüz hedef değil.
+
+Gerçek Node sunucusu alt süreçte başlatıldı: yerel test oyu kaydedildi, süreç kapatıldı, aynı DB ile bağlantı kapalı durumda yeniden başlatıldı. Oylar ve sezon başlangıcı korundu; veritabanı yolu kamu HTTP üzerinden 404 döndürdü.

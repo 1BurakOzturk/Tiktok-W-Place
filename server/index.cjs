@@ -29,16 +29,22 @@ function createServer(game){
 }
 async function start(){
  const cooldown=Number(process.env.COOLDOWN_MS??60000);if(!Number.isFinite(cooldown)||cooldown<1000)throw Error('COOLDOWN_MS must be >= 1000');
- const game=new Game({mode:process.env.GAME_MODE||'arena',cooldown});
  const simulate=process.env.SIMULATE==='1',enabled=process.env.TIKTOK_ENABLED==='1';
  if(simulate&&enabled)throw Error('SIMULATE and TIKTOK_ENABLED are mutually exclusive');
  if(enabled&&!process.env.TIKTOK_USERNAME)throw Error('Set TIKTOK_USERNAME before enabling TikTok');
+ const {GameStore}=require('./store.cjs');
+ const store=new GameStore(process.env.DATABASE_PATH||path.join(root,'.runtime',simulate?'simulation.sqlite':'game.sqlite'),{session:process.env.SESSION_ID||'season-1'});
+ let game;
+ try{game=new Game({mode:process.env.GAME_MODE||'arena',cooldown,store});game.tick()}catch(error){store.close();throw error}
  const server=createServer(game);const port=Number(process.env.PORT||3000);
+ server.on('error',()=>{console.error('Server listen failed; check PORT.');store.close();process.exitCode=1});
+ server.on('close',()=>store.close());
  server.listen(port,'0.0.0.0',()=>console.log(`birlikte listening on ${port}; mode=${game.mode}; source=${simulate?'simulation':enabled?'tiktok':'disabled'}`));
  let connection,timer;
- if(simulate){game.status('simulating','simulation');let i=0;timer=setInterval(()=>{i++;game.ingest({type:'chat',id:`demo-${i}`,userId:`demo-user-${i}`,text:game.mode==='arena'?`!vote ${['tr','br','us','id','jp','de'][i%6]}`:`!paint ${i%64} ${Math.floor(i/64)%48} red`})},2000);}
+ if(simulate){game.status('simulating','simulation');let i=0;const run=require('node:crypto').randomUUID();timer=setInterval(()=>{i++;game.ingest({type:'chat',id:`demo-${run}-${i}`,userId:`demo-user-${run}-${i}`,text:game.mode==='arena'?`!vote ${['tr','br','us','id','jp','de'][i%6]}`:`!paint ${i%64} ${Math.floor(i/64)%48} red`})},2000);}
  if(enabled)connection=await require('./tiktok.cjs').connectTikTok(game,process.env.TIKTOK_USERNAME);
- const stop=()=>{clearInterval(timer);connection?.disconnect();server.close();server.closeAllConnections();};
+ let stopping=false;
+ const stop=()=>{if(stopping)return;stopping=true;clearInterval(timer);connection?.disconnect();server.close();server.closeAllConnections();};
  process.once('SIGTERM',stop);process.once('SIGINT',stop);
 }
 if(require.main===module)start().catch(()=>{console.error('Server configuration invalid. See .env.example.');process.exitCode=1});

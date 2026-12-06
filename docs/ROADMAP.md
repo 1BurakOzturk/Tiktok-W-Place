@@ -7,7 +7,8 @@ Son güncelleme: 6 Aralık 2026. Bu belge tamamlanan prototipi, kalan işleri ve
 - Aşama 1 tamamlandı: yerel kontroller ve GitHub Actions run 47687478961 başarılı.
 - Aşama 2 kısmi: otomatik mobil kontroller var; gerçek telefon testleri bekliyor.
 - Aşama 3 uygulandı: sunucu kuralları ve sınır testleri var; varsayılanlar pilotta değerlendirilecek.
-- Aşama 4–10: sıradaki işler; aşağıdaki testler henüz tamamlanmış sayılmaz.
+- Aşama 4 uygulandı: SQLite kayıt, sezon kapanışı, yedek/geri yükleme ve çökme testleri var.
+- Aşama 5–10: sıradaki işler; aşağıdaki testler henüz tamamlanmış sayılmaz.
 - Ayrıntılı kanıtlar: [PROGRESS.md](PROGRESS.md).
 
 ## Mevcut durum
@@ -19,7 +20,7 @@ Son güncelleme: 6 Aralık 2026. Bu belge tamamlanan prototipi, kalan işleri ve
 - Kullanıcı bazlı oturum içi bekleme süresi, tekrar olay kontrolü, mod ve koordinat doğrulama.
 - Deneysel resmî olmayan TikTok adaptörü. Gerçek hesap/yayınla denenmedi.
 - Hediye/takip oturum sayaçları var; hediye karşılığı hak, destekçi tablosu veya para hesabı yok.
-- Veriler bellekte; yeniden başlatınca sıfırlanır. Haftalık gerçek sezon için hazır değil.
+- Normal sunucuda SQLite kalıcılığı var; testte storesuz Game bellekte çalışır. Moderasyon ve gerçek LIVE doğrulaması eksik olduğundan haftalık gerçek sezon için hazır değil.
 
 ## Uygulama sırası
 
