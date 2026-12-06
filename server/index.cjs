@@ -28,6 +28,9 @@ function createServer(game,adminOptions){
    req.on('close',()=>{clearInterval(timer);clients.delete(res)});return;
   }
   const name=url.pathname==='/'?'index.html':url.pathname.slice(1);
+  if(/^theme-assets\/[a-zA-Z0-9_-]{1,80}\.(png|webp)$/.test(name)){
+   try{const location=await fs.realpath(path.join(root,name));if(!location.startsWith(path.join(root,'theme-assets')+path.sep))throw Error('Unsafe asset');const data=await fs.readFile(location);res.writeHead(200,{'Content-Type':name.endsWith('.png')?'image/png':'image/webp'});return res.end(data)}catch{res.writeHead(404);return res.end()}
+  }
   if(!publicFiles.has(name)){res.writeHead(404);return res.end('Not found');}
   try{const data=await fs.readFile(path.join(root,name));res.writeHead(200,{'Content-Type':name.endsWith('.html')?'text/html; charset=utf-8':name.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8','Cache-Control':'no-cache'});res.end(data)}catch{res.writeHead(500);res.end('Unavailable')}
  });
@@ -41,13 +44,13 @@ async function start(){
  const {GameStore}=require('./store.cjs');
  const store=new GameStore(process.env.DATABASE_PATH||path.join(root,'.runtime',simulate?'simulation.sqlite':'game.sqlite'),{session:process.env.SESSION_ID||'season-1'});
  let game;
- try{game=new Game({mode:process.env.GAME_MODE||'arena',cooldown,store});game.tick()}catch(error){store.close();throw error}
+ try{const theme=process.env.THEME_FILE?JSON.parse(await fs.readFile(process.env.THEME_FILE,'utf8')):(process.env.THEME_ID||'flags');game=new Game({mode:process.env.GAME_MODE||'arena',cooldown,store,theme});game.tick()}catch(error){store.close();throw error}
  const server=createServer(game);const port=Number(process.env.PORT||3000);
  server.on('error',()=>{console.error('Server listen failed; check PORT.');store.close();process.exitCode=1});
  server.on('close',()=>store.close());
  server.listen(port,'0.0.0.0',()=>console.log(`birlikte listening on ${port}; mode=${game.mode}; source=${simulate?'simulation':enabled?'tiktok':'disabled'}`));
  let connection,timer;
- if(simulate){game.status('simulating','simulation');let i=0;const run=require('node:crypto').randomUUID();timer=setInterval(()=>{i++;game.ingest({type:'chat',id:`demo-${run}-${i}`,userId:`demo-user-${run}-${i}`,text:game.mode==='arena'?`!vote ${['tr','br','us','id','jp','de'][i%6]}`:`!paint ${i%64} ${Math.floor(i/64)%48} red`})},2000);}
+ if(simulate){game.status('simulating','simulation');let i=0;const run=require('node:crypto').randomUUID();timer=setInterval(()=>{i++;game.ingest({type:'chat',id:`demo-${run}-${i}`,userId:`demo-user-${run}-${i}`,text:game.mode==='arena'?`!vote ${game.theme.options[i%game.theme.options.length].id}`:`!paint ${i%64} ${Math.floor(i/64)%48} red`})},2000);}
  if(enabled)connection=await require('./tiktok.cjs').connectTikTok(game,process.env.TIKTOK_USERNAME);
  let stopping=false;
  const stop=()=>{if(stopping)return;stopping=true;clearInterval(timer);connection?.disconnect();server.close();server.closeAllConnections();};

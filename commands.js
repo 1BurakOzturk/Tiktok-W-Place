@@ -21,13 +21,13 @@
     white:['white','beyaz','blanco','branco','putih'],black:['black','siyah','negro','preto','hitam']
   };
   function lookup(table,value){return Object.keys(table).find(key=>table[key].some(alias=>normalize(alias)===normalize(value)));}
-  function parseCommand(input,{width=64,height=48}={}) {
+  function parseCommand(input,{width=64,height=48,targets=countries}={}) {
     if(typeof input!=='string'||input.length>200)return null;
     const match=normalize(input).match(/^!([^\s]+)\s+(.+)$/u);
     if(!match)return null;
     const action=lookup(verbs,match[1]);
     if(action==='vote'||action==='downvote'){
-      const target=lookup(countries,match[2]);return target?{action,target}:null;
+      const target=lookup(targets,match[2]);return target?{action,target}:null;
     }
     if(action==='paint'){
       const args=match[2].match(/^(\d+)\s+(\d+)\s+(.+)$/u);if(!args)return null;

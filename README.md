@@ -121,3 +121,13 @@ Adaptör artık bağlantı denetleyicisi döndürür; `controller.ready` ilk den
 Kamu durumunda `connection` yalnızca güvenli hata kodu, retry bilgisi ve son bağlantı durumu değişimindeki olay sayaçlarını içerir. Ham hata/kimlik/yayıncı credential verileri girmez. Arayüz yeniden bağlanma durumunu gösterir. Grup kimliği olan seri hediye finali farklı mesaj kimlikleriyle tekrarlansa da bir kez sayılır. Pakette güvenilir zaman alanı varsa eski/gelecek olaylar filtrelenir; zaman alanı yoksa yaş kontrolü yapılamaz.
 
 Gerçek LIVE ve güncel uygunluk incelemesinin önkoşulları ve doğrulanmamış sınırlar: [docs/TIKTOK-LIVE-VALIDATION.md](docs/TIKTOK-LIVE-VALIDATION.md). Önceki “otomatik yeniden bağlanma henüz yoktur” notu bu güncellemeyle geçersizdir. Gerçek TikTok testi hâlâ yapılmadı.
+
+## Temalar (aşama 7a)
+
+Oylama artık bayrağa bağlı değildir. `THEME_ID=flags` veya `THEME_ID=animals` seçin; özel tema için `THEME_FILE=themes/animals.json` biçiminde JSON yolu verilebilir. Yeni tema **yeni SESSION_ID** ile başlatılır. Var olan oturum yeniden açıldığında dosyadaki değişiklikler değil, o sezonun kayıtlı tema kopyası kullanılır. Bu, geçmiş sonuçların sonradan değişmesini önler.
+
+Tema JSON'u: `id`, beş dilde `labels`, 2–12 seçenekten oluşan `options`. Her seçenekte benzersiz `id`, beş dilde `labels`, `emoji` ve `aliases` vardır. Aynı komut eşdeğeri iki farklı seçeneğe atanamaz. Hayvan teması örnek dosyası `themes/animals.json`; özgün görsel dosyası yerine cihazın emoji gösterimini kullanır. Kitap/film/gerçek kişi görselleri kendiliğinden eklenmez.
+
+İsteğe bağlı `image` yalnızca `/theme-assets/DOSYA.png` veya `.webp` yerel yoludur. Görsel dosyasını `theme-assets/` dizinine koyun; dosya kullanım hakkını doğrulayın. Dış URL, SVG ve yol geçişi kabul edilmez; dizin dışına çıkan symlink sunulmaz. `emoji` görsel yüklenemediğinde anlamı koruyan seçenek metniyle birlikte tutulur; şu an görsel yükleme ve dosya yönetimi paneli yoktur.
+
+Oy komutları aktif temanın ID, emoji, ad ve alias'larıyla çalışır; farklı temanın seçenekleri reddedilir. Site tema adını, seçenekleri, sıralamayı ve yardım komutlarını sunucudan alır. Seçeneğe dokunmak seçilen dilde komutu kopyalar. Altı seçenek kabarcık düzeni; 7–12 seçenek okunabilir ızgara düzeniyle gösterilir. Çoklu kanal yöneticisi ve OBS ekranı sonraki alt adımdır; şu anda tema dosyası operatör tarafından hazırlanır.

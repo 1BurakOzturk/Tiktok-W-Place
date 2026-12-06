@@ -1,0 +1,12 @@
+{
+  "id":"animals",
+  "labels":{"tr":"Hayvanlar","en":"Animals","es":"Animales","pt":"Animais","id":"Hewan"},
+  "options":[
+    {"id":"cat","emoji":"🐱","labels":{"tr":"Kedi","en":"Cat","es":"Gato","pt":"Gato","id":"Kucing"},"aliases":["kedi","cat","gato","kucing"]},
+    {"id":"dog","emoji":"🐶","labels":{"tr":"Köpek","en":"Dog","es":"Perro","pt":"Cachorro","id":"Anjing"},"aliases":["kopek","dog","perro","cachorro","cao","anjing"]},
+    {"id":"fox","emoji":"🦊","labels":{"tr":"Tilki","en":"Fox","es":"Zorro","pt":"Raposa","id":"Rubah"},"aliases":["tilki","fox","zorro","raposa","rubah"]},
+    {"id":"panda","emoji":"🐼","labels":{"tr":"Panda","en":"Panda","es":"Panda","pt":"Panda","id":"Panda"},"aliases":["panda"]},
+    {"id":"lion","emoji":"🦁","labels":{"tr":"Aslan","en":"Lion","es":"León","pt":"Leão","id":"Singa"},"aliases":["aslan","lion","leon","leao","singa"]},
+    {"id":"rabbit","emoji":"🐰","labels":{"tr":"Tavşan","en":"Rabbit","es":"Conejo","pt":"Coelho","id":"Kelinci"},"aliases":["tavsan","rabbit","conejo","coelho","kelinci"]}
+  ]
+}

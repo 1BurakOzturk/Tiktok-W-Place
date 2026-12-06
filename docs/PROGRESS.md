@@ -60,3 +60,11 @@ Denetleyici tabanlı adaptör eklendi: zaman aşımı, üstel geri çekilme/jitt
 41 Node testi ve 3 tarayıcı testi geçti (60 rota/boyut kontrolü dahil). Yeni 10 adaptör testi fake provider ve saatle hata, zaman aşımı, yeniden deneme bütçesi, iptal, yetki reddi, tekrar olay, grup finali, zaman filtresi ve disk hatasını doğrular. Bu testler gerçek TikTok bağlantısı değildir.
 
 Gerçek kullanıcı hesabı ve LIVE erişimi yok. TikTok Community Guidelines ve geliştirici ürün sayfasına normal HTTPS isteği bu ortamda proxy CONNECT 403 ile reddedildi. Güncel resmî koşullar incelenemedi. Aşama 6 bu iki dış önkoşul nedeniyle kısmi; yapılabilir bağımsız aşama 7 işlerine devam edilebilir. Ayrıntılı gerçek yayın testi: TIKTOK-LIVE-VALIDATION.md.
+
+## Aşama 7a — değiştirilebilir tema motoru
+
+Bayrak ve hayvan temaları ortak doğrulayıcıya taşındı. Yeni sezon JSON tema dosyasından açılabiliyor; beş dilde adlar, emoji/yerel PNG-WebP görsel yolu ve komut eşdeğerleri destekleniyor. 2–12 seçenek sınırı, çakışan alias reddi, dosya yolu/kod enjeksiyonu doğrulaması eklendi. Sezon kendi tema kopyasını saklıyor; yeniden başlatma veya başka bir sezonun tema değişikliği geçmiş sonucu değiştirmiyor. Aktif temada bulunmayan seçenek reddediliyor.
+
+Arayüz seçenekleri, isimleri, yardım örnekleri ve sıralamayı tema verisinden kuruyor. Komut deneme alanı da aktif temayı kullanıyor. Altı seçenek üzeri ızgara düzeni eklendi; 320 px'de 12 seçenek test edildi. Çoklu kanal yöneticisi, panelden tema yönetimi ve OBS ekranı henüz tamamlanmadı.
+
+Sonuç: 44 Node testi ve 4 tarayıcı testi geçti; mevcut 60 rota/boyut kontrolü korunuyor. Yeni mobil test hayvan teması, iki dilde komut/alias, puan güncellemesi ve 12 seçenekli temanın 320 px görünümünü doğruladı. Son görsel hata yakalayıcı eklemesinden sonra tema tarayıcı testi tekrar geçti; eksik yerel görsel emojiye döner. Gerçek hayvan fotoğrafı/film afişi veya lisanssız içerik eklenmedi.

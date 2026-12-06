@@ -10,7 +10,8 @@ Son güncelleme: 6 Aralık 2026. Bu belge tamamlanan prototipi, kalan işleri ve
 - Aşama 4 uygulandı: SQLite kayıt, sezon kapanışı, yedek/geri yükleme ve çökme testleri var.
 - Aşama 5 yazılımı uygulandı: yetkili panel, kontroller, audit, arşiv kapısı ve bildirim/gizlilik takibi var; gerçek operatör pilotu ve gizlilik politikasının işletilmesi açık.
 - Aşama 6 kısmi: dayanıklılık/tekrar filtreleri testli; gerçek LIVE ve güncel resmî koşul incelemesi dış önkoşulları bekliyor.
-- Aşama 7–10: sıradaki bağımsız işler.
+- Aşama 7a uygulandı: tema JSON’u, bayrak/hayvan seçenekleri, çok dilli alias ve sezon izolasyonu.
+- Aşama 7b (çoklu kanal, panelden tema yönetimi, OBS) ve 8–10 sıradaki bağımsız işler.
 - Ayrıntılı kanıtlar: [PROGRESS.md](PROGRESS.md).
 
 ## Mevcut durum
