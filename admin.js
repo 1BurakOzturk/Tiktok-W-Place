@@ -17,7 +17,21 @@ function render(){
  root.insertAdjacentHTML('beforeend',`<div class="topline"><span>${t('adminRole')}: ${t(session.role==='owner'?'adminOwner':'adminModerator')}</span><button class="secondary" id="logout">${t('adminLogout')}</button></div><p id="moderation-summary"></p><form id="moderate" class="panel admin-form"><label>${t('adminAction')}<select id="action" name="action">${['pause','resume','ban','unban','lock','unlock','undo',...(session.role==='owner'?['approve','reject']:[])].map(k=>`<option value="${k}">${t('admin_'+k)}</option>`).join('')}</select></label><div id="action-fields"></div><button class="primary">${t('adminApply')}</button></form><section class="panel" style="margin-top:20px"><h2>${t('adminHistory')}</h2><pre id="history" class="admin-history"></pre></section>`);
  document.querySelector('#moderation-summary').textContent=`${t('adminAction')}: ${t(session.moderation.paused?'admin_pause':'admin_resume')} · ${session.moderation.review}`;
  document.querySelector('#history').textContent=JSON.stringify(session.moderation.audit,null,2);
- document.querySelector('#action').onchange=fields;fields();
+ document.querySelector('#action').onchange=fields;fields();requestsPanel();
+}
+function requestsPanel(){
+ const section=document.createElement('section');section.className='panel';section.style.marginTop='20px';
+ const title=document.createElement('h2');title.textContent=t('supportTitle');section.append(title);
+ for(const item of session.requests||[]){
+  const form=document.createElement('form');form.className='admin-form';form.dataset.requestId=item.id;
+  const heading=document.createElement('h3');heading.textContent=t(item.type==='privacy'?'requestPrivacy':'requestContent')+' · '+t('request_'+item.status);form.append(heading);
+  const detail=document.createElement('p');detail.textContent=item.subject+' · '+item.description;form.append(detail);
+  const status=document.createElement('select');status.name='status';for(const value of ['reviewing','resolved']){const o=document.createElement('option');o.value=value;o.textContent=t('request_'+value);status.append(o)}form.append(status);
+  const label=document.createElement('label');label.textContent=t('requestReply');const reply=document.createElement('textarea');reply.name='reply';reply.maxLength=500;reply.required=true;reply.value=item.reply;label.append(reply);form.append(label);
+  if(item.type==='privacy'){const l=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.name='verified';l.append(check,document.createTextNode(t('requestVerify')));form.append(l);}
+  const button=document.createElement('button');button.className='secondary';button.textContent=t('requestReview');form.append(button);section.append(form);
+ }
+ root.append(section);
 }
 function fields(){
  const action=document.querySelector('#action').value,target=document.querySelector('#action-fields');target.replaceChildren();
@@ -36,6 +50,7 @@ root.addEventListener('submit',async event=>{
  try{
   const data=Object.fromEntries(new FormData(form));
   if(form.id==='login'){const password=form.elements.password.value;form.elements.password.value='';session=await api('login',{role:data.role,password});session=await api('session');}
+  else if(form.dataset.requestId){await api('requests',{id:form.dataset.requestId,status:data.status,reply:data.reply,verified:data.verified==='on'});session=await api('session');}
   else{for(const k of ['x1','y1','x2','y2'])if(k in data)data[k]=Number(data[k]);await api('moderate',data);session=await api('session');}
   render();message(t('adminDone'));
  }catch(error){if(!session)render();message(error.message)}finally{if(button.isConnected)button.disabled=false;}

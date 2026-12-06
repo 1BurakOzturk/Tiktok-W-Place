@@ -8,7 +8,7 @@ class GameStore {
   if(filename!==':memory:')fs.chmodSync(filename,0o600);
   this.db.exec('PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;');
   const version=this.db.prepare('PRAGMA user_version').get().user_version;
-  if(version>2){this.db.close();throw Error('Database schema is newer than this server');}
+  if(version>3){this.db.close();throw Error('Database schema is newer than this server');}
   if(version===0)this.db.exec(`BEGIN IMMEDIATE;
     CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,payload TEXT NOT NULL CHECK(json_valid(payload)));
     CREATE TABLE IF NOT EXISTS events(session TEXT NOT NULL,id TEXT NOT NULL,received_at INTEGER NOT NULL,PRIMARY KEY(session,id),FOREIGN KEY(session) REFERENCES sessions(id));
@@ -18,6 +18,36 @@ class GameStore {
     ALTER TABLE actions ADD COLUMN undone INTEGER NOT NULL DEFAULT 0;
     CREATE TABLE audit(id INTEGER PRIMARY KEY AUTOINCREMENT,session TEXT NOT NULL,at INTEGER NOT NULL,actor TEXT NOT NULL,action TEXT NOT NULL CHECK(json_valid(action)),FOREIGN KEY(session) REFERENCES sessions(id));
     PRAGMA user_version=2; COMMIT;`);
+  if(version<3)this.db.exec(`BEGIN IMMEDIATE;
+    CREATE TABLE requests(id TEXT PRIMARY KEY,session TEXT NOT NULL,type TEXT NOT NULL,subject TEXT NOT NULL,description TEXT NOT NULL,receipt_hash TEXT UNIQUE NOT NULL,status TEXT NOT NULL DEFAULT 'received',reply TEXT NOT NULL DEFAULT '',created INTEGER NOT NULL,updated INTEGER NOT NULL,FOREIGN KEY(session) REFERENCES sessions(id));
+    CREATE INDEX request_session_status ON requests(session,status,created);
+    PRAGMA user_version=3; COMMIT;`);
+ }
+ purgeRequests(now){this.db.prepare("DELETE FROM requests WHERE created<? OR (status='resolved' AND updated<?)").run(now-90*86400000,now-30*86400000)}
+ createRequest(data,now){
+  this.purgeRequests(now);
+  const crypto=require('node:crypto');const receipt=crypto.randomBytes(32).toString('hex'),id=crypto.randomUUID();
+  this.db.exec('BEGIN IMMEDIATE');try{
+   if(this.db.prepare("SELECT count(*) AS n FROM requests WHERE status!='resolved'").get().n>=1000)throw Error('Request capacity reached');
+   this.db.prepare('INSERT INTO requests(id,session,type,subject,description,receipt_hash,created,updated) VALUES(?,?,?,?,?,?,?,?)').run(id,this.session,data.type,data.subject,data.description,crypto.createHash('sha256').update(receipt).digest('hex'),now,now);
+   this.db.exec('COMMIT');return {id,receipt,status:'received'};
+  }catch(error){this.db.exec('ROLLBACK');throw error;}
+ }
+ requestStatus(receipt,now){
+  this.purgeRequests(now);
+  if(typeof receipt!=='string'||!/^\w{64}$/.test(receipt))return null;
+  return this.db.prepare('SELECT id,type,status,reply FROM requests WHERE receipt_hash=?').get(require('node:crypto').createHash('sha256').update(receipt).digest('hex'))||null;
+ }
+ listRequests(role,now){this.purgeRequests(now);return this.db.prepare("SELECT id,session,type,subject,description,status,reply,created,updated FROM requests WHERE (?='owner' OR type='content') ORDER BY created DESC LIMIT 100").all(role)}
+ reviewRequest(data,role,now){
+  if(!['owner','moderator'].includes(role)||!['reviewing','resolved'].includes(data.status)||typeof data.reply!=='string'||data.reply.length<1||data.reply.length>500)throw Error('Invalid review');
+  this.db.exec('BEGIN IMMEDIATE');try{
+   const row=this.db.prepare('SELECT type,session FROM requests WHERE id=?').get(data.id);
+   if(!row||(row.type==='privacy'&&(role!=='owner'||(data.status==='resolved'&&data.verified!==true))))throw Error('Review not authorized');
+   this.db.prepare('UPDATE requests SET status=?,reply=?,updated=? WHERE session=? AND id=?').run(data.status,data.reply,now,row.session,data.id);
+   this.db.prepare('INSERT INTO audit(session,at,actor,action) VALUES(?,?,?,?)').run(row.session,now,role,JSON.stringify({action:'request.review',id:data.id,status:data.status,identityChecked:data.verified===true}));
+   this.db.exec('COMMIT');return {ok:true};
+  }catch(error){this.db.exec('ROLLBACK');throw error;}
  }
  audit(actor,at,action){this.db.prepare('INSERT INTO audit(session,at,actor,action) VALUES(?,?,?,?)').run(this.session,at,actor,JSON.stringify(action))}
  privateHistory(){return {actions:this.db.prepare('SELECT event_id,at,command,undone FROM actions WHERE session=? ORDER BY rowid DESC LIMIT 30').all(this.session).map(r=>({...r,command:JSON.parse(r.command)})),audit:this.db.prepare('SELECT at,actor,action FROM audit WHERE session=? ORDER BY id DESC LIMIT 30').all(this.session).map(r=>({...r,action:JSON.parse(r.action)}))}}

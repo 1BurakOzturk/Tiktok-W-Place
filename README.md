@@ -99,3 +99,17 @@ Moderatör oyun kontrollerini kullanabilir; arşiv onayı yalnızca owner rolün
 SQLite şema sürümü 2'ye geçiş eski sezonları korur. Yeni sürüm öncesi yedek alın; uygulama eski yedeği açarken migration uygular. CLI yedek/geri yükleme kaynak şemayı değiştirmez.
 
 Açık işler: kamu içerik bildirimi, kimliği doğrulanmış isim gizleme/silme talepleri, bireysel operatör hesapları, MFA ve gerçek moderatör eşliğinde pilot. Bunlar üretim/politika ve arşiv aşamalarında tamamlanmadan herkese açık haftalık yayın hazır sayılmaz.
+
+## İçerik bildirimi ve gizlilik talepleri
+
+Canlı sunucuda `/support.html` beş dilde içerik/gizlilik talebi alır; ana sayfa alt bilgisinden ulaşılır. İndirilen tek dosyalık çevrimdışı demo talep göndermez. Form hesap/bölge açıklaması ve en fazla 2000 karakter gerekçe alır; e-posta, parola, kimlik belgesi veya ödeme bilgisi istenmez. Bu bir anonim başvuru kanalıdır, hesap sahipliği doğrulaması değildir.
+
+Her başvuruya 256 bit özel takip kodu verilir. Sunucuda yalnızca hash'i saklanır; kod URL'ye veya loga yazılmaz ve kaybolursa geri getirilemez. Kodla yalnızca durum ve başvurana gösterilen yanıt okunur. Başvuru metni/hesap bilgisi kamu API'sinde veya durum cevabında yer almaz. Sezon değişse de kod aynı veritabanında geçerlidir.
+
+Yönetim paneli başvuruları listeler. Moderator yalnızca içerik bildirimlerini; owner içerik ve gizlilik taleplerini görür. Gizlilik talebini sonuçlandırırken owner güvenilir kanaldan kimlik kontrolü yaptığını işaretlemelidir. Bu işaret, yazılımın kimliği doğruladığı anlamına gelmez; operatör beyanı ve denetim kaydıdır. Talep sonucu yazmak oyun kayıtlarını otomatik silmez veya kamu isimlerini değiştirmez. Operatör, uygulanabilir gizlilik politikasına göre işlemi ayrıca yerine getirmelidir.
+
+Başvurular en fazla 90 gün; sonuçlananlar sonuç tarihinden itibaren en fazla 30 gün saklanır. Aktif sunucuda saatlik ve başvuru erişiminde temizlik yapılır; kapalı sunucuda temizlik bir sonraki çalışmada/erişimde gerçekleşir. Yedek kopyalarının saklama ve temizliği ayrıca yönetilmelidir. Politika yayımlanmadan ve sorumlu operatör belirlenmeden kamu hizmeti açılmamalıdır.
+
+Aynı Origin ve JSON gövdesi zorunludur. IP başına on dakikada en fazla 3 yeni başvuru ve 30 durum sorgusu; toplam en fazla 1000 açık başvuru sınırı vardır. IP kalıcı depolanmaz ve istemcinin X-Forwarded-For başlığına güvenilmez. Bu temel korumadır; üretim öncesi güvenilir proxy ve gerektiğinde ek spam koruması yük testleriyle ayarlanmalıdır. Haricî e-posta/mesaj gönderilmez; operatör paneli kontrol etmelidir.
+
+Şema v3 başvuruları ekler; v1/v2 veritabanları korunarak yükseltilir. Başvuru incelemesi de kalıcı denetim kaydına girer.

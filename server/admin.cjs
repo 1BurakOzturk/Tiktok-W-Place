@@ -36,8 +36,9 @@ function adminHandler(game,{ownerHash=process.env.ADMIN_PASSWORD_HASH,moderatorH
     reply(res,200,{role,csrf});return true;
    }
    if(!session){reply(res,401,{error:'Sign in required'});return true;}
-   if(req.method==='GET'&&url.pathname==='/api/admin/session'){reply(res,200,{role:session.role,csrf:session.csrf,state:game.snapshot(),moderation:game.privateModeration()});return true;}
+   if(req.method==='GET'&&url.pathname==='/api/admin/session'){reply(res,200,{role:session.role,csrf:session.csrf,state:game.snapshot(),moderation:game.privateModeration(),requests:game.store?.listRequests(session.role,now)||[]});return true;}
    if(req.headers['x-csrf-token']!==session.csrf){reply(res,403,{error:'CSRF token rejected'});return true;}
+   if(req.method==='POST'&&url.pathname==='/api/admin/requests'){if(!game.store)throw Error('Storage required');reply(res,200,game.store.reviewRequest(await jsonBody(req),session.role,now));return true;}
    if(req.method==='POST'&&url.pathname==='/api/admin/logout'){
     sessions.delete(token);res.setHeader('Set-Cookie','birlikte_admin=; Path=/api/admin; HttpOnly; SameSite=Strict; Max-Age=0');reply(res,200,{ok:true});return true;
    }
@@ -49,4 +50,4 @@ function adminHandler(game,{ownerHash=process.env.ADMIN_PASSWORD_HASH,moderatorH
   }catch{reply(res,400,{error:'Operation rejected. Check action and fields.'});return true;}
  };
 }
-module.exports={passwordHash,verify,adminHandler};
+module.exports={passwordHash,verify,adminHandler,jsonBody};

@@ -42,3 +42,13 @@ Doğrulama: auth/CSRF/Origin/rol/çıkış/süre aşımı/deneme limiti ve arşi
 Bu aşamanın kamu bildirim/gizlilik talebi ve gerçek operatör pilotu bölümleri açık; testlerin yerel operator akışını doğrulaması gerçek TikTok moderasyonu yerine geçmez. Sonraki bağımsız aşamalar devam ederken bu durum korunacak.
 
 Sonuç: toplam 28 Node testi, iki tarayıcı testi (60 rota/boyut kontrolü dahil) geçti. Son değişikliklerden sonra ilgili 13 auth/depolama testi ve iki tarayıcı testi tekrar geçti. v1 yedeği alınırken kaynak şema sürümünün değişmediği de doğrulandı. Panelde gerçek yönetici parolası henüz yapılandırılmadı; yalnızca izole test oturumları kullanıldı.
+
+## Aşama 5 — bildirim ve gizlilik akışı
+
+Beş dilli `/support.html` ve yönetim panelinde inceleme eklendi. Rastgele 256 bit takip kodunun yalnızca hash'i saklanır; durum POST gövdesiyle sorgulanır, kod URL/loga girmez. Durum yanıtında özel açıklama/hesap yoktur. Privacy başvurularını yalnızca owner görebilir/işleyebilir; sonuçlandırma açık kimlik kontrolü beyanı gerektirir. Bu, otomatik kimlik doğrulama veya veri silme değildir. Operatörün fiilî yerine getirme yükümlülüğü sürer.
+
+Şema v3 ve saklama temizliği: açık talepler için en fazla 90 gün, sonuçtan itibaren 30 gün. Temizlik saatlik/erişimde yapılır; yedekler ayrı işletim politikası gerektirir. Sezon değişiminde eski talep/kod kaybolmaz; inceleme asıl sezonun denetim kaydına yazılır. Spam için Origin/JSON, honeypot, IP başına geçici limit ve toplam açık talep sınırı var. Otomatik dış mesaj gönderilmez.
+
+31 Node testi ve 3 tarayıcı testi geçti (60 rota/boyut kontrolü dahil). Yeni testler: rol ayrımı, yanlış takip kodu, özel veri sızıntısı olmaması, doğrulama beyanı, saklama süresi, cross-origin reddi, istek limiti, sezon değişiminde takip. Mobil uçtan uca testte talep oluşturuldu, owner panelinden yanıtlandı ve kodla sonuç okundu. Dil değişiminde taslak metin korundu.
+
+Aşama 5'in yazılım akışları tamamlandı. Gerçek operatör/telefon/TikTok pilotu ve kurumun uygulanabilir gizlilik politikasının belirlenmesi dış önkoşul olarak açık kalır; bunlar tamamlanmış sayılmadı.

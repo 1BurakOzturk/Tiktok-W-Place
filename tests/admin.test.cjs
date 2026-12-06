@@ -38,5 +38,5 @@ test('schema v1 migrates without losing session data or exposing private bans',(
  const {spawnSync}=require('node:child_process');const backup=path.join(dir,'v1-backup.sqlite');
  assert.equal(spawnSync(process.execPath,['scripts/database.cjs','backup',file,backup]).status,0);
  const original=new DatabaseSync(file,{readOnly:true});assert.equal(original.prepare('PRAGMA user_version').get().user_version,1);original.close();
- const store=new GameStore(file);const game=new Game({store,clock:()=>0});assert.equal(game.snapshot().scores.tr,8);assert.equal(store.db.prepare('PRAGMA user_version').get().user_version,2);game.moderate({action:'ban',userId:'private-id'},'owner');assert.equal(JSON.stringify(game.snapshot()).includes('private-id'),false);store.close();}finally{fs.rmSync(dir,{recursive:true,force:true})}
+ const store=new GameStore(file);const game=new Game({store,clock:()=>0});assert.equal(game.snapshot().scores.tr,8);assert.equal(store.db.prepare('PRAGMA user_version').get().user_version,3);game.moderate({action:'ban',userId:'private-id'},'owner');assert.equal(JSON.stringify(game.snapshot()).includes('private-id'),false);store.close();}finally{fs.rmSync(dir,{recursive:true,force:true})}
 });
