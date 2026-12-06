@@ -1,3 +1,4 @@
+const channelBase=location.pathname.match(/^\/c\/[a-z][a-z0-9-]{0,31}(?=\/)/)?.[0]||'';
 let lang='en';try{lang=localStorage.getItem('birlikte.language')||'en'}catch{}if(!LOCALES[lang])lang='en';
 let session=null;
 const t=k=>MESSAGES[k][lang];
@@ -6,7 +7,7 @@ const select=document.querySelector('#admin-language');
 select.innerHTML=Object.entries(LOCALES).map(([id,l])=>`<option value="${id}">${l.name}</option>`).join('');select.value=lang;
 select.onchange=()=>{lang=select.value;try{localStorage.setItem('birlikte.language',lang)}catch{}render()};
 async function api(path,body){
- const response=await fetch('/api/admin/'+path,{method:body?'POST':'GET',credentials:'same-origin',headers:body?{'Content-Type':'application/json','X-CSRF-Token':session?.csrf||''}:{},body:body?JSON.stringify(body):undefined});
+ const response=await fetch(channelBase+'/api/admin/'+path,{method:body?'POST':'GET',credentials:'same-origin',headers:body?{'Content-Type':'application/json','X-CSRF-Token':session?.csrf||''}:{},body:body?JSON.stringify(body):undefined});
  const data=await response.json();if(!response.ok){if(response.status===401)session=null;throw Error(response.status===503?t('adminDisabled'):response.status===429?t('adminRate'):t('adminRejected'));}return data;
 }
 function message(text){document.querySelector('#admin-message').textContent=text}

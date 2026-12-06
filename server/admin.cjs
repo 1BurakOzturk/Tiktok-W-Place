@@ -9,7 +9,7 @@ async function jsonBody(req){
  let body='';for await(const chunk of req){body+=chunk;if(Buffer.byteLength(body)>8192)throw Error('Request too large')}
  return JSON.parse(body);
 }
-function adminHandler(game,{ownerHash=process.env.ADMIN_PASSWORD_HASH,moderatorHash=process.env.MODERATOR_PASSWORD_HASH,secureCookie=process.env.ADMIN_SECURE_COOKIE==='1',clock=Date.now}={}){
+function adminHandler(game,{ownerHash=process.env.ADMIN_PASSWORD_HASH,moderatorHash=process.env.MODERATOR_PASSWORD_HASH,secureCookie=process.env.ADMIN_SECURE_COOKIE==='1',clock=Date.now,cookiePath='/api/admin'}={}){
  const sessions=new Map(),attempts=new Map();
  const reply=(res,status,data)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data))};
  return async(req,res,url)=>{
@@ -32,7 +32,7 @@ function adminHandler(game,{ownerHash=process.env.ADMIN_PASSWORD_HASH,moderatorH
     if(sessions.size>=100){reply(res,503,{error:'Session capacity reached'});return true;}
     if(token)sessions.delete(token);const id=crypto.randomBytes(32).toString('hex');const csrf=crypto.randomBytes(32).toString('hex');
     sessions.set(id,{role,csrf,expires:now+8*3600000});
-    res.setHeader('Set-Cookie',`birlikte_admin=${id}; Path=/api/admin; HttpOnly; SameSite=Strict; Max-Age=28800${secureCookie||origin.startsWith('https:')?'; Secure':''}`);
+    res.setHeader('Set-Cookie',`birlikte_admin=${id}; Path=${cookiePath}; HttpOnly; SameSite=Strict; Max-Age=28800${secureCookie||origin.startsWith('https:')?'; Secure':''}`);
     reply(res,200,{role,csrf});return true;
    }
    if(!session){reply(res,401,{error:'Sign in required'});return true;}
@@ -40,7 +40,7 @@ function adminHandler(game,{ownerHash=process.env.ADMIN_PASSWORD_HASH,moderatorH
    if(req.headers['x-csrf-token']!==session.csrf){reply(res,403,{error:'CSRF token rejected'});return true;}
    if(req.method==='POST'&&url.pathname==='/api/admin/requests'){if(!game.store)throw Error('Storage required');reply(res,200,game.store.reviewRequest(await jsonBody(req),session.role,now));return true;}
    if(req.method==='POST'&&url.pathname==='/api/admin/logout'){
-    sessions.delete(token);res.setHeader('Set-Cookie','birlikte_admin=; Path=/api/admin; HttpOnly; SameSite=Strict; Max-Age=0');reply(res,200,{ok:true});return true;
+    sessions.delete(token);res.setHeader('Set-Cookie',`birlikte_admin=; Path=${cookiePath}; HttpOnly; SameSite=Strict; Max-Age=0`);reply(res,200,{ok:true});return true;
    }
    if(req.method==='POST'&&url.pathname==='/api/admin/moderate'){
     const body=await jsonBody(req);if(['approve','reject'].includes(body.action)&&session.role!=='owner'){reply(res,403,{error:'Owner role required'});return true;}

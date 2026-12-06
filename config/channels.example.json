@@ -1,0 +1,4 @@
+{"channels":[
+ {"id":"arena","labels":{"tr":"Oylama kanalı","en":"Voting channel","es":"Canal de votación","pt":"Canal de votação","id":"Kanal pemungutan suara"},"mode":"arena","theme":"flags","sessionId":"season-1","source":"simulation"},
+ {"id":"studio","labels":{"tr":"Ortak tuval","en":"Shared canvas","es":"Lienzo compartido","pt":"Tela coletiva","id":"Kanvas bersama"},"mode":"canvas","theme":"flags","sessionId":"season-1","source":"simulation"}
+]}

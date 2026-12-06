@@ -37,6 +37,14 @@ function createServer(game,adminOptions){
  server.on('close',()=>{clearInterval(cleanupTimer);clearInterval(clockTimer);game.off('change',send);for(const res of clients)res.end()});return server;
 }
 async function start(){
+ if(process.env.CHANNELS_FILE){
+  const config=JSON.parse(await fs.readFile(process.env.CHANNELS_FILE,'utf8'));
+  const server=require('./channels.cjs').createChannelServer(config,{dataDir:process.env.CHANNEL_DATA_DIR||path.join(root,'.runtime/channels'),allowTikTok:process.env.TIKTOK_ENABLED==='1'});
+  server.on('error',()=>{server.cleanup();console.error('Channel server listen failed');process.exitCode=1});
+  server.listen(Number(process.env.PORT||3000),'0.0.0.0',()=>console.log('birlikte channel server started'));
+  let stopped=false;const stop=()=>{if(stopped)return;stopped=true;server.close();server.closeAllConnections()};process.once('SIGTERM',stop);process.once('SIGINT',stop);return;
+ }
+
  const cooldown=Number(process.env.COOLDOWN_MS??60000);if(!Number.isFinite(cooldown)||cooldown<1000)throw Error('COOLDOWN_MS must be >= 1000');
  const simulate=process.env.SIMULATE==='1',enabled=process.env.TIKTOK_ENABLED==='1';
  if(simulate&&enabled)throw Error('SIMULATE and TIKTOK_ENABLED are mutually exclusive');

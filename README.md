@@ -131,3 +131,13 @@ Tema JSON'u: `id`, beş dilde `labels`, 2–12 seçenekten oluşan `options`. He
 İsteğe bağlı `image` yalnızca `/theme-assets/DOSYA.png` veya `.webp` yerel yoludur. Görsel dosyasını `theme-assets/` dizinine koyun; dosya kullanım hakkını doğrulayın. Dış URL, SVG ve yol geçişi kabul edilmez; dizin dışına çıkan symlink sunulmaz. `emoji` görsel yüklenemediğinde anlamı koruyan seçenek metniyle birlikte tutulur; şu an görsel yükleme ve dosya yönetimi paneli yoktur.
 
 Oy komutları aktif temanın ID, emoji, ad ve alias'larıyla çalışır; farklı temanın seçenekleri reddedilir. Site tema adını, seçenekleri, sıralamayı ve yardım komutlarını sunucudan alır. Seçeneğe dokunmak seçilen dilde komutu kopyalar. Altı seçenek kabarcık düzeni; 7–12 seçenek okunabilir ızgara düzeniyle gösterilir. Çoklu kanal yöneticisi ve OBS ekranı sonraki alt adımdır; şu anda tema dosyası operatör tarafından hazırlanır.
+
+## Çoklu kanal çalıştırma (aşama 7b)
+
+`CHANNELS_FILE=config/channels.example.json npm run dev` aynı sunucuda iki **yerel simülasyon** kanalı açar. Dosyada her kanal için `id`, beş dilde `labels`, `mode`, `theme`, `sessionId`, `source` (`disabled`/`simulation`/`tiktok`) ve isteğe bağlı TikTok `username` bulunur. En çok sekiz kanal; gerçek TikTok kaynağı için kullanıcı adı benzersiz olmalı ve ayrıca çalışma ortamında `TIKTOK_ENABLED=1` verilmelidir. Bu açık izin yoksa gerçek bağlantı başlatılmaz. Örnek kullanıcı adı uydurulmamıştır.
+
+Ana sayfa `/api/channels` verisiyle gerçek yapılandırılmış kanalları listeler; liste durumunu on saniyede bir yeniler. Kanal adresleri `/c/arena/`, `/c/studio/` biçimindedir. Oyun, destek formu ve yönetim API'leri aynı kanal önekini kullanır. Örneğin `/c/arena/admin.html` yalnızca arena kanalını kontrol eder; cookie yolu da kanalına özeldir. Aynı owner/moderator yapılandırması tüm kanallarda kullanılabilir ancak her kanala ayrı giriş yapılır. Farklı müşterilere ayrı yöneticiler atama modeli henüz yoktur.
+
+Her kanalın ayrı SQLite dosyası vardır: `.runtime/channels/KANAL.sqlite`. `CHANNEL_DATA_DIR` kök dizini değiştirir; tek kanalın `DATABASE_PATH` değişkeni çoklu modda kullanılmaz. Olay kimliği, hak, sezon, moderasyon, başvuru ve SSE akışı kanallar arasında ayrıdır. `sessionId` değişirse aynı kanal dosyasında yeni sezon açılır; geçmiş kayıt korunur. Aktif sezonun teması yeniden başlatmayla değişmez. Yapılandırma dosyası değişiklikleri şu an sunucu yeniden başlatılınca uygulanır; sıcak panelden kanal/tema düzenleme ve OBS görünümü sıradaki alt adımdır.
+
+Kanalın destek adresini ve takip kodunu birlikte saklamak gerekir; başka kanalın veritabanı o kodu tanımaz. Çoklu çalışma bir sunucu sürecinde doğrulandı; dağıtık süreçler arası fan-out/üretim ölçeği henüz doğrulanmadı.

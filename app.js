@@ -1,5 +1,7 @@
+const channelBase=location.pathname.match(/^\/c\/[a-z][a-z0-9-]{0,31}(?=\/)/)?.[0]||'';
 const main = document.querySelector('main');
 let backendState=null;
+let channelDirectory=null;
 let backendReceivedAt=performance.now();
 
 function preferredLanguage() {
@@ -31,14 +33,19 @@ function shell() {
   document.documentElement.lang = language;
   document.title = `birlikte — ${t('changes')}`;
   document.querySelector('.skip').textContent = t('skip');
-  document.querySelector('header').innerHTML = `<a class="brand" href="#live" aria-label="birlikte · ${t('home')}"><span class="brandmark">✳</span> birlikte<span class="brand-dot">.</span></a><nav aria-label="${t('nav')}"><a href="#live" data-route="live">${t('live')}<span class="nav-dot"></span></a><a href="#archive" data-route="archive">${t('seasons')}</a><button class="nav-help" data-help aria-label="${t('how')}">${t('how')}<span>${arrow}</span></button></nav><div class="header-tools"><span class="edition">${t('edition')}</span><label class="language-label"><span aria-hidden="true">◎</span><select id="language" aria-label="Language / Dil">${Object.entries(LOCALES).map(([id,l])=>`<option value="${id}" ${id===language?'selected':''}>${l.name}</option>`).join('')}</select></label></div>`;
-  document.querySelector('footer').innerHTML = `<a class="brand" href="#live">birlikte.</a><span>${t('tagline')}</span><span>${t('prototype')}</span>${['http:','https:'].includes(location.protocol)?`<a href="/support.html">${t('supportTitle')}</a>`:''}`;
+  document.querySelector('header').innerHTML = `<a class="brand" href="${channelBase?'/':'#live'}" aria-label="birlikte · ${t('home')}"><span class="brandmark">✳</span> birlikte<span class="brand-dot">.</span></a><nav aria-label="${t('nav')}"><a href="${channelBase?'/':'#live'}" data-route="live">${t('live')}<span class="nav-dot"></span></a><a href="#archive" data-route="archive">${t('seasons')}</a><button class="nav-help" data-help aria-label="${t('how')}">${t('how')}<span>${arrow}</span></button></nav><div class="header-tools"><span class="edition">${t('edition')}</span><label class="language-label"><span aria-hidden="true">◎</span><select id="language" aria-label="Language / Dil">${Object.entries(LOCALES).map(([id,l])=>`<option value="${id}" ${id===language?'selected':''}>${l.name}</option>`).join('')}</select></label></div>`;
+  document.querySelector('footer').innerHTML = `<a class="brand" href="#live">birlikte.</a><span>${t('tagline')}</span><span>${t('prototype')}</span>${['http:','https:'].includes(location.protocol)?`<a href="${channelBase}/support.html">${t('supportTitle')}</a>`:''}`;
 }
 function home() {
+  if(channelDirectory){directoryHome();return;}
   main.innerHTML = `<section class="hero"><div><span class="eyebrow">${t('heroLabel')}</span><h1>${t('heroTitle')}<br><em>${t('heroAccent')}</em></h1></div><p>${t('heroDescription')}</p></section><div class="topline"><div class="segmented" aria-label="${t('filter')}">${[['all','all'],['arena','voting'],['canvas','canvas']].map(([v,k])=>`<button data-filter="${v}" class="${filter===v?'selected':''}" aria-pressed="${filter===v}">${t(k)}</button>`).join('')}</div><span class="quiet"><i class="dot"></i>${t('samples')}</span></div><section class="live-grid" aria-label="${t('all')}">${filter!=='canvas'?`<a href="#arena" class="game-card">${art('arena')}<div class="card-info"><div class="card-title"><h2>${t('arenaTitle')}</h2><span class="arrow">${arrow}</span></div><p>${t('themeDescription')}</p>${account('@birlikte.arena')}</div></a>`:''}${filter!=='arena'?`<a href="#canvas" class="game-card">${art('canvas')}<div class="card-info"><div class="card-title"><h2>${t('canvasTitle')}</h2><span class="arrow">${arrow}</span></div><p>${t('canvasDescription')}</p>${account('@birlikte.tuval')}</div></a>`:''}</section><section class="how-strip"><div><h2>${t('spectator')}</h2><p>${t('joinDescription')}</p></div><div class="steps">${[1,2,3].map(n=>`<div class="step"><i>${n}</i>${t('step'+n)}</div>${n<3?'<span>→</span>':''}`).join('')}</div></section><p class="demo-banner">${t('demoNotice')}</p>`;
   drawArt();
 }
-function detailHeader(title,subtitle,kind) { return `<a class="back" href="#live">← ${t('all')}</a><section class="detail-title"><div><span class="eyebrow">${kind} <span style="color:#929b8b">/ ${t('season')} 01</span></span><h1>${title}</h1><p>${subtitle}</p></div><button class="primary" data-tiktok>${t('tiktok')} ${arrow}</button></section>`; }
+function directoryHome(){
+ const channels=channelDirectory.filter(c=>filter==='all'||c.mode===filter);
+ main.innerHTML=`<section class="hero"><div><span class="eyebrow">${t('configuredChannels')}</span><h1>${t('heroTitle')}<br><em>${t('heroAccent')}</em></h1></div><p>${t('heroDescription')}</p></section><div class="topline"><div class="segmented" aria-label="${t('filter')}">${[['all','all'],['arena','voting'],['canvas','canvas']].map(([v,k])=>`<button data-filter="${v}" class="${filter===v?'selected':''}" aria-pressed="${filter===v}">${t(k)}</button>`).join('')}</div><span class="quiet">${format(channelDirectory.length)} ${t('channelWord')}</span></div><section class="live-grid">${channels.map(c=>`<a class="game-card channel-card" data-channel="${c.id}" href="/c/${c.id}/#${c.mode}"><div class="channel-art"><span class="pill">${t(c.source==='simulation'?'demoStream':c.status==='connected'?'live':'offline')}</span><div class="channel-icons">${c.mode==='arena'?c.theme.options.slice(0,6).map(o=>`<span>${escapeHTML(o.emoji)}</span>`).join(''):'<span>▦</span>'}</div><span>${escapeHTML(c.mode==='arena'?c.theme.labels[language]:t('canvas'))}</span></div><div class="card-info"><div class="card-title"><h2>${escapeHTML(c.labels[language])}</h2><span class="arrow">${arrow}</span></div><p>${escapeHTML(c.username?'@'+c.username:t('noLiveAccount'))}</p><span class="quiet">${t('season')} · ${t(c.season.status==='closed'?'seasonClosed':'seasonOpen')}</span></div></a>`).join('')||`<p class="empty">${t('noChannels')}</p>`}</section>`;
+}
+function detailHeader(title,subtitle,kind) { return `<a class="back" href="${channelBase?'/':'#live'}">← ${t('all')}</a><section class="detail-title"><div><span class="eyebrow">${kind} <span style="color:#929b8b">/ ${t('season')} 01</span></span><h1>${title}</h1><p>${subtitle}</p></div><button class="primary" data-tiktok>${t('tiktok')} ${arrow}</button></section>`; }
 function command(text) { return `<div class="command"><code id="command">${text}</code><button class="copy" data-copy aria-label="${t('copy')}">${t('copy')} ${arrow}</button></div>`; }
 function arena() {
   const selected = flagData.find(f => f[0] === country);
@@ -127,6 +134,7 @@ function updateRoundClock(){
  node.textContent=state.season.status==='closed'?t('seasonClosed'):`${t('round')} ${format(state.round.number)} · ${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;
 }
 function applyBackend(){
+  if(channelDirectory)return;
   let banner=document.querySelector('#connection-status');
   if(!banner){banner=document.createElement('div');banner.id='connection-status';banner.className='demo-banner connection-status';banner.setAttribute('role','status');main.prepend(banner);}
   const state=backendState;
@@ -153,11 +161,23 @@ function applyBackend(){
     const canvas=document.querySelector('#painting');if(canvas){paint(canvas);const ctx=canvas.getContext('2d');for(const [point,c] of Object.entries(state.pixels)){ctx.fillStyle=palette.find(p=>p[0]===c)[1];ctx.fillRect(...point.split(',').map(Number),1,1);}}
   }
 }
-function connectBackend(){
+function scheduleDirectoryRefresh(){
+ setTimeout(async()=>{
+  if(document.hidden){scheduleDirectoryRefresh();return;}
+  try{const response=await fetch('/api/channels');if(response.ok){const data=await response.json();if(Array.isArray(data.channels)&&JSON.stringify(data.channels)!==JSON.stringify(channelDirectory)){channelDirectory=data.channels;if(!location.hash||location.hash==='#live')render(false)}}}catch{}
+  scheduleDirectoryRefresh();
+ },10000);
+}
+async function connectBackend(){
   if(!['http:','https:'].includes(location.protocol)||typeof EventSource==='undefined')return;
-  const stream=new EventSource('/api/events');
+  if(!channelBase){try{
+    const response=await fetch('/api/channels');
+    if(response.ok){const data=await response.json();if(Array.isArray(data.channels)){channelDirectory=data.channels;render(false);scheduleDirectoryRefresh();return;}}
+  }catch{}}
+  const stream=new EventSource(channelBase+'/api/events');
   stream.onmessage=e=>{try{
     const previous=JSON.stringify(backendState?.theme);backendState=JSON.parse(e.data);backendReceivedAt=performance.now();
+    if(channelBase&&(!location.hash||location.hash==='#live'))history.replaceState(null,'','#'+backendState.mode);
     if(backendState.theme){flagData=backendState.theme.options.map(o=>[o.id,o.emoji,backendState.scores[o.id]||0]);if(!flagData.some(o=>o[0]===country))country=flagData[0][0];}
     if(previous!==JSON.stringify(backendState.theme))render(false);else applyBackend();
   }catch{}};

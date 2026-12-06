@@ -2,6 +2,13 @@
 const LOCALES={tr:{name:'Türkçe',locale:'tr-TR',vote:'oy',paint:'boya',downvote:'eksi',colors:['mavi','yesil','sari','kirmizi','pembe','mor','beyaz','siyah'],countries:['Türkiye','Brezilya','ABD','Endonezya','Japonya','Almanya']},en:{name:'English',locale:'en-US',vote:'vote',paint:'paint',downvote:'downvote',colors:['blue','green','yellow','red','pink','purple','white','black'],countries:['Türkiye','Brazil','USA','Indonesia','Japan','Germany']},es:{name:'Español',locale:'es-ES',vote:'votar',paint:'pintar',downvote:'restar',colors:['azul','verde','amarillo','rojo','rosa','morado','blanco','negro'],countries:['Turquía','Brasil','EE. UU.','Indonesia','Japón','Alemania']},pt:{name:'Português',locale:'pt-BR',vote:'votar',paint:'pintar',downvote:'reduzir',colors:['azul','verde','amarelo','vermelho','rosa','roxo','branco','preto'],countries:['Turquia','Brasil','EUA','Indonésia','Japão','Alemanha']},id:{name:'Bahasa Indonesia',locale:'id-ID',vote:'pilih',paint:'warnai',downvote:'kurangi',colors:['biru','hijau','kuning','merah','merah muda','ungu','putih','hitam'],countries:['Turki','Brasil','AS','Indonesia','Jepang','Jerman']}};
 const MESSAGES={};
 const rows=[
+['configuredChannels','TOPLULUK KANALLARI','COMMUNITY CHANNELS','CANALES DE LA COMUNIDAD','CANAIS DA COMUNIDADE','KANAL KOMUNITAS'],
+['channelWord','kanal','channels','canales','canais','kanal'],
+['offline','Yayın bağlantısı kapalı','Stream disconnected','Emisión desconectada','Live desconectada','Live terputus'],
+['noLiveAccount','Gerçek yayın hesabı henüz eklenmedi','No real LIVE account configured','Sin cuenta LIVE configurada','Nenhuma conta LIVE configurada','Akun LIVE belum dikonfigurasi'],
+['seasonOpen','Sezon açık','Season open','Temporada abierta','Temporada aberta','Musim terbuka'],
+['noChannels','Bu filtrede kanal bulunamadı.','No channels match this filter.','No hay canales con este filtro.','Nenhum canal neste filtro.','Tidak ada kanal dengan filter ini.'],
+
 ['themeDescription','Seçeneğini seç. Yorumunla alanını büyüt.','Pick your favorite. Grow its space with a comment.','Elige tu favorito. Hazlo crecer con un comentario.','Escolha seu favorito. Amplie seu espaço com um comentário.','Pilih favoritmu. Perluas areanya dengan komentar.'],
 ['selectOption','Bir seçeneğe dokun, komutunu kopyala.','Tap an option to copy its command.','Toca una opción para copiar su comando.','Toque em uma opção para copiar o comando.','Ketuk pilihan untuk menyalin perintahnya.'],
 ['choicesWord','seçenek','options','opciones','opções','pilihan'],

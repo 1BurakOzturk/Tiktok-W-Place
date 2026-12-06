@@ -19,7 +19,7 @@ class Game extends EventEmitter {
  export(){return structuredClone({version:1,state:this.state,last:[...this.last],startsAt:this.startsAt})}
  restore(payload){
   if(payload.version!==1||!payload.state?.season||!Array.isArray(payload.last))throw Error('Invalid saved session');
-  const transport={status:this.state.status,source:this.state.source,username:this.state.username,connection:this.state.connection};
+  const transport={status:this.state.status,source:this.state.source,username:this.state.username,connection:this.state.connection,channel:this.state.channel};
   this.state=structuredClone(payload.state);this.state.moderation??={paused:false,blockedUsers:[],locks:[],review:'pending'};Object.assign(this.state,transport);
   this.theme=getTheme(this.state.theme||'flags');this.state.theme=this.theme;
   this.rules=rulesFor(this.state.rules);this.state.rules=this.rules;this.mode=this.state.mode;this.cooldown=this.rules.cooldownMs;this.startsAt=payload.startsAt;this.last=new Map(payload.last);

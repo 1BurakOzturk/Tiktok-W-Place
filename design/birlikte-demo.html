@@ -9,6 +9,7 @@
 .admin-form{max-width:620px;margin-top:22px;display:grid;gap:18px}.admin-form label{display:grid;gap:8px;font-size:14px}.admin-form input,.admin-form select,#admin-language{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:10px;max-width:100%;background:white;color:var(--ink)}#action-fields{display:grid;gap:12px}.admin-history{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.admin-form button:disabled{opacity:.5;cursor:wait}
 .support-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.support-grid .admin-form{max-width:none}.admin-form textarea{font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;resize:vertical;min-height:90px;color:var(--ink);background:white}.honeypot{position:absolute;left:-10000px;max-width:1px;opacity:0;pointer-events:none}@media(max-width:640px){.support-grid{grid-template-columns:1fr}#support-language{max-width:150px}}
 .option-image{width:52px;height:52px;object-fit:contain;vertical-align:middle}.rank .option-image{width:24px;height:24px}#country-title .option-image{width:28px;height:28px}.arena-stage[data-dense="true"]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;height:auto;min-height:420px;padding:30px 0}.arena-stage[data-dense="true"] .bubble{position:static;width:100%;height:auto;aspect-ratio:1;max-width:130px;align-self:center;justify-self:center}.arena-stage[data-dense="true"] .bubble b{font-size:11px;max-width:95%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.arena-stage[data-dense="true"] .bubble .flag{font-size:30px}@media(max-width:640px){.arena-stage[data-dense="true"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.arena-stage[data-dense="true"] .bubble b{font-size:10px}.arena-stage[data-dense="true"] .option-image{width:36px;height:36px}}
+.channel-art{min-height:280px;background:#e8ecdf;padding:22px;display:flex;flex-direction:column;align-items:flex-start;gap:20px;font-size:13px;font-weight:600}.channel-icons{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px;flex:1;align-self:center}.channel-icons span{font-size:48px;line-height:1.2}.channel-card:nth-child(even) .channel-art{background:#e6eaf0}.channel-card .card-info .quiet{margin-top:10px}
 </style></head>
 <body><a class="skip" href="#main">İçeriğe geç</a><header><a class="brand" href="#live" aria-label="birlikte ana sayfa"><span class="brandmark">✳</span> birlikte<span class="brand-dot">.</span></a><nav aria-label="Ana gezinme"><a href="#live" data-route="live">Canlı <span class="nav-dot"></span></a><a href="#archive" data-route="archive">Sezonlar</a><button class="nav-help" data-help>Nasıl oynanır? <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></button></nav><span class="edition">TOPLULUK OYUN ALANI</span></header>
 <main id="main"></main><footer><a class="brand" href="#live">birlikte.</a><span>Bir yorum. Binlerce ihtimal.</span><span>Tasarım prototipi · Tüm veriler örnektir.</span></footer>
@@ -57,6 +58,13 @@
 const LOCALES={tr:{name:'Türkçe',locale:'tr-TR',vote:'oy',paint:'boya',downvote:'eksi',colors:['mavi','yesil','sari','kirmizi','pembe','mor','beyaz','siyah'],countries:['Türkiye','Brezilya','ABD','Endonezya','Japonya','Almanya']},en:{name:'English',locale:'en-US',vote:'vote',paint:'paint',downvote:'downvote',colors:['blue','green','yellow','red','pink','purple','white','black'],countries:['Türkiye','Brazil','USA','Indonesia','Japan','Germany']},es:{name:'Español',locale:'es-ES',vote:'votar',paint:'pintar',downvote:'restar',colors:['azul','verde','amarillo','rojo','rosa','morado','blanco','negro'],countries:['Turquía','Brasil','EE. UU.','Indonesia','Japón','Alemania']},pt:{name:'Português',locale:'pt-BR',vote:'votar',paint:'pintar',downvote:'reduzir',colors:['azul','verde','amarelo','vermelho','rosa','roxo','branco','preto'],countries:['Turquia','Brasil','EUA','Indonésia','Japão','Alemanha']},id:{name:'Bahasa Indonesia',locale:'id-ID',vote:'pilih',paint:'warnai',downvote:'kurangi',colors:['biru','hijau','kuning','merah','merah muda','ungu','putih','hitam'],countries:['Turki','Brasil','AS','Indonesia','Jepang','Jerman']}};
 const MESSAGES={};
 const rows=[
+['configuredChannels','TOPLULUK KANALLARI','COMMUNITY CHANNELS','CANALES DE LA COMUNIDAD','CANAIS DA COMUNIDADE','KANAL KOMUNITAS'],
+['channelWord','kanal','channels','canales','canais','kanal'],
+['offline','Yayın bağlantısı kapalı','Stream disconnected','Emisión desconectada','Live desconectada','Live terputus'],
+['noLiveAccount','Gerçek yayın hesabı henüz eklenmedi','No real LIVE account configured','Sin cuenta LIVE configurada','Nenhuma conta LIVE configurada','Akun LIVE belum dikonfigurasi'],
+['seasonOpen','Sezon açık','Season open','Temporada abierta','Temporada aberta','Musim terbuka'],
+['noChannels','Bu filtrede kanal bulunamadı.','No channels match this filter.','No hay canales con este filtro.','Nenhum canal neste filtro.','Tidak ada kanal dengan filter ini.'],
+
 ['themeDescription','Seçeneğini seç. Yorumunla alanını büyüt.','Pick your favorite. Grow its space with a comment.','Elige tu favorito. Hazlo crecer con un comentario.','Escolha seu favorito. Amplie seu espaço com um comentário.','Pilih favoritmu. Perluas areanya dengan komentar.'],
 ['selectOption','Bir seçeneğe dokun, komutunu kopyala.','Tap an option to copy its command.','Toca una opción para copiar su comando.','Toque em uma opção para copiar o comando.','Ketuk pilihan untuk menyalin perintahnya.'],
 ['choicesWord','seçenek','options','opciones','opções','pilihan'],
@@ -239,8 +247,10 @@ const rows=[
 ];
 for(const [key,...values] of rows){if(values.length!==5)throw Error('Incomplete translation: '+key);MESSAGES[key]=Object.fromEntries(Object.keys(LOCALES).map((lang,i)=>[lang,values[i]]));}
 if(typeof module!=='undefined')module.exports={LOCALES,MESSAGES};
-</script><script>const main = document.querySelector('main');
+</script><script>const channelBase=location.pathname.match(/^\/c\/[a-z][a-z0-9-]{0,31}(?=\/)/)?.[0]||'';
+const main = document.querySelector('main');
 let backendState=null;
+let channelDirectory=null;
 let backendReceivedAt=performance.now();
 
 function preferredLanguage() {
@@ -272,14 +282,19 @@ function shell() {
   document.documentElement.lang = language;
   document.title = `birlikte — ${t('changes')}`;
   document.querySelector('.skip').textContent = t('skip');
-  document.querySelector('header').innerHTML = `<a class="brand" href="#live" aria-label="birlikte · ${t('home')}"><span class="brandmark">✳</span> birlikte<span class="brand-dot">.</span></a><nav aria-label="${t('nav')}"><a href="#live" data-route="live">${t('live')}<span class="nav-dot"></span></a><a href="#archive" data-route="archive">${t('seasons')}</a><button class="nav-help" data-help aria-label="${t('how')}">${t('how')}<span>${arrow}</span></button></nav><div class="header-tools"><span class="edition">${t('edition')}</span><label class="language-label"><span aria-hidden="true">◎</span><select id="language" aria-label="Language / Dil">${Object.entries(LOCALES).map(([id,l])=>`<option value="${id}" ${id===language?'selected':''}>${l.name}</option>`).join('')}</select></label></div>`;
-  document.querySelector('footer').innerHTML = `<a class="brand" href="#live">birlikte.</a><span>${t('tagline')}</span><span>${t('prototype')}</span>${['http:','https:'].includes(location.protocol)?`<a href="/support.html">${t('supportTitle')}</a>`:''}`;
+  document.querySelector('header').innerHTML = `<a class="brand" href="${channelBase?'/':'#live'}" aria-label="birlikte · ${t('home')}"><span class="brandmark">✳</span> birlikte<span class="brand-dot">.</span></a><nav aria-label="${t('nav')}"><a href="${channelBase?'/':'#live'}" data-route="live">${t('live')}<span class="nav-dot"></span></a><a href="#archive" data-route="archive">${t('seasons')}</a><button class="nav-help" data-help aria-label="${t('how')}">${t('how')}<span>${arrow}</span></button></nav><div class="header-tools"><span class="edition">${t('edition')}</span><label class="language-label"><span aria-hidden="true">◎</span><select id="language" aria-label="Language / Dil">${Object.entries(LOCALES).map(([id,l])=>`<option value="${id}" ${id===language?'selected':''}>${l.name}</option>`).join('')}</select></label></div>`;
+  document.querySelector('footer').innerHTML = `<a class="brand" href="#live">birlikte.</a><span>${t('tagline')}</span><span>${t('prototype')}</span>${['http:','https:'].includes(location.protocol)?`<a href="${channelBase}/support.html">${t('supportTitle')}</a>`:''}`;
 }
 function home() {
+  if(channelDirectory){directoryHome();return;}
   main.innerHTML = `<section class="hero"><div><span class="eyebrow">${t('heroLabel')}</span><h1>${t('heroTitle')}<br><em>${t('heroAccent')}</em></h1></div><p>${t('heroDescription')}</p></section><div class="topline"><div class="segmented" aria-label="${t('filter')}">${[['all','all'],['arena','voting'],['canvas','canvas']].map(([v,k])=>`<button data-filter="${v}" class="${filter===v?'selected':''}" aria-pressed="${filter===v}">${t(k)}</button>`).join('')}</div><span class="quiet"><i class="dot"></i>${t('samples')}</span></div><section class="live-grid" aria-label="${t('all')}">${filter!=='canvas'?`<a href="#arena" class="game-card">${art('arena')}<div class="card-info"><div class="card-title"><h2>${t('arenaTitle')}</h2><span class="arrow">${arrow}</span></div><p>${t('themeDescription')}</p>${account('@birlikte.arena')}</div></a>`:''}${filter!=='arena'?`<a href="#canvas" class="game-card">${art('canvas')}<div class="card-info"><div class="card-title"><h2>${t('canvasTitle')}</h2><span class="arrow">${arrow}</span></div><p>${t('canvasDescription')}</p>${account('@birlikte.tuval')}</div></a>`:''}</section><section class="how-strip"><div><h2>${t('spectator')}</h2><p>${t('joinDescription')}</p></div><div class="steps">${[1,2,3].map(n=>`<div class="step"><i>${n}</i>${t('step'+n)}</div>${n<3?'<span>→</span>':''}`).join('')}</div></section><p class="demo-banner">${t('demoNotice')}</p>`;
   drawArt();
 }
-function detailHeader(title,subtitle,kind) { return `<a class="back" href="#live">← ${t('all')}</a><section class="detail-title"><div><span class="eyebrow">${kind} <span style="color:#929b8b">/ ${t('season')} 01</span></span><h1>${title}</h1><p>${subtitle}</p></div><button class="primary" data-tiktok>${t('tiktok')} ${arrow}</button></section>`; }
+function directoryHome(){
+ const channels=channelDirectory.filter(c=>filter==='all'||c.mode===filter);
+ main.innerHTML=`<section class="hero"><div><span class="eyebrow">${t('configuredChannels')}</span><h1>${t('heroTitle')}<br><em>${t('heroAccent')}</em></h1></div><p>${t('heroDescription')}</p></section><div class="topline"><div class="segmented" aria-label="${t('filter')}">${[['all','all'],['arena','voting'],['canvas','canvas']].map(([v,k])=>`<button data-filter="${v}" class="${filter===v?'selected':''}" aria-pressed="${filter===v}">${t(k)}</button>`).join('')}</div><span class="quiet">${format(channelDirectory.length)} ${t('channelWord')}</span></div><section class="live-grid">${channels.map(c=>`<a class="game-card channel-card" data-channel="${c.id}" href="/c/${c.id}/#${c.mode}"><div class="channel-art"><span class="pill">${t(c.source==='simulation'?'demoStream':c.status==='connected'?'live':'offline')}</span><div class="channel-icons">${c.mode==='arena'?c.theme.options.slice(0,6).map(o=>`<span>${escapeHTML(o.emoji)}</span>`).join(''):'<span>▦</span>'}</div><span>${escapeHTML(c.mode==='arena'?c.theme.labels[language]:t('canvas'))}</span></div><div class="card-info"><div class="card-title"><h2>${escapeHTML(c.labels[language])}</h2><span class="arrow">${arrow}</span></div><p>${escapeHTML(c.username?'@'+c.username:t('noLiveAccount'))}</p><span class="quiet">${t('season')} · ${t(c.season.status==='closed'?'seasonClosed':'seasonOpen')}</span></div></a>`).join('')||`<p class="empty">${t('noChannels')}</p>`}</section>`;
+}
+function detailHeader(title,subtitle,kind) { return `<a class="back" href="${channelBase?'/':'#live'}">← ${t('all')}</a><section class="detail-title"><div><span class="eyebrow">${kind} <span style="color:#929b8b">/ ${t('season')} 01</span></span><h1>${title}</h1><p>${subtitle}</p></div><button class="primary" data-tiktok>${t('tiktok')} ${arrow}</button></section>`; }
 function command(text) { return `<div class="command"><code id="command">${text}</code><button class="copy" data-copy aria-label="${t('copy')}">${t('copy')} ${arrow}</button></div>`; }
 function arena() {
   const selected = flagData.find(f => f[0] === country);
@@ -368,6 +383,7 @@ function updateRoundClock(){
  node.textContent=state.season.status==='closed'?t('seasonClosed'):`${t('round')} ${format(state.round.number)} · ${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;
 }
 function applyBackend(){
+  if(channelDirectory)return;
   let banner=document.querySelector('#connection-status');
   if(!banner){banner=document.createElement('div');banner.id='connection-status';banner.className='demo-banner connection-status';banner.setAttribute('role','status');main.prepend(banner);}
   const state=backendState;
@@ -394,11 +410,23 @@ function applyBackend(){
     const canvas=document.querySelector('#painting');if(canvas){paint(canvas);const ctx=canvas.getContext('2d');for(const [point,c] of Object.entries(state.pixels)){ctx.fillStyle=palette.find(p=>p[0]===c)[1];ctx.fillRect(...point.split(',').map(Number),1,1);}}
   }
 }
-function connectBackend(){
+function scheduleDirectoryRefresh(){
+ setTimeout(async()=>{
+  if(document.hidden){scheduleDirectoryRefresh();return;}
+  try{const response=await fetch('/api/channels');if(response.ok){const data=await response.json();if(Array.isArray(data.channels)&&JSON.stringify(data.channels)!==JSON.stringify(channelDirectory)){channelDirectory=data.channels;if(!location.hash||location.hash==='#live')render(false)}}}catch{}
+  scheduleDirectoryRefresh();
+ },10000);
+}
+async function connectBackend(){
   if(!['http:','https:'].includes(location.protocol)||typeof EventSource==='undefined')return;
-  const stream=new EventSource('/api/events');
+  if(!channelBase){try{
+    const response=await fetch('/api/channels');
+    if(response.ok){const data=await response.json();if(Array.isArray(data.channels)){channelDirectory=data.channels;render(false);scheduleDirectoryRefresh();return;}}
+  }catch{}}
+  const stream=new EventSource(channelBase+'/api/events');
   stream.onmessage=e=>{try{
     const previous=JSON.stringify(backendState?.theme);backendState=JSON.parse(e.data);backendReceivedAt=performance.now();
+    if(channelBase&&(!location.hash||location.hash==='#live'))history.replaceState(null,'','#'+backendState.mode);
     if(backendState.theme){flagData=backendState.theme.options.map(o=>[o.id,o.emoji,backendState.scores[o.id]||0]);if(!flagData.some(o=>o[0]===country))country=flagData[0][0];}
     if(previous!==JSON.stringify(backendState.theme))render(false);else applyBackend();
   }catch{}};

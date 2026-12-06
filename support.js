@@ -1,3 +1,4 @@
+const channelBase=location.pathname.match(/^\/c\/[a-z][a-z0-9-]{0,31}(?=\/)/)?.[0]||'';
 let language='en';try{language=localStorage.getItem('birlikte.language')||navigator.language.split('-')[0]}catch{}if(!LOCALES[language])language='en';
 const t=key=>MESSAGES[key][language];const root=document.querySelector('#support-main');let receipt='';
 const languageSelect=document.querySelector('#support-language');languageSelect.innerHTML=Object.entries(LOCALES).map(([id,l])=>`<option value="${id}">${l.name}</option>`).join('');languageSelect.value=language;
@@ -9,7 +10,7 @@ function render(){
 root.addEventListener('submit',async event=>{
  event.preventDefault();const form=event.target,button=form.querySelector('button');button.disabled=true;
  try{
-  const data=Object.fromEntries(new FormData(form));const response=await fetch(form.id==='new-request'?'/api/requests':'/api/requests/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await response.json();
+  const data=Object.fromEntries(new FormData(form));const response=await fetch(channelBase+(form.id==='new-request'?'/api/requests':'/api/requests/status'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await response.json();
   if(!response.ok)throw Error(t(response.status===429?'requestWait':'requestError'));
   if(form.id==='new-request'){receipt=result.receipt;render();root.querySelector('#support-message').textContent=t('requestReceived');const input=root.querySelector('#receipt');input.focus();input.select();}
   else root.querySelector('#request-result').textContent=`${t('request_'+result.status)}${result.reply?' · '+result.reply:''}`;

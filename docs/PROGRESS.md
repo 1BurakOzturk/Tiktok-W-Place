@@ -68,3 +68,13 @@ Bayrak ve hayvan temaları ortak doğrulayıcıya taşındı. Yeni sezon JSON te
 Arayüz seçenekleri, isimleri, yardım örnekleri ve sıralamayı tema verisinden kuruyor. Komut deneme alanı da aktif temayı kullanıyor. Altı seçenek üzeri ızgara düzeni eklendi; 320 px'de 12 seçenek test edildi. Çoklu kanal yöneticisi, panelden tema yönetimi ve OBS ekranı henüz tamamlanmadı.
 
 Sonuç: 44 Node testi ve 4 tarayıcı testi geçti; mevcut 60 rota/boyut kontrolü korunuyor. Yeni mobil test hayvan teması, iki dilde komut/alias, puan güncellemesi ve 12 seçenekli temanın 320 px görünümünü doğruladı. Son görsel hata yakalayıcı eklemesinden sonra tema tarayıcı testi tekrar geçti; eksik yerel görsel emojiye döner. Gerçek hayvan fotoğrafı/film afişi veya lisanssız içerik eklenmedi.
+
+## Aşama 7b — çoklu kanal çalışma zamanı
+
+Yapılandırma dosyasından en çok sekiz bağımsız kanal açılabiliyor. Her kanal ayrı SQLite dosyası, sezon anahtarı, oyun, moderasyon oturumu ve SSE hattına sahip. Gerçek TikTok bağlantısı için kanal kaynağına ek olarak TIKTOK_ENABLED=1 açık izni gerekiyor. Örnek dosya yalnızca iki simülasyon kanalı içeriyor. Yapılandırılmış kanallar ana sayfada listeleniyor; durum listesi on saniyede bir yenileniyor.
+
+Sunucu testinde iki kanal aynı kullanıcı/olay kimliğiyle kendi seçeneklerini bağımsız işledi. Bir kanalda durdurma diğerini etkilemedi. A kanalının cookie'si B'de giriş sağlamadı; SSE B'nin durumunu taşıdı. Mobil tarayıcı testinde ana sayfadan arena ve tuvale geçildi; yönetim ve içerik başvurusu doğru kanala gitti. Kanal bulunamadığında veya önek dışı yönetim çağrısında erişim reddedildi.
+
+Bu alt adım kanal yapılandırmasını dosyadan okur; panelden sıcak kanal/tema yönetimi, OBS ve gerçek eşzamanlı TikTok yayınları henüz doğrulanmadı.
+
+Sonuç: mevcut 46 Node testine ek açık TikTok opt-in testi geçti (47 ayrı test). Beş tarayıcı testi geçti; çoklu kanal uçtan uca senaryosu dahil. Kanal yönetimi gerçek yayın hesabı açmaz veya giriş yapmaz. Gerçek eşzamanlı TikTok yayını hâlâ dış koşulları bekler.
