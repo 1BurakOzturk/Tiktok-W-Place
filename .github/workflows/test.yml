@@ -14,6 +14,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npx playwright install --with-deps chromium
+      - run: google-chrome --version
       - run: npm run test:ui
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
       - run: npm run build:demo
