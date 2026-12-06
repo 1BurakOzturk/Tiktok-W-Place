@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f5f2"><title>birlikte — Bir yorumla değişir.</title><style>:root{--bg:#f5f5f2;--ink:#202622;--muted:#626b64;--line:#dfe2db;--accent:#355b36;--lime:#d0f18a;--white:#fff;--radius:24px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}button,a,input{font:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer}button,a{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #4877b8;outline-offset:4px}button{color:inherit}header{height:94px;max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:0 5%;border-bottom:1px solid var(--line)}.brand{font-size:29px;font-weight:800;letter-spacing:-1.7px;display:flex;align-items:center;gap:8px}.brandmark{font-size:36px;color:var(--accent);line-height:1}.brand-dot{color:var(--accent);margin-left:-8px}nav{display:flex;align-items:center;gap:34px}nav a,nav button{min-height:44px;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}nav a.active{color:var(--accent)}.nav-help{border:0;background:none;padding:0}.nav-help span{color:var(--muted);margin-left:6px}.nav-dot,.dot{width:6px;height:6px;border-radius:50%;background:#388647;display:inline-block}.edition,.eyebrow{font-size:11px;letter-spacing:1.7px;font-weight:700}.edition{color:var(--muted)}main{max-width:1280px;padding:52px 24px 68px;margin:auto;min-height:75vh}.hero{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:38px}.eyebrow{display:block;color:var(--accent);margin-bottom:18px}h1{font-size:clamp(38px,4.6vw,66px);letter-spacing:-3.3px;line-height:1.06;margin:0;font-weight:650}h1 em{font-style:normal;color:#71816c}p{line-height:1.65;color:var(--muted)}.hero p{max-width:320px;margin:0 0 3px;font-size:15px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 20px}.segmented{display:flex;padding:4px;background:#e9ebe4;border-radius:13px;gap:3px}.segmented button{border:0;background:none;padding:10px 16px;min-height:44px;border-radius:10px;font-size:13px;font-weight:600}.segmented button.selected{background:white;box-shadow:0 2px 5px #1b2c1710}.quiet{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:7px}.live-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}.game-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .25s,box-shadow .25s}.game-card:hover{transform:translateY(-3px);box-shadow:0 15px 35px #283b1910}.card-art{height:340px;position:relative;padding:22px;overflow:hidden;background:#e8ecdf}.card-art.pixel{background:#e6eaf0}.art-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center}.pill{display:inline-flex;align-items:center;gap:7px;border-radius:30px;padding:8px 11px;background:#ffffffdb;font-size:10px;font-weight:750;letter-spacing:.6px}.pill.dark{background:#233b29;color:white}.pill .dot{background:currentColor}.mini-time{font-size:11px;background:#ffffffb8;border-radius:20px;padding:7px 11px}.card-bottom{position:absolute;bottom:18px;left:22px;right:22px;display:flex;justify-content:space-between;font-size:11px;color:#41553e}.card-info{padding:24px}.card-title{display:flex;justify-content:space-between;align-items:center;gap:12px}h2{font-size:25px;letter-spacing:-.8px;margin:0}h3{margin:0;font-size:15px}.arrow{height:42px;width:42px;display:grid;place-items:center;border-radius:50%;background:#f0f2eb;font-size:22px}.card-info p{font-size:13px;margin:8px 0 19px}.account{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted)}.avatar{height:27px;width:27px;background:#e4e8de;display:grid;place-items:center;border-radius:50%;color:#42563c;font-weight:700;font-size:10px}.account .right{margin-left:auto}.bubble{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:inset 0 2px 4px #ffffff80,inset 0 -12px 24px #29492112,0 12px 20px #2e452715;border:1px solid #ffffff90;transition:width .6s,height .6s,transform .5s;animation:float 6s ease-in-out infinite}.bubble .flag{font-size:clamp(24px,4vw,51px);line-height:1.1;filter:drop-shadow(0 3px 3px #0001)}.bubble b{font-size:11px;margin-top:7px}.bubble small{font-size:10px;margin-top:3px;opacity:.65}.bubble.tr{width:160px;height:160px;left:34%;top:25%;background:#f5ddce;z-index:1}.bubble.br{width:122px;height:122px;left:11%;top:39%;background:#dfedb8;animation-delay:-2s}.bubble.us{width:113px;height:113px;right:9%;top:20%;background:#e2e8f0;animation-delay:-1s}.bubble.id{width:88px;height:88px;right:10%;bottom:14%;background:#f4e9d1;animation-delay:-3s}.bubble.jp{width:72px;height:72px;left:23%;top:14%;background:#f8f5eb;animation-delay:-4s}.bubble.de{width:64px;height:64px;left:26%;bottom:9%;background:#e9e3ce}.bubble.jp .flag,.bubble.de .flag{font-size:27px}.pixel-art{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;position:absolute;inset:0;padding:50px 28px 35px;transform:rotate(-5deg) scale(1.05);filter:drop-shadow(10px 18px 0 #27304313)}.how-strip{display:grid;grid-template-columns:1fr 1.4fr;gap:30px;align-items:center;border-top:1px solid var(--line);margin-top:42px;padding-top:30px}.how-strip h2{font-size:23px}.how-strip p{font-size:13px;margin:7px 0 0}.steps{display:flex;align-items:center;justify-content:space-between;gap:14px}.step{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600}.step i{font-style:normal;font-size:11px;background:#e6eadf;border-radius:50%;width:28px;height:28px;display:grid;place-items:center}.steps>span{color:#87937e}.back{display:inline-flex;align-items:center;min-height:44px;font-size:12px;color:var(--muted);gap:8px;margin-top:-22px;margin-bottom:16px}.detail-title{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:28px}.detail-title h1{font-size:42px;letter-spacing:-1.8px;margin:8px 0}.detail-title p{font-size:13px;margin:0}.primary{background:var(--ink);color:white;border:0;min-height:48px;border-radius:13px;padding:13px 20px;font-weight:600;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:20px}.primary:hover{background:var(--accent)}.secondary{border:1px solid var(--line);background:white;min-height:44px;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600}.detail-grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px}.arena-panel{border:1px solid var(--line);background:#e8ecdf;border-radius:24px;padding:22px;position:relative}.arena-stage{height:420px;position:relative;max-width:650px;margin:auto}.arena-stage .bubble.tr{width:205px;height:205px;left:33%;top:24%}.arena-stage .bubble.br{width:160px;height:160px;left:5%;top:42%}.arena-stage .bubble.us{width:140px;height:140px;right:2%;top:17%}.arena-stage .bubble.id{width:111px;height:111px;right:5%;bottom:4%}.arena-stage .bubble.jp{width:95px;height:95px;left:17%;top:10%}.arena-stage .bubble.de{width:88px;height:88px;left:31%;bottom:0}.arena-stage button{color:inherit}.arena-stage .bubble:hover{outline:3px solid #355b36;outline-offset:4px}.arena-foot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #cdd4c3;padding-top:15px;font-size:11px;color:#52634b}.sidebar{display:flex;flex-direction:column;gap:16px}.panel{border:1px solid var(--line);background:white;border-radius:20px;padding:22px}.panel h3{font-size:16px;margin-bottom:6px}.panel p{font-size:12px;margin:4px 0 18px}.command{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#f0f3ea;border:1px solid #e0e5d6;border-radius:12px;gap:8px}code{font-family:ui-monospace,monospace;color:var(--accent);font-weight:700}.copy{border:0;background:transparent;min-width:44px;min-height:44px;font-size:12px;font-weight:600}.rank{display:flex;align-items:center;gap:12px;min-height:49px;border-bottom:1px solid #eef0e9;font-size:12px}.rank:last-child{border:0}.rank>span:first-child{color:#7d8677;font-size:11px}.rank b{margin-left:auto}.rank .flag{font-size:21px}.hint{background:#e9eddf;border:0}.hint p{margin-bottom:12px}.text-button{border:0;background:none;padding:0;min-height:44px;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:4px}.activity{margin-top:22px;display:flex;gap:20px;align-items:center;font-size:12px;flex-wrap:wrap}.activity strong{font-size:12px}.activity span{color:var(--muted)}.canvas-wrap{background:#e7ebef;overflow:auto;padding:20px;display:grid;place-items:center;border-radius:17px;max-height:500px}.canvas-wrap canvas{width:100%;max-width:600px;image-rendering:pixelated;cursor:crosshair;touch-action:pan-y}.palette{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.swatch{width:44px;height:44px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px var(--line)}.swatch.chosen{box-shadow:0 0 0 2px var(--ink)}.archive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.archive-card .card-art{height:230px}.archive-card .pixel-art{padding:15px}.archive-card h2{font-size:20px}.archive-card .card-info{padding:20px}.archive-card .card-info p{margin-bottom:0}.demo-banner{font-size:11px;color:var(--muted);margin-top:20px;line-height:1.6}.empty{padding:50px;border:1px dashed var(--line);border-radius:20px}footer{border-top:1px solid var(--line);padding:28px 5%;display:flex;align-items:center;gap:25px;max-width:1440px;margin:auto;color:var(--muted);font-size:11px}footer .brand{font-size:20px;color:var(--ink)}footer>span:last-child{margin-left:auto}dialog{border:1px solid var(--line);padding:38px;max-width:510px;width:calc(100% - 32px);border-radius:26px;box-shadow:0 30px 100px #17231830;color:var(--ink)}dialog::backdrop{background:#1c251d66;backdrop-filter:blur(6px)}dialog h2{font-size:31px;line-height:1.15;margin:20px 0 28px}.close{position:absolute;right:14px;top:12px;border:0;background:#f0f2ec;border-radius:50%;width:44px;height:44px;font-size:25px}.help-step{display:flex;gap:18px;margin:20px 0}.help-step>b{font-size:12px;color:var(--accent);padding-top:3px}.help-step p{font-size:13px;margin:5px 0}.note{font-size:11px;border-top:1px solid var(--line);padding-top:18px}#toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#202b22;color:white;border-radius:14px;padding:15px 24px;font-size:13px;z-index:20;transition:.2s;max-width:90vw;width:max-content}#toast.show{opacity:1;transform:translate(-50%,0)}.skip{position:fixed;top:-70px;left:10px;z-index:30;padding:15px;background:white}.skip:focus{top:10px}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}main{animation:enter .4s ease-out}@keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}@media(min-width:1500px){main{padding-top:64px}}@media(max-width:850px){.edition{display:none}.detail-grid{grid-template-columns:minmax(0,1fr) 270px}.live-grid{grid-template-columns:1fr 1fr}.card-art{height:300px}.bubble.tr{width:130px;height:130px}.bubble.br{width:100px;height:100px;left:5%}.bubble.us{width:90px;height:90px;right:3%}.bubble.id{width:65px;height:65px}.bubble.jp{left:14%}.how-strip{grid-template-columns:1fr}.arena-stage .bubble.tr{width:160px;height:160px}.arena-stage .bubble.br{width:110px;height:110px}.arena-stage .bubble.us{width:90px;height:90px}.arena-stage .bubble.id{width:80px;height:80px}}@media(max-width:640px){header{height:77px;padding:0 20px}.brand{font-size:26px}.brandmark{font-size:31px}nav{gap:19px}nav a,nav button{font-size:12px}.nav-help{font-size:0}nav .nav-help span{font-size:20px;margin:0}main{padding:31px 18px 45px}.hero{display:block;margin-bottom:25px}.hero h1{font-size:45px;letter-spacing:-2px}.hero p{font-size:13px;max-width:300px;margin-top:18px}.eyebrow{font-size:10px;margin-bottom:14px}.topline>.quiet{font-size:0}.topline>.quiet .dot{width:7px;height:7px}.segmented button{padding:8px 12px;font-size:12px}.live-grid{grid-template-columns:1fr;gap:20px}.card-art{height:300px}.bubble.tr{width:145px;height:145px}.bubble.br{width:110px;height:110px;left:8%}.bubble.us{width:97px;height:97px;right:5%}.bubble.id{width:73px;height:73px}.bubble .flag{font-size:39px}.card-info{padding:20px}h2{font-size:23px}.how-strip{margin-top:29px;padding-top:24px;gap:22px}.steps{gap:8px}.step{font-size:10px;gap:6px}.step i{width:24px;height:24px;font-size:10px}.detail-title{align-items:start;gap:10px;flex-wrap:wrap;margin-bottom:20px}.detail-title h1{font-size:34px}.detail-title>.primary{width:100%}.back{margin-top:-15px}.detail-grid{grid-template-columns:1fr}.arena-panel{padding:17px}.arena-stage{height:345px}.arena-stage .bubble.tr{width:153px;height:153px;left:30%;top:28%}.arena-stage .bubble.br{width:110px;height:110px;left:0%;top:48%}.arena-stage .bubble.us{width:100px;height:100px;right:0;top:10%}.arena-stage .bubble.id{width:80px;height:80px;right:0;bottom:4%}.arena-stage .bubble.jp{width:70px;height:70px;left:12%;top:10%}.arena-stage .bubble.de{width:65px;height:65px;left:34%;bottom:0}.sidebar{display:grid;grid-template-columns:1fr}.arena-foot{font-size:10px}.archive-grid{grid-template-columns:1fr}.archive-card .card-art{height:250px}.activity{gap:12px}footer{padding:24px 20px;flex-wrap:wrap;gap:13px}footer>span:last-child{margin:0;width:100%}dialog{padding:29px 23px}dialog h2{font-size:28px}.canvas-wrap{padding:8px}.swatch{width:44px;height:44px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.icon{width:17px;height:17px;display:inline-block;vertical-align:middle;flex-shrink:0}.arrow .icon{width:21px;height:21px}.nav-help .icon{width:16px}.arena-stage .bubble{animation:none}.arena-stage .bubble:hover{transform:translateY(-3px)}.bubble{animation-iteration-count:2}.arena-stage .bubble:focus-visible{outline:3px solid #4877b8;outline-offset:4px}
+.header-tools{display:flex;align-items:center;gap:16px}.header-tools .edition{display:none}.language-label{display:flex;align-items:center;gap:7px;font-size:18px}.language-label select{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);padding:9px 6px;min-height:44px;max-width:155px;cursor:pointer}.command-note{margin:13px 0 0!important}.text-button{text-align:start;line-height:1.5}.command code{overflow-wrap:anywhere;min-width:0}.command{min-width:0}.copy{flex-shrink:0}.command-languages{display:grid;gap:8px;margin-top:18px}.command-languages>div{display:grid;gap:5px;padding:12px;background:#f0f3ea;border-radius:12px}.command-languages b{font-size:12px}.command-languages code{font-size:13px;overflow-wrap:anywhere}#command-test{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}#command-test label{font-size:14px;font-weight:600}.test-row{display:flex;gap:8px;margin-top:10px}.test-row input{min-width:0;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;background:white;color:var(--ink)}.test-row button{flex-shrink:0}#command-result{font-size:12px}.bubble b{text-align:center;max-width:95%;overflow-wrap:break-word}.bubble small{white-space:nowrap}.detail-title h1{overflow-wrap:anywhere}.arena-stage .bubble.de b,.arena-stage .bubble.jp b{font-size:10px}.arena-stage .bubble.de small,.arena-stage .bubble.jp small{font-size:9px}.arena-stage .bubble.de .flag,.arena-stage .bubble.jp .flag{font-size:25px}
+@media(max-width:900px){header{padding:0 20px}nav{gap:20px}}@media(max-width:640px){header{height:auto;min-height:77px;flex-wrap:wrap;padding:14px 18px;gap:12px}.header-tools{margin-left:auto}.language-label select{max-width:130px;font-size:12px}.language-label>span{display:none}header nav{order:3;width:100%;border-top:1px solid var(--line);padding-top:4px;justify-content:space-between;gap:10px}nav .nav-help{font-size:12px}.nav-help span{display:none}nav a,nav button{font-size:12px}.segmented{max-width:100%;flex-wrap:wrap}.segmented button{padding:8px 10px}.topline{flex-wrap:wrap}.hero h1{font-size:clamp(32px,10vw,45px)}.steps{flex-wrap:wrap;justify-content:flex-start;gap:12px}.steps>span{display:none}.step{font-size:11px}.arena-foot{flex-wrap:wrap}.card-art .card-bottom{font-size:10px;gap:12px}.card-art .card-bottom>span:last-child{text-align:right}.account{flex-wrap:wrap}.account .right{margin-left:0}.bubble.tr{left:32%}.arena-stage .bubble.de,.arena-stage .bubble.jp{width:76px;height:76px}.arena-stage .bubble.de{bottom:0;left:30%}.arena-stage .bubble.jp{left:7%}.arena-stage .bubble.tr{left:29%;width:145px;height:145px}.arena-stage .bubble.br{width:100px;height:100px;left:0}.arena-stage .bubble.us{width:92px;height:92px}.arena-stage .bubble.id{width:82px;height:82px}.arena-stage .bubble b{font-size:10px}.arena-stage .bubble small{font-size:9px}.arena-stage .bubble .flag{font-size:32px}}
+.connection-status{margin:0 0 25px;padding:12px 16px;background:#e8ecdf;border:1px solid var(--line);border-radius:12px}.arena-stage .bubble[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:3px}
+#manual-command{display:block;width:100%;min-height:74px;padding:16px;border:2px solid var(--accent);border-radius:12px;background:#f0f3ea;color:var(--ink);font:600 18px ui-monospace,monospace;resize:none;user-select:text;-webkit-user-select:text;margin:20px 0}#copy-dialog h2{padding-right:25px}#copy-dialog p{font-size:14px}#copy-dialog .primary{width:100%}
+</style></head>
+<body><a class="skip" href="#main">İçeriğe geç</a><header><a class="brand" href="#live" aria-label="birlikte ana sayfa"><span class="brandmark">✳</span> birlikte<span class="brand-dot">.</span></a><nav aria-label="Ana gezinme"><a href="#live" data-route="live">Canlı <span class="nav-dot"></span></a><a href="#archive" data-route="archive">Sezonlar</a><button class="nav-help" data-help>Nasıl oynanır? <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></button></nav><span class="edition">TOPLULUK OYUN ALANI</span></header>
+<main id="main"></main><footer><a class="brand" href="#live">birlikte.</a><span>Bir yorum. Binlerce ihtimal.</span><span>Tasarım prototipi · Tüm veriler örnektir.</span></footer>
+<dialog id="help" aria-labelledby="dialog-title"></dialog><div id="toast" role="status" aria-live="polite"></div><script>/* Shared by the browser demo and a future server-side TikTok adapter. */
+(function (root) {
+  const normalize = value => String(value).normalize('NFKC').toLowerCase().replace(/ı/g,'i').normalize('NFD').replace(/\p{M}/gu,'').trim();
+  const verbs = {
+    vote: ['oy','vote','votar','voto','pilih'],
+    downvote: ['eksi','downvote','restar','reduzir','kurangi'],
+    paint: ['boya','paint','pintar','pinta','warnai']
+  };
+  const countries = {
+    tr:['tr','turkiye','türkiye','turkey','turquia','turki','🇹🇷'],
+    br:['br','brazil','brasil','brezilya','🇧🇷'],
+    us:['us','usa','abd','united states','estados unidos','amerika serikat','🇺🇸'],
+    id:['id','indonesia','endonezya','🇮🇩'],
+    jp:['jp','japan','japonya','japon','japao','jepang','🇯🇵'],
+    de:['de','germany','almanya','alemania','alemanha','jerman','🇩🇪']
+  };
+  const colors = {
+    blue:['blue','mavi','azul','biru'],green:['green','yesil','yeşil','verde','hijau'],
+    yellow:['yellow','sari','sarı','amarillo','amarelo','kuning'],red:['red','kirmizi','kırmızı','rojo','vermelho','merah'],
+    pink:['pink','pembe','rosa','merah muda'],purple:['purple','mor','morado','roxo','ungu'],
+    white:['white','beyaz','blanco','branco','putih'],black:['black','siyah','negro','preto','hitam']
+  };
+  function lookup(table,value){return Object.keys(table).find(key=>table[key].some(alias=>normalize(alias)===normalize(value)));}
+  function parseCommand(input,{width=64,height=48}={}) {
+    if(typeof input!=='string'||input.length>200)return null;
+    const match=normalize(input).match(/^!([^\s]+)\s+(.+)$/u);
+    if(!match)return null;
+    const action=lookup(verbs,match[1]);
+    if(action==='vote'||action==='downvote'){
+      const target=lookup(countries,match[2]);return target?{action,target}:null;
+    }
+    if(action==='paint'){
+      const args=match[2].match(/^(\d+)\s+(\d+)\s+(.+)$/u);if(!args)return null;
+      const x=Number(args[1]),y=Number(args[2]),color=lookup(colors,args[3]);
+      return Number.isSafeInteger(x)&&Number.isSafeInteger(y)&&x<width&&y<height&&color?{action,x,y,color}:null;
+    }
+    return null;
+  }
+  const api={parseCommand,normalize,verbs,countries,colors};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.GameCommands=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script><script>/* Each row has exactly one translation per supported language. No remote translation service. */
+const LOCALES={tr:{name:'Türkçe',locale:'tr-TR',vote:'oy',paint:'boya',downvote:'eksi',colors:['mavi','yesil','sari','kirmizi','pembe','mor','beyaz','siyah'],countries:['Türkiye','Brezilya','ABD','Endonezya','Japonya','Almanya']},en:{name:'English',locale:'en-US',vote:'vote',paint:'paint',downvote:'downvote',colors:['blue','green','yellow','red','pink','purple','white','black'],countries:['Türkiye','Brazil','USA','Indonesia','Japan','Germany']},es:{name:'Español',locale:'es-ES',vote:'votar',paint:'pintar',downvote:'restar',colors:['azul','verde','amarillo','rojo','rosa','morado','blanco','negro'],countries:['Turquía','Brasil','EE. UU.','Indonesia','Japón','Alemania']},pt:{name:'Português',locale:'pt-BR',vote:'votar',paint:'pintar',downvote:'reduzir',colors:['azul','verde','amarelo','vermelho','rosa','roxo','branco','preto'],countries:['Turquia','Brasil','EUA','Indonésia','Japão','Alemanha']},id:{name:'Bahasa Indonesia',locale:'id-ID',vote:'pilih',paint:'warnai',downvote:'kurangi',colors:['biru','hijau','kuning','merah','merah muda','ungu','putih','hitam'],countries:['Turki','Brasil','AS','Indonesia','Jepang','Jerman']}};
+const MESSAGES={};
+const rows=[
+['manualCopy','Komutu kopyala','Copy the command','Copia el comando','Copie o comando','Salin perintah'],
+['manualInstructions','Otomatik kopyalama tarayıcı tarafından engellendi. Seçili komuta basılı tutup Kopyala’yı seç veya Ctrl+C / ⌘C kullan.','Your browser blocked automatic copying. Press and hold the selected command and choose Copy, or use Ctrl+C / ⌘C.','El navegador bloqueó la copia automática. Mantén pulsado el comando seleccionado y elige Copiar, o usa Ctrl+C / ⌘C.','O navegador bloqueou a cópia automática. Pressione e segure o comando selecionado e escolha Copiar, ou use Ctrl+C / ⌘C.','Browser memblokir penyalinan otomatis. Tekan lama perintah yang dipilih dan pilih Salin, atau gunakan Ctrl+C / ⌘C.'],
+
+['runtimeNotice','Deneysel çalışma · Veriler sunucu yeniden başlatılınca sıfırlanır. Hediye karşılığı oy kapalı.','Experimental session · State resets on server restart. Gift voting is disabled.','Sesión experimental · Los datos se reinician al reiniciar el servidor. Votos por regalos desactivados.','Sessão experimental · Os dados são zerados ao reiniciar o servidor. Votos por presentes desativados.','Sesi eksperimental · Data direset saat server dimulai ulang. Suara dari hadiah dinonaktifkan.'],
+
+['simulation','Yerel test akışı · Gerçek TikTok yayını değil.','Local simulation · Not a real TikTok LIVE.','Simulación local · No es un LIVE real.','Simulação local · Não é uma LIVE real.','Simulasi lokal · Bukan LIVE TikTok asli.'],
+['connected','TikTok bağlantısı açık · Deneysel bağlantı','TikTok connected · Experimental connector','TikTok conectado · Conector experimental','TikTok conectado · Conector experimental','TikTok terhubung · Konektor eksperimental'],
+['connecting','TikTok’a bağlanılıyor…','Connecting to TikTok…','Conectando a TikTok…','Conectando ao TikTok…','Menghubungkan ke TikTok…'],
+['disconnected','Bağlantı kesildi · Son alınan durum gösteriliyor.','Disconnected · Showing last received state.','Desconectado · Se muestra el último estado.','Desconectado · Exibindo o último estado.','Terputus · Menampilkan status terakhir.'],
+['connectionError','TikTok bağlantısı başarısız.','TikTok connection failed.','Error de conexión con TikTok.','Falha na conexão com TikTok.','Koneksi TikTok gagal.'],
+['connectionOff','TikTok bağlantısı kapalı · Örnek tasarım verileri.','TikTok disabled · Sample design data.','TikTok desactivado · Datos de ejemplo.','TikTok desativado · Dados ilustrativos.','TikTok nonaktif · Data contoh.'],
+['received','Alınan komutlar','Received commands','Comandos recibidos','Comandos recebidos','Perintah diterima'],
+
+['commandLanguages','Komut dilleri','Command languages','Idiomas de comandos','Idiomas dos comandos','Bahasa perintah'],
+['skip','İçeriğe geç','Skip to content','Ir al contenido','Ir para o conteúdo','Langsung ke konten'],
+['home','Ana sayfa','Home','Inicio','Início','Beranda'],
+['nav','Ana gezinme','Main navigation','Navegación principal','Navegação principal','Navigasi utama'],
+['live','Canlı','Live','En vivo','Ao vivo','Live'],
+['seasons','Sezonlar','Seasons','Temporadas','Temporadas','Musim'],
+['how','Nasıl oynanır?','How to play','Cómo jugar','Como jogar','Cara bermain'],
+['edition','TOPLULUK OYUN ALANI','THE COMMUNITY PLAYGROUND','EL PATIO DE LA COMUNIDAD','O ESPAÇO DA COMUNIDADE','ARENA BERMAIN KOMUNITAS'],
+['tagline','Bir yorum. Binlerce ihtimal.','One comment. Endless possibilities.','Un comentario. Miles de posibilidades.','Um comentário. Milhares de possibilidades.','Satu komentar. Ribuan kemungkinan.'],
+['prototype','Tasarım prototipi · Tüm veriler örnektir.','Design prototype · All data is sample data.','Prototipo de diseño · Todos los datos son de ejemplo.','Protótipo de design · Todos os dados são ilustrativos.','Prototipe desain · Semua data adalah contoh.'],
+['heroLabel','HER YORUM BİR ŞEYİ DEĞİŞTİRİR','EVERY COMMENT CHANGES SOMETHING','CADA COMENTARIO CAMBIA ALGO','CADA COMENTÁRIO MUDA ALGO','SETIAP KOMENTAR MEMBAWA PERUBAHAN'],
+['heroTitle','Sen katıl.','Join in.','Participa.','Participe.','Ikut bermain.'],
+['heroAccent','Hikâye değişsin.','Change the story.','Cambia la historia.','Mude a história.','Ubah ceritanya.'],
+['heroDescription','Bir bayrağı büyüt. Bir piksele renk ver. TikTok’ta birlikte oynadığımız her şey burada iz bırakır.','Grow a flag. Color a pixel. Everything we play together on TikTok leaves a mark here.','Haz crecer una bandera. Colorea un píxel. Lo que jugamos juntos en TikTok deja su huella aquí.','Faça uma bandeira crescer. Pinte um pixel. Tudo o que jogamos juntos no TikTok deixa uma marca aqui.','Besarkan bendera. Warnai piksel. Semua yang kita mainkan bersama di TikTok meninggalkan jejak di sini.'],
+['all','Tüm yayınlar','All streams','Todas las emisiones','Todas as lives','Semua live'],
+['voting','Oylama','Voting','Votación','Votação','Pemungutan suara'],
+['canvas','Serbest tuval','Free canvas','Lienzo libre','Tela livre','Kanvas bebas'],
+['filter','Yayınları filtrele','Filter streams','Filtrar emisiones','Filtrar lives','Filter live'],
+['samples','2 örnek yayın','2 demo streams','2 emisiones de ejemplo','2 lives de exemplo','2 live contoh'],
+['demo','DEMO YAYIN','DEMO STREAM','EMISIÓN DE EJEMPLO','LIVE DE EXEMPLO','LIVE CONTOH'],
+['round','Tur','Round','Ronda','Rodada','Ronde'],
+['season','Sezon','Season','Temporada','Temporada','Musim'],
+['flagsCount','6 bayrak · 1 arena','6 flags · 1 arena','6 banderas · 1 arena','6 bandeiras · 1 arena','6 bendera · 1 arena'],
+['changes','Bir yorumla değişir','One comment changes it','Un comentario lo cambia','Um comentário transforma','Satu komentar mengubahnya'],
+['pixels','piksel','pixels','píxeles','pixels','piksel'],
+['everyone','Herkesten bir iz.','A mark from everyone.','Una huella de cada persona.','Uma marca de cada pessoa.','Jejak dari semua orang.'],
+['arenaTitle','Bir dünya. Bir arena.','One world. One arena.','Un mundo. Una arena.','Um mundo. Uma arena.','Satu dunia. Satu arena.'],
+['arenaDescription','Bayrağını seç. Yorumunla alanını büyüt.','Pick your flag. Grow its space with a comment.','Elige tu bandera. Hazla crecer con un comentario.','Escolha sua bandeira. Amplie seu espaço com um comentário.','Pilih benderamu. Perluas areanya dengan komentar.'],
+['canvasTitle','Bu tuval hepimizin.','This canvas is ours.','Este lienzo es de todos.','Esta tela é de todos.','Kanvas ini milik kita.'],
+['canvasDescription','Binlerce küçük dokunuş. Tek bir ortak eser.','Thousands of small touches. One shared artwork.','Miles de pequeños trazos. Una obra compartida.','Milhares de pequenos traços. Uma obra coletiva.','Ribuan sentuhan kecil. Satu karya bersama.'],
+['sampleChannel','Örnek kanal','Sample channel','Canal de ejemplo','Canal de exemplo','Kanal contoh'],
+['demoStream','Demo yayın','Demo stream','Emisión de ejemplo','Live de exemplo','Live contoh'],
+['spectator','Seyirci kalmak zorunda değilsin.','You don’t have to just watch.','No tienes que limitarte a mirar.','Você não precisa só assistir.','Kamu tidak harus hanya menonton.'],
+['joinDescription','Oyuna TikTok yorumlarından katıl. Değişimi burada izle.','Join through TikTok comments. Watch the change here.','Participa con comentarios en TikTok. Mira los cambios aquí.','Participe pelos comentários no TikTok. Veja as mudanças aqui.','Bergabung lewat komentar TikTok. Lihat perubahannya di sini.'],
+['step1','Bir yayın seç','Choose a stream','Elige una emisión','Escolha uma live','Pilih live'],
+['step2','Komutunu yaz','Write your command','Escribe tu comando','Digite seu comando','Tulis perintahmu'],
+['step3','İzini bırak','Leave your mark','Deja tu huella','Deixe sua marca','Tinggalkan jejakmu'],
+['demoNotice','Tasarım önizlemesi · Kanallar, oylar ve süreler örnektir. TikTok bağlantısı henüz kurulmadı.','Design preview · Channels, votes and times are examples. TikTok is not connected.','Vista previa · Los canales, votos y tiempos son ejemplos. TikTok no está conectado.','Prévia de design · Canais, votos e tempos são exemplos. O TikTok não está conectado.','Pratinjau desain · Kanal, suara, dan waktu hanya contoh. TikTok belum terhubung.'],
+['arenaHeading','Küçük bir oy. Büyük bir değişim.','A small vote. A big change.','Un pequeño voto. Un gran cambio.','Um pequeno voto. Uma grande mudança.','Satu suara kecil. Perubahan besar.'],
+['flags','Bayraklar','Flags','Banderas','Bandeiras','Bendera'],
+['sampleSeason','Örnek sezon','Sample season','Temporada de ejemplo','Temporada de exemplo','Musim contoh'],
+['arena','OYLAMA ARENASI','VOTING ARENA','ARENA DE VOTACIÓN','ARENA DE VOTAÇÃO','ARENA PEMUNGUTAN SUARA'],
+['tiktok','TikTok’ta yayına katıl','Join the TikTok LIVE','Ir al LIVE de TikTok','Entrar na LIVE do TikTok','Buka LIVE TikTok'],
+['demoArena','DEMO ARENA','DEMO ARENA','ARENA DE EJEMPLO','ARENA DE EXEMPLO','ARENA CONTOH'],
+['selectFlag','Bir bayrağa dokun, komutunu öğren.','Tap a flag to see its command.','Toca una bandera para ver su comando.','Toque em uma bandeira para ver o comando.','Ketuk bendera untuk melihat perintahnya.'],
+['options','6 seçenek','6 options','6 opciones','6 opções','6 pilihan'],
+['sampleFeed','Örnek akış','Sample activity','Actividad de ejemplo','Atividade de exemplo','Aktivitas contoh'],
+['yourChoice','SENİN SEÇİMİN','YOUR CHOICE','TU ELECCIÓN','SUA ESCOLHA','PILIHANMU'],
+['sendComment','Bu komutu TikTok yayınında yorum olarak gönder.','Post this command as a comment in the TikTok LIVE.','Envía este comando como comentario en el LIVE de TikTok.','Envie este comando como comentário na LIVE do TikTok.','Kirim perintah ini sebagai komentar di LIVE TikTok.'],
+['selectionNotice','Site üzerindeki seçim oy göndermez.','Selecting here does not cast a vote.','Seleccionar aquí no envía un voto.','Selecionar aqui não envia um voto.','Memilih di sini tidak mengirim suara.'],
+['ranking','Bu turun sıralaması','This round’s ranking','Clasificación de esta ronda','Classificação desta rodada','Peringkat ronde ini'],
+['firstTime','İlk kez mi buradasın?','First time here?','¿Primera vez aquí?','Primeira vez aqui?','Baru pertama kali?'],
+['learn','Oylamanın nasıl işlediğini birkaç adımda öğren.','Learn how voting works in a few steps.','Aprende a votar en unos pocos pasos.','Aprenda a votar em poucos passos.','Pelajari cara memilih dalam beberapa langkah.'],
+['guide','Oynanış rehberi','Play guide','Guía de juego','Guia de jogo','Panduan bermain'],
+['arenaNotice','Örnek puanlar · Canlı bağlantı yok. Bayrak listesi izlenme sıralaması değildir. Hediye kuralları henüz kesinleşmedi.','Sample scores · No live connection. Flags are not ranked by viewership. Gift rules are not finalized.','Puntos de ejemplo · Sin conexión en vivo. Las banderas no reflejan audiencias. Las reglas de regalos no están definidas.','Pontos ilustrativos · Sem conexão ao vivo. As bandeiras não representam audiência. As regras de presentes não estão definidas.','Skor contoh · Tidak ada koneksi live. Bendera bukan peringkat penonton. Aturan hadiah belum ditetapkan.'],
+['canvasHeading','Bir piksel de senden.','One pixel from you, too.','Un píxel tuyo también.','Um pixel seu também.','Satu piksel darimu juga.'],
+['sharedCanvas','ORTAK TUVAL','SHARED CANVAS','LIENZO COMPARTIDO','TELA COLETIVA','KANVAS BERSAMA'],
+['sampleCanvas','ÖRNEK TUVAL','SAMPLE CANVAS','LIENZO DE EJEMPLO','TELA DE EXEMPLO','KANVAS CONTOH'],
+['selectPixel','Dokunarak koordinat seç.','Tap to select coordinates.','Toca para elegir coordenadas.','Toque para escolher coordenadas.','Ketuk untuk memilih koordinat.'],
+['smallTouch','KÜÇÜK BİR DOKUNUŞ','A SMALL TOUCH','UN PEQUEÑO TOQUE','UM PEQUENO TOQUE','SENTUHAN KECIL'],
+['chooseColor','Rengini seç.','Choose your color.','Elige tu color.','Escolha sua cor.','Pilih warnamu.'],
+['palette','Renk paleti','Color palette','Paleta de colores','Paleta de cores','Palet warna'],
+['selectedColor','Seçili renk','Selected color','Color seleccionado','Cor selecionada','Warna terpilih'],
+['canvasNotice','Komutu TikTok yorumuna yaz. Bu önizlemede tuval değişmez.','Write the command in a TikTok comment. This preview does not change the canvas.','Escribe el comando en un comentario de TikTok. Esta vista previa no modifica el lienzo.','Digite o comando em um comentário no TikTok. Esta prévia não altera a tela.','Tulis perintah di komentar TikTok. Pratinjau ini tidak mengubah kanvas.'],
+['drawingTogether','Bu hafta birlikte çiziyoruz.','This week, we draw together.','Esta semana dibujamos juntos.','Nesta semana, desenhamos juntos.','Minggu ini kita menggambar bersama.'],
+['archiveDescription','Sezon sonunda son görsel, tarihi ve yayıncı hesabıyla arşivde yerini alacak.','At the end of the season, the final image will be archived with its date and creator account.','Al terminar la temporada, la imagen final se archivará con su fecha y la cuenta del creador.','No fim da temporada, a imagem final será arquivada com a data e a conta do criador.','Di akhir musim, gambar terakhir diarsipkan bersama tanggal dan akun kreator.'],
+['explore','Sezon arşivini keşfet','Explore past seasons','Explora el archivo','Explore o arquivo','Jelajahi arsip musim'],
+['archiveLabel','BİRLİKTE BIRAKTIĞIMIZ İZLER','THE MARKS WE LEAVE TOGETHER','LAS HUELLAS QUE DEJAMOS JUNTOS','AS MARCAS QUE DEIXAMOS JUNTOS','JEJAK YANG KITA TINGGALKAN BERSAMA'],
+['archiveTitle','Yayın biter.','The stream ends.','La emisión termina.','A live termina.','Live berakhir.'],
+['archiveAccent','Hikâyesi kalır.','Its story stays.','Su historia permanece.','A história fica.','Ceritanya tetap ada.'],
+['archiveIntro','Her sezonun sonunda topluluğun ortaya çıkardığı eser burada yaşar.','At the end of each season, the community’s artwork lives on here.','Al final de cada temporada, la obra de la comunidad sigue aquí.','No fim de cada temporada, a obra da comunidade continua aqui.','Di akhir setiap musim, karya komunitas tetap hidup di sini.'],
+['collection','Sezon koleksiyonu','Season collection','Colección de temporadas','Coleção de temporadas','Koleksi musim'],
+['sampleArchive','Örnek arşiv görünümü','Sample archive','Archivo de ejemplo','Arquivo de exemplo','Arsip contoh'],
+['art0','Göl kenarında bir hafta','A week by the lake','Una semana junto al lago','Uma semana à beira do lago','Seminggu di tepi danau'],
+['art1','Bir dünyanın renkleri','Colors of a world','Los colores de un mundo','As cores de um mundo','Warna sebuah dunia'],
+['art2','Küçük bir kaçış','A little escape','Una pequeña escapada','Uma pequena fuga','Pelarian kecil'],
+['sampleDate','Örnek tarih','Sample dates','Fechas de ejemplo','Datas de exemplo','Tanggal contoh'],
+['inspect','Eseri incele','View artwork','Ver obra','Ver obra','Lihat karya'],
+['collectionNotice','Bu koleksiyon tasarım amaçlıdır; tamamlanmış gerçek sezonları temsil etmez.','This collection is a design example, not a record of completed seasons.','Esta colección es un ejemplo de diseño, no un registro de temporadas reales.','Esta coleção é um exemplo de design, não um registro de temporadas reais.','Koleksi ini adalah contoh desain, bukan catatan musim yang telah selesai.'],
+['copy','Kopyala','Copy','Copiar','Copiar','Salin'],
+['close','Kapat','Close','Cerrar','Fechar','Tutup'],
+['votes','oy','votes','votos','votos','suara'],
+['showCommand','Komutunu göster','Show command','Mostrar comando','Mostrar comando','Tampilkan perintah'],
+['sample','örnek','sample','de ejemplo','de exemplo','contoh'],
+['artLabel','Dağlar, göl ve bir evden oluşan örnek piksel çizimi','Sample pixel artwork of mountains, a lake and a house','Dibujo de píxeles de montañas, un lago y una casa','Arte em pixels de montanhas, um lago e uma casa','Contoh gambar piksel pegunungan, danau, dan rumah'],
+['canvasLabel','Örnek tuval. Dokunarak koordinat seçin. Klavyede oklarla hareket edin.','Sample canvas. Tap to select coordinates or use the arrow keys.','Lienzo de ejemplo. Toca para elegir coordenadas o usa las flechas.','Tela de exemplo. Toque para escolher coordenadas ou use as setas.','Kanvas contoh. Ketuk untuk memilih koordinat atau gunakan tombol panah.'],
+['start','İLK YORUMUNLA BAŞLA','START WITH YOUR FIRST COMMENT','EMPIEZA CON TU PRIMER COMENTARIO','COMECE COM SEU PRIMEIRO COMENTÁRIO','MULAI DENGAN KOMENTAR PERTAMAMU'],
+['helpTitle','İzlemek güzel. Birlikte oynamak başka.','Watching is fun. Playing together is something else.','Mirar es divertido. Jugar juntos es otra cosa.','Assistir é bom. Jogar junto é outra coisa.','Menonton itu seru. Bermain bersama lebih seru.'],
+['helpChoose','Bir arenaya veya serbest tuvale gir. TikTok bağlantısıyla yayıncıya git.','Open an arena or canvas. Use the TikTok link to reach the creator.','Entra en una arena o lienzo. Usa el enlace de TikTok para ir al creador.','Entre em uma arena ou tela. Use o link do TikTok para ir ao criador.','Buka arena atau kanvas. Gunakan tautan TikTok untuk menuju kreator.'],
+['helpTrack','Geçerli yorumlar oyun alanını değiştirir. Bekleme süresi ve kurallar sezon sayfasında gösterilecek.','Valid comments change the game. Cooldowns and rules will appear on the season page.','Los comentarios válidos cambian el juego. Los tiempos de espera y reglas aparecerán en la temporada.','Comentários válidos mudam o jogo. Intervalos e regras aparecerão na página da temporada.','Komentar valid mengubah permainan. Jeda dan aturan akan ditampilkan di halaman musim.'],
+['helpNotice','Bu prototip TikTok’a bağlı değildir. Hediye ve oy ekonomisi henüz kesinleşmedi.','This prototype is not connected to TikTok. Gift and voting rules are not finalized.','Este prototipo no está conectado a TikTok. Las reglas de regalos y votos no están definidas.','Este protótipo não está conectado ao TikTok. As regras de presentes e votos não estão definidas.','Prototipe ini belum terhubung ke TikTok. Aturan hadiah dan suara belum ditetapkan.'],
+['allLanguages','Tüm komut dilleri aynı anda geçerlidir. Dil seçimi ek oy hakkı vermez.','All command languages work at the same time. Switching language grants no extra votes.','Todos los idiomas de comandos funcionan a la vez. Cambiar de idioma no da votos extra.','Todos os idiomas de comandos funcionam ao mesmo tempo. Mudar o idioma não dá votos extras.','Semua bahasa perintah berlaku bersamaan. Mengganti bahasa tidak memberi suara tambahan.'],
+['tryCommand','Komutunu dene','Try a command','Prueba un comando','Teste um comando','Coba perintah'],
+['testCommand','Kontrol et','Check','Comprobar','Verificar','Periksa'],
+['testNotice','Bu alan yalnızca komutu kontrol eder; oy göndermez.','This only checks the command; it does not cast a vote.','Esto solo comprueba el comando; no envía un voto.','Este campo apenas verifica o comando; não envia um voto.','Ini hanya memeriksa perintah, tidak mengirim suara.'],
+['invalid','Komut tanınmadı. Örnek biçimi ve koordinatları kontrol et.','Command not recognized. Check the example format and coordinates.','Comando no reconocido. Revisa el formato y las coordenadas.','Comando não reconhecido. Verifique o formato e as coordenadas.','Perintah tidak dikenali. Periksa format dan koordinat.'],
+['recognized','Komut tanındı','Command recognized','Comando reconocido','Comando reconhecido','Perintah dikenali'],
+['negative','Eksi oy','Downvote','Voto negativo','Voto negativo','Suara negatif'],
+['negativeNotice','Eksi oy komutu tanınır; oyun kuralı henüz aktif değildir.','The downvote command is recognized; this game rule is not active yet.','El comando de voto negativo se reconoce; la regla aún no está activa.','O comando de voto negativo é reconhecido; a regra ainda não está ativa.','Perintah suara negatif dikenali; aturan ini belum aktif.'],
+['copied','Komut kopyalandı. TikTok yorumuna yapıştır.','Command copied. Paste it in a TikTok comment.','Comando copiado. Pégalo en un comentario de TikTok.','Comando copiado. Cole em um comentário no TikTok.','Perintah disalin. Tempel di komentar TikTok.'],
+['copyFailed','Otomatik kopyalanamadı. Komutu seçip kopyalayabilirsin.','Could not copy automatically. Select and copy the command.','No se pudo copiar. Selecciona y copia el comando.','Não foi possível copiar. Selecione e copie o comando.','Tidak dapat menyalin otomatis. Pilih dan salin perintahnya.'],
+['noAccount','Gerçek yayıncı hesabı henüz eklenmedi. Bu bir tasarım önizlemesi.','No real creator account has been added. This is a design preview.','No se ha añadido una cuenta real. Esto es una vista previa.','Nenhuma conta real foi adicionada. Esta é uma prévia de design.','Akun kreator asli belum ditambahkan. Ini adalah pratinjau desain.'],
+['selected','Seçildi','Selected','Seleccionado','Selecionado','Dipilih'],
+['pixelSelected','Piksel seçildi','Pixel selected','Píxel seleccionado','Pixel selecionado','Piksel dipilih'],
+['noRecords','Örnek eser. Gerçek katılımcı veya destekçi kaydı bulunmuyor.','Sample artwork. No actual participant or supporter records.','Obra de ejemplo. No hay registros de participantes o seguidores reales.','Obra de exemplo. Não há registros reais de participantes ou apoiadores.','Karya contoh. Tidak ada catatan peserta atau pendukung asli.']
+];
+for(const [key,...values] of rows){if(values.length!==5)throw Error('Incomplete translation: '+key);MESSAGES[key]=Object.fromEntries(Object.keys(LOCALES).map((lang,i)=>[lang,values[i]]));}
+if(typeof module!=='undefined')module.exports={LOCALES,MESSAGES};
+</script><script>const main = document.querySelector('main');
+let backendState=null;
+
+function preferredLanguage() {
+  let saved;
+  try { saved = localStorage.getItem('birlikte.language'); } catch {}
+  return LOCALES[saved] ? saved : (navigator.languages || [navigator.language]).map(l => l.split('-')[0]).find(l => LOCALES[l]) || 'en';
+}
+let language = preferredLanguage();
+let filter = 'all', country = 'tr', color = 'blue', coord = [24, 18], dialogMode = 'help', archiveIndex = 0;
+const t = key => { if (!MESSAGES[key]) throw Error('Missing message: ' + key); return MESSAGES[key][language]; };
+const locale = () => LOCALES[language];
+const format = n => new Intl.NumberFormat(locale().locale).format(n);
+const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arrow = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>';
+const flagData = [['tr','🇹🇷',2840],['br','🇧🇷',1920],['us','🇺🇸',1640],['id','🇮🇩',980],['jp','🇯🇵',720],['de','🇩🇪',540]];
+const palette = [['blue','#3974b3'],['green','#55834a'],['yellow','#edc75c'],['red','#c64b48'],['pink','#d995ad'],['purple','#8d6cab'],['white','#f9f8ee'],['black','#29312d']];
+const countryName = id => locale().countries[flagData.findIndex(f => f[0] === id)];
+const colorName = id => locale().colors[palette.findIndex(c => c[0] === id)];
+const voteCommand = () => `!${locale().vote} ${country}`;
+const paintCommand = () => `!${locale().paint} ${coord.join(' ')} ${colorName(color)}`;
+const dates = () => `${new Intl.DateTimeFormat(locale().locale,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date('2026-11-23T12:00:00Z'))} – ${new Intl.DateTimeFormat(locale().locale,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date('2026-11-30T12:00:00Z'))}`;
+const bubbles = (interactive = false) => flagData.map(([id,emoji,score]) => `<${interactive?'button':'div'} class="bubble ${id}" ${interactive?`data-country="${id}" aria-pressed="${country===id}" aria-label="${countryName(id)}, ${format(score)} ${t('sample')} ${t('votes')}. ${t('showCommand')}"`:''}><span class="flag" aria-hidden="true">${emoji}</span>${id==='tr'||interactive?`<b>${countryName(id)}</b><small>${format(score)} ${t('votes')}</small>`:''}</${interactive?'button':'div'}>`).join('');
+const account = name => `<div class="account"><span class="avatar">B</span><span>${name} · ${t('sampleChannel')}</span><span class="right">${t('demoStream')}</span></div>`;
+const art = type => type === 'arena' ? `<div class="card-art"><div class="art-top"><span class="pill dark"><i class="dot"></i>${t('demo')}</span><span class="mini-time">${t('round')} 04 · 08:42</span></div>${bubbles()}<div class="card-bottom"><span>${t('flagsCount')}</span><span>${t('changes')} ${arrow}</span></div></div>` : `<div class="card-art pixel"><canvas class="pixel-art" width="64" height="48" aria-label="${t('artLabel')}"></canvas><div class="art-top"><span class="pill"><i class="dot"></i>${t('demo')}</span><span class="mini-time">${t('season')} 01</span></div><div class="card-bottom"><span>64 × 48 ${t('pixels')}</span><span>${t('everyone')}</span></div></div>`;
+function shell() {
+  document.documentElement.lang = language;
+  document.title = `birlikte — ${t('changes')}`;
+  document.querySelector('.skip').textContent = t('skip');
+  document.querySelector('header').innerHTML = `<a class="brand" href="#live" aria-label="birlikte · ${t('home')}"><span class="brandmark">✳</span> birlikte<span class="brand-dot">.</span></a><nav aria-label="${t('nav')}"><a href="#live" data-route="live">${t('live')}<span class="nav-dot"></span></a><a href="#archive" data-route="archive">${t('seasons')}</a><button class="nav-help" data-help aria-label="${t('how')}">${t('how')}<span>${arrow}</span></button></nav><div class="header-tools"><span class="edition">${t('edition')}</span><label class="language-label"><span aria-hidden="true">◎</span><select id="language" aria-label="Language / Dil">${Object.entries(LOCALES).map(([id,l])=>`<option value="${id}" ${id===language?'selected':''}>${l.name}</option>`).join('')}</select></label></div>`;
+  document.querySelector('footer').innerHTML = `<a class="brand" href="#live">birlikte.</a><span>${t('tagline')}</span><span>${t('prototype')}</span>`;
+}
+function home() {
+  main.innerHTML = `<section class="hero"><div><span class="eyebrow">${t('heroLabel')}</span><h1>${t('heroTitle')}<br><em>${t('heroAccent')}</em></h1></div><p>${t('heroDescription')}</p></section><div class="topline"><div class="segmented" aria-label="${t('filter')}">${[['all','all'],['arena','voting'],['canvas','canvas']].map(([v,k])=>`<button data-filter="${v}" class="${filter===v?'selected':''}" aria-pressed="${filter===v}">${t(k)}</button>`).join('')}</div><span class="quiet"><i class="dot"></i>${t('samples')}</span></div><section class="live-grid" aria-label="${t('all')}">${filter!=='canvas'?`<a href="#arena" class="game-card">${art('arena')}<div class="card-info"><div class="card-title"><h2>${t('arenaTitle')}</h2><span class="arrow">${arrow}</span></div><p>${t('arenaDescription')}</p>${account('@birlikte.arena')}</div></a>`:''}${filter!=='arena'?`<a href="#canvas" class="game-card">${art('canvas')}<div class="card-info"><div class="card-title"><h2>${t('canvasTitle')}</h2><span class="arrow">${arrow}</span></div><p>${t('canvasDescription')}</p>${account('@birlikte.tuval')}</div></a>`:''}</section><section class="how-strip"><div><h2>${t('spectator')}</h2><p>${t('joinDescription')}</p></div><div class="steps">${[1,2,3].map(n=>`<div class="step"><i>${n}</i>${t('step'+n)}</div>${n<3?'<span>→</span>':''}`).join('')}</div></section><p class="demo-banner">${t('demoNotice')}</p>`;
+  drawArt();
+}
+function detailHeader(title,subtitle,kind) { return `<a class="back" href="#live">← ${t('all')}</a><section class="detail-title"><div><span class="eyebrow">${kind} <span style="color:#929b8b">/ ${t('season')} 01</span></span><h1>${title}</h1><p>${subtitle}</p></div><button class="primary" data-tiktok>${t('tiktok')} ${arrow}</button></section>`; }
+function command(text) { return `<div class="command"><code id="command">${text}</code><button class="copy" data-copy aria-label="${t('copy')}">${t('copy')} ${arrow}</button></div>`; }
+function arena() {
+  const selected = flagData.find(f => f[0] === country);
+  main.innerHTML = detailHeader(t('arenaHeading'),`@birlikte.arena · ${t('flags')} · ${t('sampleSeason')}`,t('arena')) + `<div class="detail-grid"><section><div class="arena-panel"><div class="art-top"><span class="pill dark"><i class="dot"></i>${t('demoArena')}</span><span class="mini-time">${t('round')} 04 · <b>08:42</b></span></div><div class="arena-stage" aria-label="${t('flags')}">${bubbles(true)}</div><div class="arena-foot"><span>${t('selectFlag')}</span><span>${t('options')}</span></div></div><div class="activity"><strong>${t('sampleFeed')}</strong><span>deniz → 🇹🇷 +1</span><span>mert → 🇧🇷 +1</span><span>elif → 🇯🇵 +1</span></div></section><aside class="sidebar"><section class="panel"><span class="eyebrow">${t('yourChoice')}</span><h3 id="country-title">${selected[1]} ${countryName(country)}</h3><p>${t('sendComment')}</p>${command(voteCommand())}<p class="command-note">${t('selectionNotice')}</p><button class="text-button" data-help>${t('allLanguages')}</button></section><section class="panel"><h3>${t('ranking')}</h3>${flagData.map(([id,e,s],i)=>`<div class="rank"><span>0${i+1}</span><span class="flag" aria-hidden="true">${e}</span><span>${countryName(id)}</span><b>${format(s)}</b></div>`).join('')}</section><section class="panel hint"><h3>${t('firstTime')}</h3><p>${t('learn')}</p><button class="text-button" data-help>${t('guide')} ${arrow}</button></section></aside></div><p class="demo-banner">${t('arenaNotice')}</p>`;
+}
+function canvasPage() {
+  main.innerHTML = detailHeader(t('canvasHeading'),`@birlikte.tuval · ${t('canvas')} · ${t('sampleSeason')}`,t('sharedCanvas')) + `<div class="detail-grid"><section class="arena-panel" style="background:#edf0f3"><div class="art-top" style="margin-bottom:18px"><span class="pill"><i class="dot"></i>${t('sampleCanvas')}</span><span class="mini-time">64 × 48</span></div><div class="canvas-wrap"><canvas id="painting" width="64" height="48" tabindex="0" aria-label="${t('canvasLabel')}"></canvas></div><div class="arena-foot" style="margin-top:17px"><span>${t('selectPixel')}</span><span id="coord-label">X: ${coord[0]} · Y: ${coord[1]}</span></div></section><aside class="sidebar"><section class="panel"><span class="eyebrow">${t('smallTouch')}</span><h3>${t('chooseColor')}</h3><div class="palette" aria-label="${t('palette')}">${palette.map(([n,c])=>`<button class="swatch ${color===n?'chosen':''}" style="background:${c}" data-color="${n}" aria-label="${colorName(n)}" aria-pressed="${color===n}"></button>`).join('')}</div><p id="selected-color">${t('selectedColor')}: ${colorName(color)}</p>${command(paintCommand())}<p class="command-note">${t('canvasNotice')}</p><button class="text-button" data-help>${t('guide')} ${arrow}</button></section><section class="panel hint"><h3>${t('drawingTogether')}</h3><p>${t('archiveDescription')}</p><a class="text-button" style="display:inline-flex;align-items:center" href="#archive">${t('explore')} ${arrow}</a></section></aside></div>`;
+  paint(document.querySelector('#painting'));
+}
+function archive() {
+  main.innerHTML = `<section class="hero"><div><span class="eyebrow">${t('archiveLabel')}</span><h1>${t('archiveTitle')}<br><em>${t('archiveAccent')}</em></h1></div><p>${t('archiveIntro')}</p></section><div class="topline"><h2>${t('collection')}</h2><span class="quiet">${t('sampleArchive')}</span></div><section class="archive-grid">${[0,1,2].map(i=>`<article class="game-card archive-card">${art('canvas')}<div class="card-info"><span class="eyebrow">${t('sampleSeason')} 0${i+1}</span><h2>${t('art'+i)}</h2><p>${t('sampleDate')}: ${dates()}<br>@birlikte.tuval · ${t('canvas')}</p><button class="text-button" data-season="${i}">${t('inspect')} ${arrow}</button></div></article>`).join('')}</section><p class="demo-banner">${t('collectionNotice')}</p>`;
+  drawArt();
+}
+function dialogContent() {
+  const dialog = document.querySelector('#help');
+  const close = `<button class="close" aria-label="${t('close')}">×</button>`;
+  if (dialogMode === 'archive') {
+    dialog.innerHTML = `${close}<span class="eyebrow">${t('sampleArchive')}</span><h2 id="dialog-title">${t('art'+archiveIndex)}</h2><div class="card-art pixel"><canvas class="pixel-art" width="64" height="48" aria-label="${t('artLabel')}"></canvas></div><p>${dates()} · @birlikte.tuval</p><p class="note">${t('noRecords')}</p>`;
+    drawArt(); return;
+  }
+  dialog.innerHTML = `${close}<span class="eyebrow">${t('start')}</span><h2 id="dialog-title">${t('helpTitle')}</h2><div class="help-step"><b>01</b><div><h3>${t('step1')}</h3><p>${t('helpChoose')}</p></div></div><div class="help-step"><b>02</b><div><h3>${t('step2')}</h3><p>${t('sendComment')}</p><code>${voteCommand()}</code><br><code>${paintCommand()}</code></div></div><div class="help-step"><b>03</b><div><h3>${t('step3')}</h3><p>${t('helpTrack')}</p></div></div><h3>${t('commandLanguages')} · 5</h3><div class="command-languages">${Object.entries(LOCALES).map(([id,l])=>`<div lang="${id}"><b>${l.name}</b><code>!${l.vote} tr</code><code>!${l.paint} 24 18 ${l.colors[0]}</code></div>`).join('')}</div><p>${t('allLanguages')}</p><form id="command-test"><label for="command-input">${t('tryCommand')}</label><div class="test-row"><input id="command-input" name="command" maxlength="200" placeholder="!${locale().vote} tr" autocomplete="off" spellcheck="false" required><button class="secondary" type="submit">${t('testCommand')}</button></div><p id="command-result" role="status" aria-live="polite">${t('testNotice')}</p></form><p class="note">${t('helpNotice')}</p>`;
+}
+function updateCommand() {
+  document.querySelector('#command').textContent = paintCommand();
+  document.querySelector('#coord-label').textContent = `X: ${coord[0]} · Y: ${coord[1]}`;
+}
+function render(resetScroll = true) {
+  shell();
+  const page = location.hash.slice(1) || 'live';
+  document.querySelectorAll('[data-route]').forEach(a => { const active = a.dataset.route === (page==='archive'?'archive':'live');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current'); });
+  ({live:home,arena,canvas:canvasPage,archive}[page] || home)();
+  if (document.querySelector('#help').open) dialogContent();
+  applyBackend();
+  if(resetScroll)window.scrollTo(0,0);
+}
+function legacyCopy(text) {
+  const active=document.activeElement;
+  const field=document.createElement('textarea');
+  field.value=text;field.readOnly=true;field.setAttribute('aria-label',t('copy'));
+  field.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none';
+  // iOS needs a real, selectable text control; display:none cannot be copied.
+  document.body.append(field);field.focus({preventScroll:true});field.select();field.setSelectionRange(0,text.length);
+  let copied=false;
+  try { copied=document.execCommand('copy')===true; } catch {}
+  field.remove();active?.focus({preventScroll:true});return copied;
+}
+function manualCopy(text) {
+  let dialog=document.querySelector('#copy-dialog');
+  if(!dialog){dialog=document.createElement('dialog');dialog.id='copy-dialog';document.body.append(dialog);}
+  dialog.setAttribute('aria-labelledby','copy-title');
+  dialog.innerHTML=`<button class="close" aria-label="${t('close')}">×</button><h2 id="copy-title">${t('manualCopy')}</h2><p>${t('manualInstructions')}</p><textarea id="manual-command" readonly aria-label="${t('copy')}"></textarea><button class="primary" id="retry-copy">${t('copy')}</button><p id="manual-status" role="status" aria-live="polite"></p>`;
+  const field=dialog.querySelector('textarea');field.value=text;
+  const select=()=>{field.focus();field.select();field.setSelectionRange(0,field.value.length)};
+  dialog.querySelector('.close').onclick=()=>dialog.close();
+  dialog.querySelector('#retry-copy').onclick=()=>{
+    // A fresh tap gives the browser a new user gesture for the fallback.
+    field.focus();field.select();field.setSelectionRange(0,text.length);
+    let copied=false;try{copied=document.execCommand('copy')===true}catch{}
+    if(copied){dialog.close();toast(t('copied'))}
+    else {select();dialog.querySelector('#manual-status').textContent=t('manualInstructions')}
+  };
+  field.onclick=select;
+  dialog.showModal();select();
+}
+async function copyCommand(text) {
+  // Try synchronously while the flag tap is still an active user gesture.
+  // This supports downloaded files and browsers without navigator.clipboard.
+  if(legacyCopy(text)){toast(t('copied'));return;}
+  try {
+    if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(text);toast(t('copied'));
+  } catch {
+    manualCopy(text);
+  }
+}
+function applyBackend(){
+  let banner=document.querySelector('#connection-status');
+  if(!banner){banner=document.createElement('div');banner.id='connection-status';banner.className='demo-banner connection-status';banner.setAttribute('role','status');main.prepend(banner);}
+  const state=backendState;
+  banner.textContent=t(state?.status==='disconnected'?'disconnected':state?.status==='error'?'connectionError':state?.status==='connecting'?'connecting':state?.source==='simulation'?'simulation':state?.status==='connected'?'connected':'connectionOff');
+  if(!state||!['simulation','tiktok'].includes(state.source))return;
+  const matching=(location.hash==='#arena'&&state.mode==='arena')||(location.hash==='#canvas'&&state.mode==='canvas');
+  if(matching){
+    const pill=document.querySelector('.arena-panel .pill');if(pill)pill.textContent=t(state.source==='simulation'?'simulation':'connected');
+    const subtitle=document.querySelector('.detail-title p');if(subtitle)subtitle.textContent=state.username?'@'+state.username:t('simulation');
+    const notice=main.querySelector('.demo-banner:not(#connection-status)');if(notice)notice.textContent=t('runtimeNotice');
+  }
+  if(location.hash==='#arena'&&state.mode==='arena'){
+    document.querySelectorAll('[data-country]').forEach(b=>{b.querySelector('small').textContent=`${format(state.scores[b.dataset.country])} ${t('votes')}`;const scale=Math.min(1.12,1+Math.log1p(state.scores[b.dataset.country])*.02);b.style.transform=`scale(${scale})`;});
+    const ranked=Object.entries(state.scores).sort((a,b)=>b[1]-a[1]);
+    document.querySelectorAll('.rank').forEach((row,i)=>{const [id,score]=ranked[i];row.children[1].textContent=flagData.find(f=>f[0]===id)[1];row.children[2].textContent=countryName(id);row.querySelector('b').textContent=format(score)});
+    const activity=document.querySelector('.activity');if(activity)activity.textContent=t('received')+': '+state.recent.filter(c=>c.action==='vote').map(c=>countryName(c.target)+' +1').join(' · ');
+  }
+  if(location.hash==='#canvas'&&state.mode==='canvas'){
+    const canvas=document.querySelector('#painting');if(canvas){paint(canvas);const ctx=canvas.getContext('2d');for(const [point,c] of Object.entries(state.pixels)){ctx.fillStyle=palette.find(p=>p[0]===c)[1];ctx.fillRect(...point.split(',').map(Number),1,1);}}
+  }
+}
+function connectBackend(){
+  if(!['http:','https:'].includes(location.protocol)||typeof EventSource==='undefined')return;
+  const stream=new EventSource('/api/events');
+  stream.onmessage=e=>{try{backendState=JSON.parse(e.data);applyBackend()}catch{}};
+  stream.onerror=()=>{backendState={...backendState,status:'disconnected'};applyBackend()};
+}
+let toastTimer;
+function toast(text) { const el = document.querySelector('#toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),4000); }
+document.addEventListener('change', e => {
+  if(e.target.id!=='language'||!LOCALES[e.target.value])return;
+  language=e.target.value;
+  try{localStorage.setItem('birlikte.language',language);}catch{}
+  document.querySelector('#toast').classList.remove('show');
+  render(false);document.querySelector('#language').focus();
+});
+document.addEventListener('click', async e => {
+  const button=e.target.closest('button'); if(!button)return;
+  if(button.hasAttribute('data-help')){dialogMode='help';dialogContent();document.querySelector('#help').showModal();}
+  if(button.classList.contains('close'))document.querySelector('#help').close();
+  if(button.dataset.filter){filter=button.dataset.filter;home();}
+  if(button.dataset.country){
+    country=button.dataset.country;const f=flagData.find(f=>f[0]===country);
+    document.querySelector('#country-title').textContent=`${f[1]} ${countryName(country)}`;
+    document.querySelector('#command').textContent=voteCommand();
+    document.querySelectorAll('[data-country]').forEach(b=>b.setAttribute('aria-pressed',b===button));
+    await copyCommand(voteCommand());
+  }
+  if(button.dataset.color){
+    color=button.dataset.color;
+    document.querySelectorAll('[data-color]').forEach(b=>{b.classList.toggle('chosen',b===button);b.setAttribute('aria-pressed',b===button);});
+    document.querySelector('#selected-color').textContent=`${t('selectedColor')}: ${colorName(color)}`;updateCommand();
+  }
+  if(button.hasAttribute('data-copy'))await copyCommand(document.querySelector('#command').textContent);
+  if(button.hasAttribute('data-tiktok')){if(backendState?.username)window.open('https://www.tiktok.com/@'+encodeURIComponent(backendState.username)+'/live','_blank','noopener,noreferrer');else toast(t('noAccount'));}
+  if(button.hasAttribute('data-season')){archiveIndex=Number(button.dataset.season);dialogMode='archive';dialogContent();document.querySelector('#help').showModal();}
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='command-test')return;e.preventDefault();
+  const parsed=GameCommands.parseCommand(new FormData(e.target).get('command'));
+  const result=document.querySelector('#command-result');
+  result.textContent=parsed?`${t('recognized')}: ${parsed.action==='paint'?`${parsed.x}, ${parsed.y} · ${colorName(parsed.color)}`:countryName(parsed.target)}. ${parsed.action==='downvote'?t('negativeNotice'):t('testNotice')}`:t('invalid');
+});
+document.addEventListener('click',e=>{
+  if(e.target.id!=='painting')return;
+  const r=e.target.getBoundingClientRect();coord=[Math.min(63,Math.max(0,Math.floor((e.clientX-r.left)/r.width*64))),Math.min(47,Math.max(0,Math.floor((e.clientY-r.top)/r.height*48)))];
+  updateCommand();toast(`${t('pixelSelected')}: ${coord.join(', ')}`);
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.id!=='painting'||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();
+  coord=[Math.min(63,Math.max(0,coord[0]+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0))),Math.min(47,Math.max(0,coord[1]+(e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0)))];updateCommand();
+});
+function paint(canvas,variant=0){const x=canvas.getContext('2d');const colors={sky:'#c8dfe0',water:'#628ca6',mount:'#80977a',dark:'#48664e',light:'#e9e8cb'};x.fillStyle=colors.sky;x.fillRect(0,0,64,48);x.fillStyle='#f6e9a8';x.fillRect(45,6,7,7);for(let col=0;col<64;col++){let h=Math.round(11+Math.sin(col*.16+variant)*6+Math.cos(col*.33)*3);x.fillStyle=colors.mount;x.fillRect(col,25-h,1,h);let h2=Math.round(7+Math.sin(col*.22+2)*5);x.fillStyle=colors.dark;x.fillRect(col,30-h2,1,h2);x.fillStyle=colors.water;x.fillRect(col,30,1,18);if(col%7<3){x.fillStyle='#a3b9bb';x.fillRect(col,33+(col%9),3,1)}}x.fillStyle='#81925d';x.fillRect(0,40,20,8);x.fillRect(51,39,13,9);x.fillStyle='#d6b187';x.fillRect(11,26,10,9);x.fillStyle='#b36650';for(let i=0;i<7;i++)x.fillRect(9+i,26-i,14-2*i,1);x.fillStyle='#3b524c';x.fillRect(14,29,3,6);x.fillStyle='#f0d47b';x.fillRect(18,29,2,2);for(let i=0;i<5;i++){let cx=4+i*13,cy=29+(i%2)*10;x.fillStyle='#344e43';x.fillRect(cx,cy,1,7);x.fillStyle='#557953';x.fillRect(cx-2,cy,5,4);x.fillRect(cx-1,cy-2,3,2)}}
+function drawArt(){document.querySelectorAll('.pixel-art').forEach((c,i)=>paint(c,i))}
+window.addEventListener('hashchange',()=>render());
+render();
+connectBackend();
+</script></body></html>

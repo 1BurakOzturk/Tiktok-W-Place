@@ -1,0 +1,44 @@
+const http=require('node:http');
+const fs=require('node:fs/promises');
+const path=require('node:path');
+const {Game}=require('./game.cjs');
+const root=path.resolve(__dirname,'..');
+const publicFiles=new Set(['index.html','style.css','app.js','commands.js','locales.js','design/birlikte-demo.html']);
+function createServer(game){
+ const clients=new Set();
+ const send=state=>{for(const res of clients){if(res.writableLength>1e6){res.destroy();clients.delete(res);continue}res.write(`data: ${JSON.stringify(state)}\n\n`);}};
+ game.on('change',send);
+ const server=http.createServer(async(req,res)=>{
+  const url=new URL(req.url,'http://localhost');
+  res.setHeader('X-Content-Type-Options','nosniff');
+  if(req.method!=='GET'){res.writeHead(405);return res.end();}
+  if(url.pathname==='/api/state'){res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});return res.end(JSON.stringify(game.snapshot()));}
+  if(url.pathname==='/api/events'){
+   if(clients.size>=100){res.writeHead(503);return res.end();}
+   res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache','Connection':'keep-alive','X-Accel-Buffering':'no'});
+   res.write(`data: ${JSON.stringify(game.snapshot())}\n\n`);clients.add(res);
+   const timer=setInterval(()=>res.write(': heartbeat\n\n'),15000);
+   req.on('close',()=>{clearInterval(timer);clients.delete(res)});return;
+  }
+  const name=url.pathname==='/'?'index.html':url.pathname.slice(1);
+  if(!publicFiles.has(name)){res.writeHead(404);return res.end('Not found');}
+  try{const data=await fs.readFile(path.join(root,name));res.writeHead(200,{'Content-Type':name.endsWith('.html')?'text/html; charset=utf-8':name.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8','Cache-Control':'no-cache'});res.end(data)}catch{res.writeHead(500);res.end('Unavailable')}
+ });
+ server.on('close',()=>{game.off('change',send);for(const res of clients)res.end()});return server;
+}
+async function start(){
+ const cooldown=Number(process.env.COOLDOWN_MS??60000);if(!Number.isFinite(cooldown)||cooldown<1000)throw Error('COOLDOWN_MS must be >= 1000');
+ const game=new Game({mode:process.env.GAME_MODE||'arena',cooldown});
+ const simulate=process.env.SIMULATE==='1',enabled=process.env.TIKTOK_ENABLED==='1';
+ if(simulate&&enabled)throw Error('SIMULATE and TIKTOK_ENABLED are mutually exclusive');
+ if(enabled&&!process.env.TIKTOK_USERNAME)throw Error('Set TIKTOK_USERNAME before enabling TikTok');
+ const server=createServer(game);const port=Number(process.env.PORT||3000);
+ server.listen(port,'0.0.0.0',()=>console.log(`birlikte listening on ${port}; mode=${game.mode}; source=${simulate?'simulation':enabled?'tiktok':'disabled'}`));
+ let connection,timer;
+ if(simulate){game.status('simulating','simulation');let i=0;timer=setInterval(()=>{i++;game.ingest({type:'chat',id:`demo-${i}`,userId:`demo-user-${i}`,text:game.mode==='arena'?`!vote ${['tr','br','us','id','jp','de'][i%6]}`:`!paint ${i%64} ${Math.floor(i/64)%48} red`})},2000);}
+ if(enabled)connection=await require('./tiktok.cjs').connectTikTok(game,process.env.TIKTOK_USERNAME);
+ const stop=()=>{clearInterval(timer);connection?.disconnect();server.close();server.closeAllConnections();};
+ process.once('SIGTERM',stop);process.once('SIGINT',stop);
+}
+if(require.main===module)start().catch(()=>{console.error('Server configuration invalid. See .env.example.');process.exitCode=1});
+module.exports={createServer};
