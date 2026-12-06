@@ -3,8 +3,9 @@ const fs=require('node:fs/promises');
 const path=require('node:path');
 const {Game}=require('./game.cjs');
 const root=path.resolve(__dirname,'..');
-const publicFiles=new Set(['index.html','style.css','app.js','commands.js','locales.js','design/birlikte-demo.html']);
-function createServer(game){
+const publicFiles=new Set(['index.html','style.css','app.js','commands.js','locales.js','design/birlikte-demo.html','admin.html','admin.js']);
+function createServer(game,adminOptions){
+ const handleAdmin=require('./admin.cjs').adminHandler(game,adminOptions);
  const clients=new Set();
  const clockTimer=setInterval(()=>game.tick(),1000);clockTimer.unref();
  const send=state=>{for(const res of clients){if(res.writableLength>1e6){res.destroy();clients.delete(res);continue}res.write(`data: ${JSON.stringify(state)}\n\n`);}};
@@ -12,6 +13,8 @@ function createServer(game){
  const server=http.createServer(async(req,res)=>{
   const url=new URL(req.url,'http://localhost');
   res.setHeader('X-Content-Type-Options','nosniff');
+  if(await handleAdmin(req,res,url))return;
+  if(url.pathname==='/api/archive'&&req.method==='GET'){const state=game.snapshot();if(state.season.status!=='closed'||state.moderation.review!=='approved'){res.writeHead(404);return res.end()}res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});return res.end(JSON.stringify(state));}
   if(req.method!=='GET'){res.writeHead(405);return res.end();}
   if(url.pathname==='/api/state'){res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});return res.end(JSON.stringify(game.snapshot()));}
   if(url.pathname==='/api/events'){

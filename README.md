@@ -77,3 +77,25 @@ node scripts/database.cjs restore .runtime/backups/season-1.sqlite .runtime/rest
 Yedek/geri yükleme hedefi yeni olmalıdır; komut mevcut dosyayı veya WAL yan dosyalarını silmez. Bütünlük ve şema kontrolü yapılır. Otomatik zamanlanmış yedek, uzak kopya, saklama/silme politikası ve geri yükleme tatbikat takvimi yayınlama aşamasında kurulacaktır.
 
 `new Game()` ile kalıcı store verilmeden oluşturulan test/prototip örnekleri bellektedir; üretim başlangıcı GameStore kullanır. İki yazıcı aynı olay için test edildi; çok süreçli kamu yayını için SSE fan-out ve ölçek testi ayrıca gereklidir. Tek sunucu başlangıç hedefidir.
+
+## Yönetim ve moderasyon
+
+Panel `/admin.html` adresindedir ve aynı beş dili destekler. Varsayılan parola veya açık yönetim erişimi yoktur. `ADMIN_PASSWORD_HASH` (owner) ve isteğe bağlı `MODERATOR_PASSWORD_HASH` (moderator) güvenli çalışma zamanı değişkenleriyle verilmelidir. Parolayı sohbete veya Git'e yazmayın. `scripts/admin-password.cjs OUTPUT` parolayı stdin üzerinden okur ve yalnızca scrypt hash'ini yeni, 0600 izinli dosyaya yazar. Örnek güvenli terminal akışı:
+
+```sh
+read -rsp 'Yönetim parolası: ' admin_password
+printf '%s' "$admin_password" | node scripts/admin-password.cjs .runtime/admin-password.hash
+unset admin_password
+```
+
+Hash dosyasını güvenli ortam ayarına aktarın; dosya `.runtime` altında Git dışında kalır. En az 12 karakter gerekir. Yönetim parolasının kendisi saklanmaz. Her rol için bir operatör parolası vardır; çok kullanıcılı kimlik sağlayıcısı henüz yoktur. Denetim kaydı operatör rolünü kaydeder.
+
+Panel: durdur/sürdür, kullanıcı ID'siyle engelleme/engel kaldırma, koordinat bölgesi kilitleme/açma, son 30 işlemden boyama geri alma ve kapanmış sezonu arşiv için onaylama/reddetme. Geri alma, seçilen boyamayı tarihçeden çıkarıp o pikselde kalan son geçerli rengi hesaplar. Hiç renk kalmazsa piksel taban görsele döner. Düzeltme daha önceki arşiv onayını geçersiz kılar.
+
+Kimlik doğrulama: 8 saatlik, rastgele sunucu oturumu; HttpOnly + SameSite=Strict cookie; işlem başına CSRF token kontrolü; aynı Origin zorunluluğu; IP başına dakikada en fazla 5 giriş denemesi; 8 KB JSON sınırı. HTTPS ortamında Secure cookie kullanılır (`ADMIN_SECURE_COOKIE=1`). Uzak HTTP üzerinden parola girişi reddedilir; yerel localhost geliştirme istisnadır. Sunucu yeniden başlatılınca girişler kapanır, moderasyon durumu ve audit kayıtları korunur. İnternet yayını HTTPS gerektirir.
+
+Moderatör oyun kontrollerini kullanabilir; arşiv onayı yalnızca owner rolündedir. `/api/archive` yalnızca kapanmış ve onaylanmış mevcut sezonun durumunu döndürür; diğer durumda 404 verir. Bu, henüz kalıcı eser dosyası/timelapse arşivi değildir. Engelli kullanıcı kimlikleri ve denetim kayıtları kamu durumundan çıkarılır.
+
+SQLite şema sürümü 2'ye geçiş eski sezonları korur. Yeni sürüm öncesi yedek alın; uygulama eski yedeği açarken migration uygular. CLI yedek/geri yükleme kaynak şemayı değiştirmez.
+
+Açık işler: kamu içerik bildirimi, kimliği doğrulanmış isim gizleme/silme talepleri, bireysel operatör hesapları, MFA ve gerçek moderatör eşliğinde pilot. Bunlar üretim/politika ve arşiv aşamalarında tamamlanmadan herkese açık haftalık yayın hazır sayılmaz.

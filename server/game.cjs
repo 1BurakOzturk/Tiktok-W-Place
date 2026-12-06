@@ -9,6 +9,7 @@ class Game extends EventEmitter {
   this.startsAt=startsAt??clock();
   if(!Number.isSafeInteger(this.startsAt))throw Error('Invalid season start');this.seen=new Map();this.last=new Map();
   this.state={rules:this.rules,season:{startsAt:this.startsAt,endsAt:this.startsAt+this.rules.seasonMs,status:'open'},round:{number:1,endsAt:Math.min(this.startsAt+this.rules.roundMs,this.startsAt+this.rules.seasonMs)},seasonPoints:{tr:0,br:0,us:0,id:0,jp:0,de:0},roundsCompleted:0,mode,status:'disabled',source:'none',username:null,scores:{tr:0,br:0,us:0,id:0,jp:0,de:0},pixels:{},giftEvents:0,followEvents:0,recent:[],revision:0};
+  this.state.moderation={paused:false,blockedUsers:[],locks:[],review:'pending'};
   this.store=store;
   if(store)store.transact(payload=>{if(payload){if(payload.state.mode!==mode)throw Error('Stored mode differs from GAME_MODE; choose another session');this.restore(payload)}return {payload:this.export(),value:null}});
  }
@@ -16,7 +17,7 @@ class Game extends EventEmitter {
  restore(payload){
   if(payload.version!==1||!payload.state?.season||!Array.isArray(payload.last))throw Error('Invalid saved session');
   const transport={status:this.state.status,source:this.state.source,username:this.state.username};
-  this.state=structuredClone(payload.state);Object.assign(this.state,transport);
+  this.state=structuredClone(payload.state);this.state.moderation??={paused:false,blockedUsers:[],locks:[],review:'pending'};Object.assign(this.state,transport);
   this.rules=rulesFor(this.state.rules);this.state.rules=this.rules;this.mode=this.state.mode;this.cooldown=this.rules.cooldownMs;this.startsAt=payload.startsAt;this.last=new Map(payload.last);
  }
  atomic(operation){
@@ -32,7 +33,38 @@ class Game extends EventEmitter {
    this.deferPublish=false;if(changed)this.emit('change',this.snapshot());return value;
   }catch(error){this.deferPublish=false;this.restore(before);throw error;}
  }
- snapshot(){return structuredClone({...this.state,persistence:{enabled:Boolean(this.store)},serverTime:this.clock()})}
+ snapshot(){const state={...this.state,moderation:{paused:this.state.moderation.paused,locks:this.state.moderation.locks,review:this.state.moderation.review}};return structuredClone({...state,persistence:{enabled:Boolean(this.store)},serverTime:this.clock()})}
+ privateModeration(){return structuredClone({...this.state.moderation,...(this.store?.privateHistory()||{actions:[],audit:[]})})}
+ moderate(input,actor){
+  if(!['owner','moderator'].includes(actor))throw Error('Unauthorized');
+  return this.atomic(()=>{
+   const m=this.state.moderation;
+   const user=typeof input.userId==='string'?input.userId.trim():'';
+   if(['ban','unban'].includes(input.action)&&(!user||user.length>128))throw Error('Invalid user');
+   const clean={action:input.action};
+   switch(input.action){
+    case 'pause':m.paused=true;break;
+    case 'resume':m.paused=false;break;
+    case 'ban':if(!m.blockedUsers.includes(user))m.blockedUsers.push(user);clean.userId=user;break;
+    case 'unban':m.blockedUsers=m.blockedUsers.filter(id=>id!==user);clean.userId=user;break;
+    case 'lock':{
+     const {x1,y1,x2,y2}=input;
+     if(![x1,y1,x2,y2].every(Number.isInteger)||x1<0||y1<0||x2>63||y2>47||x1>x2||y1>y2||m.locks.length>=100)throw Error('Invalid region');
+     const lock={id:require('node:crypto').randomUUID(),x1,y1,x2,y2};m.locks.push(lock);Object.assign(clean,lock);break;
+    }
+    case 'unlock':if(!m.locks.some(l=>l.id===input.lockId))throw Error('Unknown lock');m.locks=m.locks.filter(l=>l.id!==input.lockId);clean.lockId=input.lockId;break;
+    case 'undo':{
+     if(!this.store||typeof input.eventId!=='string')throw Error('Persistent history required');
+     const p=this.store.undoPaint(input.eventId),key=`${p.x},${p.y}`;
+     if(p.color)this.state.pixels[key]=p.color;else delete this.state.pixels[key];clean.eventId=input.eventId;m.review='pending';break;
+    }
+    case 'approve':case 'reject':if(actor!=='owner'||this.state.season.status!=='closed')throw Error('Closed season and owner required');m.review=input.action==='approve'?'approved':'rejected';break;
+    default:throw Error('Unknown moderation action');
+   }
+   if(this.store)this.store.audit(actor,this.clock(),clean);
+   this.publish();return {ok:true};
+  });
+ }
  advance(now=this.clock()){
   if(now<this.startsAt||this.state.season.status==='closed')return false;
   let changed=false;
@@ -60,6 +92,8 @@ class Game extends EventEmitter {
   const key=event.type+':'+event.id;if(this.store?this.store.hasEvent(key):this.seen.has(key))return {accepted:false,reason:'duplicate'};
   if(this.store)this.store.markEvent(key,now);
   this.seen.set(key,now);if(this.seen.size>100000)this.seen.delete(this.seen.keys().next().value);
+  if(this.state.moderation.paused)return {accepted:false,reason:'paused'};
+  if(this.state.moderation.blockedUsers.includes(String(event.userId)))return {accepted:false,reason:'blocked-user'};
   if(event.type!=='chat'){
    // Only completed gift streaks enter here. Gifts/follows never mint votes.
    this.state[event.type==='gift'?'giftEvents':'followEvents']++;this.publish();return {accepted:true};
@@ -67,6 +101,7 @@ class Game extends EventEmitter {
   const command=parseCommand(event.text);if(!command)return {accepted:false,reason:'invalid-command'};
   if(command.action==='downvote')return {accepted:false,reason:'downvotes-disabled'};
   if((this.mode==='arena'&&command.action!=='vote')||(this.mode==='canvas'&&command.action!=='paint'))return {accepted:false,reason:'wrong-mode'};
+  if(command.action==='paint'&&this.state.moderation.locks.some(l=>command.x>=l.x1&&command.x<=l.x2&&command.y>=l.y1&&command.y<=l.y2))return {accepted:false,reason:'locked-region'};
   if(this.last.has(event.userId))return {accepted:false,reason:'cooldown',retryAfterMs:this.cooldown-(now-this.last.get(event.userId))};
   this.last.set(event.userId,now);
   if(command.action==='vote')this.state.scores[command.target]++;

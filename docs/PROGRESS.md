@@ -30,3 +30,15 @@ Aşama 3 doğrulaması: 15 Node testi (5 yeni kural testi dahil), 60 rota/boyut 
 Yedek komutu çalışan kaynaktan tutarlı kopya üretir; geri yükleme yeni bir dosyaya yapılır, mevcut verinin üstüne yazılmaz. Otomatik/uzak yedekleme ve veri saklama politikası yayınlama aşamasında açık iş olarak durur. Store olmadan oluşturulan test Game örnekleri bellektedir. Çok süreçli olay yazımı doğrulandı; çok süreçli SSE yayını henüz hedef değil.
 
 Gerçek Node sunucusu alt süreçte başlatıldı: yerel test oyu kaydedildi, süreç kapatıldı, aynı DB ile bağlantı kapalı durumda yeniden başlatıldı. Oylar ve sezon başlangıcı korundu; veritabanı yolu kamu HTTP üzerinden 404 döndürdü.
+
+## Aşama 5 — yönetim ve moderasyon çekirdeği
+
+Beş dilli `/admin.html` paneli, owner/moderator rolleri, scrypt parola doğrulama, sunucuda 8 saatlik oturum, HttpOnly/SameSite/Secure cookie, aynı Origin + CSRF kontrolü ve giriş deneme sınırı eklendi. Varsayılan parola yok; yönetim kapalı başlar. Normal HTTP üzerinden uzak giriş reddedilir. Parola oluşturma yardımcısı stdin kullanır ve hash'i özel dosyaya yazar.
+
+Kalıcı kontroller: durdurma/sürdürme, kullanıcı ID engelleme, bölge kilidi, boyama geçmişinden geri alma ve arşiv incelemesi. Moderator arşiv onaylayamaz. Düzeltilen eser yeniden inceleme bekler. Kapanmamış/onaylanmamış sezonun `/api/archive` verisi 404 döner. Ham yorumlar ve engelli kullanıcı ID'leri kamu durumuna verilmez. SQLite v1→v2 migration audit ve geri alma alanını ekler; önceki veri korunur. Yedek/restore kaynak veritabanını migrate etmez.
+
+Doğrulama: auth/CSRF/Origin/rol/çıkış/süre aşımı/deneme limiti ve arşiv kapısı HTTP üzerinden; pause/ban/lock/undo/review kalıcılığı; v1 migration ve kamu verisinde özel kimlik bulunmaması. Ayrı mobil tarayıcı testi panelden giriş, durdurma, engelleme, kilitleme/açma, dil değiştirme ve çıkışı dener.
+
+Bu aşamanın kamu bildirim/gizlilik talebi ve gerçek operatör pilotu bölümleri açık; testlerin yerel operator akışını doğrulaması gerçek TikTok moderasyonu yerine geçmez. Sonraki bağımsız aşamalar devam ederken bu durum korunacak.
+
+Sonuç: toplam 28 Node testi, iki tarayıcı testi (60 rota/boyut kontrolü dahil) geçti. Son değişikliklerden sonra ilgili 13 auth/depolama testi ve iki tarayıcı testi tekrar geçti. v1 yedeği alınırken kaynak şema sürümünün değişmediği de doğrulandı. Panelde gerçek yönetici parolası henüz yapılandırılmadı; yalnızca izole test oturumları kullanıldı.

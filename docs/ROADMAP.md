@@ -8,7 +8,8 @@ Son güncelleme: 6 Aralık 2026. Bu belge tamamlanan prototipi, kalan işleri ve
 - Aşama 2 kısmi: otomatik mobil kontroller var; gerçek telefon testleri bekliyor.
 - Aşama 3 uygulandı: sunucu kuralları ve sınır testleri var; varsayılanlar pilotta değerlendirilecek.
 - Aşama 4 uygulandı: SQLite kayıt, sezon kapanışı, yedek/geri yükleme ve çökme testleri var.
-- Aşama 5–10: sıradaki işler; aşağıdaki testler henüz tamamlanmış sayılmaz.
+- Aşama 5 çekirdeği uygulandı: yetkili panel, oyun kontrolleri, audit ve arşiv kapısı var; kamu bildirim/gizlilik talebi ve gerçek operatör pilotu açık.
+- Aşama 6–10: sıradaki işler; aşağıdaki testler henüz tamamlanmış sayılmaz.
 - Ayrıntılı kanıtlar: [PROGRESS.md](PROGRESS.md).
 
 ## Mevcut durum

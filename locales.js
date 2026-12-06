@@ -2,6 +2,32 @@
 const LOCALES={tr:{name:'Türkçe',locale:'tr-TR',vote:'oy',paint:'boya',downvote:'eksi',colors:['mavi','yesil','sari','kirmizi','pembe','mor','beyaz','siyah'],countries:['Türkiye','Brezilya','ABD','Endonezya','Japonya','Almanya']},en:{name:'English',locale:'en-US',vote:'vote',paint:'paint',downvote:'downvote',colors:['blue','green','yellow','red','pink','purple','white','black'],countries:['Türkiye','Brazil','USA','Indonesia','Japan','Germany']},es:{name:'Español',locale:'es-ES',vote:'votar',paint:'pintar',downvote:'restar',colors:['azul','verde','amarillo','rojo','rosa','morado','blanco','negro'],countries:['Turquía','Brasil','EE. UU.','Indonesia','Japón','Alemania']},pt:{name:'Português',locale:'pt-BR',vote:'votar',paint:'pintar',downvote:'reduzir',colors:['azul','verde','amarelo','vermelho','rosa','roxo','branco','preto'],countries:['Turquia','Brasil','EUA','Indonésia','Japão','Alemanha']},id:{name:'Bahasa Indonesia',locale:'id-ID',vote:'pilih',paint:'warnai',downvote:'kurangi',colors:['biru','hijau','kuning','merah','merah muda','ungu','putih','hitam'],countries:['Turki','Brasil','AS','Indonesia','Jepang','Jerman']}};
 const MESSAGES={};
 const rows=[
+['adminTitle','Yönetim ve moderasyon','Administration & moderation','Administración y moderación','Administração e moderação','Administrasi & moderasi'],
+['adminRole','Yetki','Role','Rol','Função','Peran'],
+['adminOwner','Yönetici','Owner','Administrador','Administrador','Pemilik'],
+['adminModerator','Moderatör','Moderator','Moderador','Moderador','Moderator'],
+['adminPassword','Parola','Password','Contraseña','Senha','Kata sandi'],
+['adminLogin','Giriş yap','Sign in','Entrar','Entrar','Masuk'],
+['adminLogout','Çıkış yap','Sign out','Salir','Sair','Keluar'],
+['adminAction','İşlem','Action','Acción','Ação','Tindakan'],
+['adminApply','Uygula','Apply','Aplicar','Aplicar','Terapkan'],
+['adminHistory','İşlem kaydı','Action history','Historial','Histórico','Riwayat tindakan'],
+['adminUser','TikTok kullanıcı kimliği','TikTok user ID','ID de usuario de TikTok','ID de usuário do TikTok','ID pengguna TikTok'],
+['adminRegion','Bölge','Region','Región','Região','Wilayah'],
+['admin_pause','Oyunu durdur','Pause game','Pausar juego','Pausar jogo','Jeda permainan'],
+['admin_resume','Oyunu sürdür','Resume game','Reanudar juego','Retomar jogo','Lanjutkan permainan'],
+['admin_ban','Kullanıcıyı engelle','Block user','Bloquear usuario','Bloquear usuário','Blokir pengguna'],
+['admin_unban','Engeli kaldır','Unblock user','Desbloquear usuario','Desbloquear usuário','Buka blokir'],
+['admin_lock','Bölgeyi kilitle','Lock region','Bloquear región','Bloquear região','Kunci wilayah'],
+['admin_unlock','Bölge kilidini aç','Unlock region','Desbloquear región','Desbloquear região','Buka kunci wilayah'],
+['admin_undo','Boyamayı geri al','Undo paint','Deshacer pintura','Desfazer pintura','Batalkan pewarnaan'],
+['admin_approve','Arşiv için onayla','Approve for archive','Aprobar para archivo','Aprovar para arquivo','Setujui untuk arsip'],
+['admin_reject','Arşivi reddet','Reject archive','Rechazar archivo','Rejeitar arquivo','Tolak arsip'],
+['adminDone','İşlem tamamlandı.','Action completed.','Acción completada.','Ação concluída.','Tindakan selesai.'],
+['adminRejected','İşlem reddedildi. Giriş, yetki ve alanları kontrol et.','Action rejected. Check sign-in, permission and fields.','Acción rechazada. Revisa acceso, permisos y campos.','Ação rejeitada. Verifique acesso, permissão e campos.','Tindakan ditolak. Periksa login, izin, dan kolom.'],
+['adminDisabled','Yönetici erişimi henüz yapılandırılmadı.','Administrator access is not configured.','Acceso de administrador no configurado.','Acesso de administrador não configurado.','Akses administrator belum dikonfigurasi.'],
+['adminRate','Çok fazla deneme. Bir dakika sonra tekrar dene.','Too many attempts. Try again in one minute.','Demasiados intentos. Reintenta en un minuto.','Muitas tentativas. Tente em um minuto.','Terlalu banyak percobaan. Coba dalam satu menit.'],
+
 ['durableNotice','Kalıcı sezon kaydı açık · Hediye karşılığı oy kapalı.','Persistent season storage enabled · Gift voting is disabled.','Registro persistente de temporada activo · Votos por regalos desactivados.','Registro persistente da temporada ativo · Votos por presentes desativados.','Penyimpanan musim permanen aktif · Suara dari hadiah dinonaktifkan.'],
 
 ['rulesHeading','Kurallar','Rules','Reglas','Regras','Aturan'],

@@ -8,12 +8,25 @@ class GameStore {
   if(filename!==':memory:')fs.chmodSync(filename,0o600);
   this.db.exec('PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;');
   const version=this.db.prepare('PRAGMA user_version').get().user_version;
-  if(version>1){this.db.close();throw Error('Database schema is newer than this server');}
+  if(version>2){this.db.close();throw Error('Database schema is newer than this server');}
   if(version===0)this.db.exec(`BEGIN IMMEDIATE;
     CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,payload TEXT NOT NULL CHECK(json_valid(payload)));
     CREATE TABLE IF NOT EXISTS events(session TEXT NOT NULL,id TEXT NOT NULL,received_at INTEGER NOT NULL,PRIMARY KEY(session,id),FOREIGN KEY(session) REFERENCES sessions(id));
     CREATE TABLE IF NOT EXISTS actions(session TEXT NOT NULL,event_id TEXT NOT NULL,at INTEGER NOT NULL,command TEXT NOT NULL CHECK(json_valid(command)),PRIMARY KEY(session,event_id),FOREIGN KEY(session,event_id) REFERENCES events(session,id));
     PRAGMA user_version=1; COMMIT;`);
+  if(version<2)this.db.exec(`BEGIN IMMEDIATE;
+    ALTER TABLE actions ADD COLUMN undone INTEGER NOT NULL DEFAULT 0;
+    CREATE TABLE audit(id INTEGER PRIMARY KEY AUTOINCREMENT,session TEXT NOT NULL,at INTEGER NOT NULL,actor TEXT NOT NULL,action TEXT NOT NULL CHECK(json_valid(action)),FOREIGN KEY(session) REFERENCES sessions(id));
+    PRAGMA user_version=2; COMMIT;`);
+ }
+ audit(actor,at,action){this.db.prepare('INSERT INTO audit(session,at,actor,action) VALUES(?,?,?,?)').run(this.session,at,actor,JSON.stringify(action))}
+ privateHistory(){return {actions:this.db.prepare('SELECT event_id,at,command,undone FROM actions WHERE session=? ORDER BY rowid DESC LIMIT 30').all(this.session).map(r=>({...r,command:JSON.parse(r.command)})),audit:this.db.prepare('SELECT at,actor,action FROM audit WHERE session=? ORDER BY id DESC LIMIT 30').all(this.session).map(r=>({...r,action:JSON.parse(r.action)}))}}
+ undoPaint(id){
+  const row=this.db.prepare('SELECT rowid,command,undone FROM actions WHERE session=? AND event_id=?').get(this.session,id);
+  if(!row||row.undone)throw Error('Unknown action');const command=JSON.parse(row.command);if(command.action!=='paint')throw Error('Only paint can be undone');
+  this.db.prepare('UPDATE actions SET undone=1 WHERE session=? AND event_id=?').run(this.session,id);
+  const latest=this.db.prepare("SELECT command FROM actions WHERE session=? AND undone=0 AND json_extract(command,'$.action')='paint' AND json_extract(command,'$.x')=? AND json_extract(command,'$.y')=? ORDER BY rowid DESC LIMIT 1").get(this.session,command.x,command.y);
+  return {...command,color:latest?JSON.parse(latest.command).color:null};
  }
  transact(fn){
   this.db.exec('BEGIN IMMEDIATE');
