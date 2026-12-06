@@ -8,7 +8,7 @@ class GameStore {
   if(filename!==':memory:')fs.chmodSync(filename,0o600);
   this.db.exec('PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;');
   const version=this.db.prepare('PRAGMA user_version').get().user_version;
-  if(version>3){this.db.close();throw Error('Database schema is newer than this server');}
+  if(version>4){this.db.close();throw Error('Database schema is newer than this server');}
   if(version===0)this.db.exec(`BEGIN IMMEDIATE;
     CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,payload TEXT NOT NULL CHECK(json_valid(payload)));
     CREATE TABLE IF NOT EXISTS events(session TEXT NOT NULL,id TEXT NOT NULL,received_at INTEGER NOT NULL,PRIMARY KEY(session,id),FOREIGN KEY(session) REFERENCES sessions(id));
@@ -22,6 +22,7 @@ class GameStore {
     CREATE TABLE requests(id TEXT PRIMARY KEY,session TEXT NOT NULL,type TEXT NOT NULL,subject TEXT NOT NULL,description TEXT NOT NULL,receipt_hash TEXT UNIQUE NOT NULL,status TEXT NOT NULL DEFAULT 'received',reply TEXT NOT NULL DEFAULT '',created INTEGER NOT NULL,updated INTEGER NOT NULL,FOREIGN KEY(session) REFERENCES sessions(id));
     CREATE INDEX request_session_status ON requests(session,status,created);
     PRAGMA user_version=3; COMMIT;`);
+  if(version<4)this.db.exec(`BEGIN IMMEDIATE; CREATE TABLE active_channel(id TEXT PRIMARY KEY,payload TEXT NOT NULL CHECK(json_valid(payload))); PRAGMA user_version=4; COMMIT;`);
  }
  purgeRequests(now){this.db.prepare("DELETE FROM requests WHERE created<? OR (status='resolved' AND updated<?)").run(now-90*86400000,now-30*86400000)}
  createRequest(data,now){

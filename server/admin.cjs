@@ -4,12 +4,12 @@ function verify(password,hash){
  if(typeof password!=='string'||password.length>128||!/^scrypt:[a-f0-9]{32}:[a-f0-9]{64}$/.test(hash||''))return false;
  const [,salt,key]=hash.split(':');return crypto.timingSafeEqual(crypto.scryptSync(password,salt,32),Buffer.from(key,'hex'));
 }
-async function jsonBody(req){
+async function jsonBody(req,limit=8192){
  if(!req.headers['content-type']?.startsWith('application/json'))throw Error('Use application/json');
- let body='';for await(const chunk of req){body+=chunk;if(Buffer.byteLength(body)>8192)throw Error('Request too large')}
+ let body='';for await(const chunk of req){body+=chunk;if(Buffer.byteLength(body)>limit)throw Error('Request too large')}
  return JSON.parse(body);
 }
-function adminHandler(game,{ownerHash=process.env.ADMIN_PASSWORD_HASH,moderatorHash=process.env.MODERATOR_PASSWORD_HASH,secureCookie=process.env.ADMIN_SECURE_COOKIE==='1',clock=Date.now,cookiePath='/api/admin'}={}){
+function adminHandler(game,{ownerHash=process.env.ADMIN_PASSWORD_HASH,moderatorHash=process.env.MODERATOR_PASSWORD_HASH,secureCookie=process.env.ADMIN_SECURE_COOKIE==='1',clock=Date.now,cookiePath='/api/admin',management}={}){
  const sessions=new Map(),attempts=new Map();
  const reply=(res,status,data)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data))};
  return async(req,res,url)=>{
@@ -36,8 +36,14 @@ function adminHandler(game,{ownerHash=process.env.ADMIN_PASSWORD_HASH,moderatorH
     reply(res,200,{role,csrf});return true;
    }
    if(!session){reply(res,401,{error:'Sign in required'});return true;}
-   if(req.method==='GET'&&url.pathname==='/api/admin/session'){reply(res,200,{role:session.role,csrf:session.csrf,state:game.snapshot(),moderation:game.privateModeration(),requests:game.store?.listRequests(session.role,now)||[]});return true;}
+   if(req.method==='GET'&&url.pathname==='/api/admin/session'){reply(res,200,{role:session.role,csrf:session.csrf,state:game.snapshot(),moderation:game.privateModeration(),requests:game.store?.listRequests(session.role,now)||[],configuration:session.role==='owner'&&management?management.read():null});return true;}
    if(req.headers['x-csrf-token']!==session.csrf){reply(res,403,{error:'CSRF token rejected'});return true;}
+   if(req.method==='POST'&&['/api/admin/configuration-draft','/api/admin/configuration-activate'].includes(url.pathname)){
+    if(session.role!=='owner'){reply(res,403,{error:'Owner role required'});return true;}
+    if(!management){reply(res,503,{error:'Channel management unavailable'});return true;}
+    const body=await jsonBody(req,32768);
+    reply(res,200,url.pathname.endsWith('-draft')?management.save(body):management.activate(body));return true;
+   }
    if(req.method==='POST'&&url.pathname==='/api/admin/requests'){if(!game.store)throw Error('Storage required');reply(res,200,game.store.reviewRequest(await jsonBody(req),session.role,now));return true;}
    if(req.method==='POST'&&url.pathname==='/api/admin/logout'){
     sessions.delete(token);res.setHeader('Set-Cookie',`birlikte_admin=; Path=${cookiePath}; HttpOnly; SameSite=Strict; Max-Age=0`);reply(res,200,{ok:true});return true;

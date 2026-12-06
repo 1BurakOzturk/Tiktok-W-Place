@@ -12,22 +12,73 @@ function validateChannels(input){
   return c;
  });
 }
-function createChannelServer(input,{dataDir=path.resolve('.runtime/channels'),adminOptions,connectorFactory=require('./tiktok.cjs').connectTikTok,allowTikTok=false}={}){
+function createChannelServer(input,{dataDir=path.resolve('.runtime/channels'),adminOptions,connectorFactory=require('./tiktok.cjs').connectTikTok,allowTikTok=false,clock=Date.now}={}){
  const configs=validateChannels(input),channels=new Map();let closed=false;
- if(!allowTikTok&&configs.some(c=>c.source==='tiktok'))throw Error('Explicit TIKTOK_ENABLED=1 required');
- const cleanup=()=>{if(closed)return;closed=true;for(const item of channels.values()){clearInterval(item.timer);item.connector?.disconnect();item.child.emit('close');item.store.close()}};
- try{
-  for(const config of configs){
-   const store=new GameStore(path.join(dataDir,config.id+'.sqlite'),{session:config.sessionId});let game;
-   try{game=new Game({store,mode:config.mode,theme:config.theme});game.state.channel={id:config.id,labels:config.labels};game.tick()}catch(error){store.close();throw error}
-   const child=require('./index.cjs').createServer(game,{...adminOptions,cookiePath:`/c/${config.id}/api/admin`});
-   const item={config,store,game,child};channels.set(config.id,item);
-   if(config.source==='simulation'){
-    game.status('simulating','simulation');let n=0;const run=require('node:crypto').randomUUID();
-    item.timer=setInterval(()=>{n++;game.ingest({type:'chat',id:`sim-${run}-${n}`,userId:`viewer-${run}-${n}`,text:game.mode==='arena'?`!vote ${game.theme.options[n%game.theme.options.length].id}`:`!paint ${n%64} ${Math.floor(n/64)%48} red`})},2000);item.timer.unref();
-   }else if(config.source==='tiktok')item.connector=connectorFactory(game,config.username);
-   else game.status('disabled','none',config.username||null);
+ const authorize=configs=>{validateChannels({channels:configs});if(!allowTikTok&&configs.some(c=>c.source==='tiktok'))throw Error('Explicit TIKTOK_ENABLED=1 required')};
+ authorize(configs);
+ const retire=item=>{clearInterval(item.timer);item.connector?.disconnect();item.child.emit('close');item.store.close()};
+ const cleanup=()=>{if(closed)return;closed=true;for(const item of channels.values())retire(item)};
+ function checkCurrent(item){if(closed||channels.get(item.config.id)!==item)throw Error('Stale channel instance')}
+ function nextConfig(item,input){
+  const next=validateChannels({channels:[{...input,id:item.config.id}]})[0];
+  authorize([...channels.values()].map(c=>c===item?next:c.config));return next;
+ }
+ function management(item){return {
+  read(){return {active:structuredClone(item.config),draft:structuredClone(item.game.state.configurationDraft||null)}},
+  save(input){
+   checkCurrent(item);const next=nextConfig(item,input);
+   item.game.atomic(()=>{
+    if(next.sessionId===item.config.sessionId||item.store.db.prepare('SELECT 1 FROM sessions WHERE id=?').get(next.sessionId))throw Error('New session ID required');
+    item.game.state.configurationDraft={revision:require('node:crypto').randomUUID(),config:next};
+    item.store.audit('owner',clock(),{action:'configuration.draft',sessionId:next.sessionId,theme:next.theme.id});item.game.publish();
+   });
+   return {ok:true,draft:item.game.state.configurationDraft};
+  },
+  activate(input){
+   checkCurrent(item);item.game.tick();let next;
+   item.game.atomic(()=>{
+    const draft=item.game.state.configurationDraft;
+    const active=JSON.parse(item.store.db.prepare('SELECT payload FROM active_channel WHERE id=?').get(item.config.id).payload);
+    if(active.sessionId!==item.config.sessionId||input.expectedSessionId!==item.config.sessionId||!draft||input.revision!==draft.revision||item.game.state.season.status!=='closed')throw Error('Closed current season and matching draft required');
+    next=nextConfig(item,draft.config);
+    if(item.store.db.prepare('SELECT 1 FROM sessions WHERE id=?').get(next.sessionId))throw Error('Session already exists');
+    const fresh=new Game({mode:next.mode,theme:next.theme,clock});fresh.state.moderation.blockedUsers=[...item.game.state.moderation.blockedUsers];fresh.state.channel={id:next.id,labels:next.labels};
+    item.store.db.prepare('INSERT INTO sessions(id,payload) VALUES(?,?)').run(next.sessionId,JSON.stringify(fresh.export()));
+    item.store.db.prepare('UPDATE active_channel SET payload=? WHERE id=?').run(JSON.stringify(next),next.id);
+    item.game.state.configurationDraft=null;item.store.audit('owner',clock(),{action:'configuration.activate',sessionId:next.sessionId});item.game.publish();
+   });
+   // The durable pointer and fresh session commit together. On a process failure,
+   // startup reconstructs the new runtime from that pointer; old data is retained.
+   let replacement;
+   try{replacement=open(next)}catch(error){item.game.moderate({action:'pause'},'owner');throw error;}
+   channels.set(next.id,replacement);retire(item);startSource(replacement);
+   return {ok:true,reauthenticate:true};
   }
+ }}
+ function open(seed){
+  const store=new GameStore(path.join(dataDir,seed.id+'.sqlite'),{session:seed.sessionId});
+  try{
+   let config=seed;const saved=store.db.prepare('SELECT payload FROM active_channel WHERE id=?').get(seed.id);
+   if(saved){config=validateChannels({channels:[JSON.parse(saved.payload)]})[0];if(config.id!==seed.id)throw Error('Channel identity mismatch')}
+   else store.db.prepare('INSERT INTO active_channel(id,payload) VALUES(?,?)').run(seed.id,JSON.stringify(seed));
+   store.session=config.sessionId;
+   const game=new Game({store,mode:config.mode,theme:config.theme,clock});game.state.channel={id:config.id,labels:config.labels};game.tick();
+   const item={config,store,game};
+   item.child=require('./index.cjs').createServer(game,{...adminOptions,cookiePath:`/c/${config.id}/api/admin`,management:management(item)});return item;
+  }catch(error){store.close();throw error;}
+ }
+ function startSource(item){
+  const {config,game}=item;
+  if(config.source==='simulation'){
+   game.status('simulating','simulation');let n=0;const run=require('node:crypto').randomUUID();
+   item.timer=setInterval(()=>{n++;game.ingest({type:'chat',id:`sim-${run}-${n}`,userId:`viewer-${run}-${n}`,text:game.mode==='arena'?`!vote ${game.theme.options[n%game.theme.options.length].id}`:`!paint ${n%64} ${Math.floor(n/64)%48} red`})},2000);item.timer.unref();
+  }else if(config.source==='tiktok')item.connector=connectorFactory(game,config.username);
+  else game.status('disabled','none',config.username||null);
+ }
+ try{
+  for(const config of configs){const item=open(config);channels.set(config.id,item)}
+  authorize([...channels.values()].map(c=>c.config));
+  for(const item of channels.values())startSource(item);
  }catch(error){cleanup();throw error}
  const server=http.createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost');res.setHeader('X-Content-Type-Options','nosniff');

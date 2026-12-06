@@ -37,7 +37,7 @@ class Game extends EventEmitter {
    this.deferPublish=false;if(changed)this.emit('change',this.snapshot());return value;
   }catch(error){this.deferPublish=false;this.restore(before);throw error;}
  }
- snapshot(){const state={...this.state,moderation:{paused:this.state.moderation.paused,locks:this.state.moderation.locks,review:this.state.moderation.review}};return structuredClone({...state,persistence:{enabled:Boolean(this.store)},serverTime:this.clock()})}
+ snapshot(){const state={...this.state,moderation:{paused:this.state.moderation.paused,locks:this.state.moderation.locks,review:this.state.moderation.review}};delete state.configurationDraft;return structuredClone({...state,persistence:{enabled:Boolean(this.store)},serverTime:this.clock()})}
  privateModeration(){return structuredClone({...this.state.moderation,...(this.store?.privateHistory()||{actions:[],audit:[]})})}
  moderate(input,actor){
   if(!['owner','moderator'].includes(actor))throw Error('Unauthorized');

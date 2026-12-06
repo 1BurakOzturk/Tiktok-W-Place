@@ -64,7 +64,7 @@ Otomatik tarayıcı kontrolleri: `npm run test:ui` (Playwright Chromium gerekir)
 
 Normal `npm run dev` başlangıcı `.runtime/game.sqlite`, simülasyon `.runtime/simulation.sqlite` kullanır. `.env` içindeki `DATABASE_PATH` ile yol, `SESSION_ID` ile kanal/sezon anahtarı seçilebilir. Yeni sezon için farklı bir SESSION_ID kullanılır; eski kaydı silmek gerekmez. Sezonun açılışındaki kurallar kaydedilir; yeniden başlatmada farklı COOLDOWN_MS eski sezonu değiştirmez. Mod değiştirmek yeni bir oturum anahtarı gerektirir. Varsayılan veri alanı Git ve kamuya açık HTTP sunumundan hariçtir.
 
-SQLite şema sürümü 1 otomatik kurulur. Daha yeni şemayı eski sunucu açmayı reddeder. WAL, FULL senkronizasyon ve BEGIN IMMEDIATE işlemleri kullanılır. Olay kimliği, kabul edilen komut günlüğü, oyun durumu ve haklar aynı işlemde kaydedilir; bildirim yalnızca COMMIT sonrası gönderilir. Olay kimliği sezon boyunca saklanır; ham yorum metni saklanmaz. Dosya izinleri sahip erişimiyle sınırlandırılır. Disk/veritabanı altyapısı ayrıca yedeklenmelidir; bu kayıt donanım arızasına karşı tek başına yedek değildir.
+SQLite şema sürümü 4’e kadar olan migration adımları otomatik uygulanır. Daha yeni şemayı eski sunucu açmayı reddeder. WAL, FULL senkronizasyon ve BEGIN IMMEDIATE işlemleri kullanılır. Olay kimliği, kabul edilen komut günlüğü, oyun durumu ve haklar aynı işlemde kaydedilir; bildirim yalnızca COMMIT sonrası gönderilir. Olay kimliği sezon boyunca saklanır; ham yorum metni saklanmaz. Dosya izinleri sahip erişimiyle sınırlandırılır. Disk/veritabanı altyapısı ayrıca yedeklenmelidir; bu kayıt donanım arızasına karşı tek başına yedek değildir.
 
 ```sh
 # Sunucu çalışırken de tutarlı bir SQLite yedeği alınabilir.
@@ -130,7 +130,7 @@ Tema JSON'u: `id`, beş dilde `labels`, 2–12 seçenekten oluşan `options`. He
 
 İsteğe bağlı `image` yalnızca `/theme-assets/DOSYA.png` veya `.webp` yerel yoludur. Görsel dosyasını `theme-assets/` dizinine koyun; dosya kullanım hakkını doğrulayın. Dış URL, SVG ve yol geçişi kabul edilmez; dizin dışına çıkan symlink sunulmaz. `emoji` görsel yüklenemediğinde anlamı koruyan seçenek metniyle birlikte tutulur; şu an görsel yükleme ve dosya yönetimi paneli yoktur.
 
-Oy komutları aktif temanın ID, emoji, ad ve alias'larıyla çalışır; farklı temanın seçenekleri reddedilir. Site tema adını, seçenekleri, sıralamayı ve yardım komutlarını sunucudan alır. Seçeneğe dokunmak seçilen dilde komutu kopyalar. Altı seçenek kabarcık düzeni; 7–12 seçenek okunabilir ızgara düzeniyle gösterilir. Çoklu kanal yöneticisi ve OBS ekranı sonraki alt adımdır; şu anda tema dosyası operatör tarafından hazırlanır.
+Oy komutları aktif temanın ID, emoji, ad ve alias'larıyla çalışır; farklı temanın seçenekleri reddedilir. Site tema adını, seçenekleri, sıralamayı ve yardım komutlarını sunucudan alır. Seçeneğe dokunmak seçilen dilde komutu kopyalar. Altı seçenek kabarcık düzeni; 7–12 seçenek okunabilir ızgara düzeniyle gösterilir. Çoklu kanal, panelden sonraki sezon ve OBS kullanımı aşağıdaki bölümlerde açıklanır.
 
 ## Çoklu kanal çalıştırma (aşama 7b)
 
@@ -138,7 +138,7 @@ Oy komutları aktif temanın ID, emoji, ad ve alias'larıyla çalışır; farkl�
 
 Ana sayfa `/api/channels` verisiyle gerçek yapılandırılmış kanalları listeler; liste durumunu on saniyede bir yeniler. Kanal adresleri `/c/arena/`, `/c/studio/` biçimindedir. Oyun, destek formu ve yönetim API'leri aynı kanal önekini kullanır. Örneğin `/c/arena/admin.html` yalnızca arena kanalını kontrol eder; cookie yolu da kanalına özeldir. Aynı owner/moderator yapılandırması tüm kanallarda kullanılabilir ancak her kanala ayrı giriş yapılır. Farklı müşterilere ayrı yöneticiler atama modeli henüz yoktur.
 
-Her kanalın ayrı SQLite dosyası vardır: `.runtime/channels/KANAL.sqlite`. `CHANNEL_DATA_DIR` kök dizini değiştirir; tek kanalın `DATABASE_PATH` değişkeni çoklu modda kullanılmaz. Olay kimliği, hak, sezon, moderasyon, başvuru ve SSE akışı kanallar arasında ayrıdır. `sessionId` değişirse aynı kanal dosyasında yeni sezon açılır; geçmiş kayıt korunur. Aktif sezonun teması yeniden başlatmayla değişmez. Yapılandırma dosyası değişiklikleri şu an sunucu yeniden başlatılınca uygulanır; sıcak panelden kanal/tema düzenleme ve OBS görünümü sıradaki alt adımdır.
+Her kanalın ayrı SQLite dosyası vardır: `.runtime/channels/KANAL.sqlite`. `CHANNEL_DATA_DIR` kök dizini değiştirir; tek kanalın `DATABASE_PATH` değişkeni çoklu modda kullanılmaz. Olay kimliği, hak, sezon, moderasyon, başvuru ve SSE akışı kanallar arasında ayrıdır. `sessionId` değişirse aynı kanal dosyasında yeni sezon açılır; geçmiş kayıt korunur. Aktif sezonun teması yeniden başlatmayla değişmez. İlk kanal listesi dosyadan yüklenir; mevcut kanalın sonraki sezonu panelden hazırlanıp kapalı sezon sonrasında aktive edilebilir. OBS görünümü ayrıca vardır.
 
 Kanalın destek adresini ve takip kodunu birlikte saklamak gerekir; başka kanalın veritabanı o kodu tanımaz. Çoklu çalışma bir sunucu sürecinde doğrulandı; dağıtık süreçler arası fan-out/üretim ölçeği henüz doğrulanmadı.
 
@@ -151,3 +151,13 @@ Salt okunur ekran: `/overlay.html?lang=tr`; çoklu kanalda `/c/arena/overlay.htm
 Arena puanı, tur sayacı, bağlantı/duraklatma ve tuval pikselleri SSE üzerinden güncellenir. Tuval taban görseli siteyle aynı `pixel-art.js` çizicisinden gelir. Overlay oyun işlemi göndermez; tıklanabilir oy/ödeme/yönetim kontrolü içermez. Yerel simülasyon açıkça etiketlenir.
 
 Çerçeve 9:16 oranını korur. TikTok arayüzüne yer bırakmak için başlangıç boşlukları vardır; bunlar gerçek TikTok cihaz testiyle onaylanmış evrensel güvenli alanlar değildir. OBS özel CSS alanında `.broadcast` için `--safe-top`, `--safe-right`, `--safe-bottom`, `--safe-left` değişkenleri ayarlanabilir; cqw birimi çerçeve genişliğinin yüzde biridir. Gerçek yayındaki yorum/hediye/arayüz yerleşimine göre kontrol edin. Bu aşamada gerçek OBS veya TikTok yayını açılmadı; Chromium 1080×1920 ve telefon genişliğinde doğrulandı.
+
+## Panelden sonraki sezon taslağı (aşama 7d)
+
+Çoklu kanal modunda owner panelinde **Sonraki sezon ayarları** bulunur. Beş dilde kanal adı, yeni sezon kimliği, oyun modu, hazır/özel JSON tema, kaynak ve kullanıcı adı taslak olarak kaydedilir. Moderator bu alanı göremez ve uç noktaya doğrudan yazamaz. Taslak kamu durumundan çıkarılır; kaydetmek mevcut sezonu değiştirmez.
+
+Yeni sezona geçiş ancak mevcut sezon kapanınca açılır. Yeni kimlik daha önce kullanılmamış olmalıdır. İstek mevcut sezonu ve taslak sürümünü doğrular; eski sekmeden gönderilen aktivasyon reddedilir. Yeni sezon kaydı ve aktif kanal işaretçisi aynı SQLite işleminde yazılır. İşlem tamamlanmadan hata olursa eski sezon, taslak ve işaretçi değişmez. Süreç commit sonrasında kesilirse başlangıç yeni işaretçiden devam eder. Sonuçlar eski `sessions` satırında korunur; SQLite şema v4 bunu destekler.
+
+Aktivasyon kanalı yeniden başlatır; açık SSE izleyicileri aynı adrese tekrar bağlanıp yeni oyun modunu alır. Yönetici oturumu yeniden giriş ister. Kullanıcı engelleri yeni sezona taşınır; piksel bölge kilitleri ve tur/oy hakkı yeni sezonla başlar. Tema/kural değişikliği eski kayıtları değiştirmez. Aktif sezon içindeki acil müdahale için mevcut durdurma/moderasyon kontrolleri kullanılır.
+
+İlk kanal listesi hâlâ `CHANNELS_FILE` ile oluşturulur. O kanalın panelden aktive edilen ayarları veritabanında saklanır ve yeniden başlatmada başlangıç dosyasındaki eski ayarların önüne geçer. Kanal ekleme/silme ve bağımsız işletmelere yetki verme paneli henüz yoktur; bu aşama mevcut kanalların sonraki sezonlarını yönetir. Tek kanallı eski çalışma modu panelde bu formu göstermez; gerekirse bir kanallı `CHANNELS_FILE` kullanın.

@@ -58,6 +58,20 @@
 const LOCALES={tr:{name:'Türkçe',locale:'tr-TR',vote:'oy',paint:'boya',downvote:'eksi',colors:['mavi','yesil','sari','kirmizi','pembe','mor','beyaz','siyah'],countries:['Türkiye','Brezilya','ABD','Endonezya','Japonya','Almanya']},en:{name:'English',locale:'en-US',vote:'vote',paint:'paint',downvote:'downvote',colors:['blue','green','yellow','red','pink','purple','white','black'],countries:['Türkiye','Brazil','USA','Indonesia','Japan','Germany']},es:{name:'Español',locale:'es-ES',vote:'votar',paint:'pintar',downvote:'restar',colors:['azul','verde','amarillo','rojo','rosa','morado','blanco','negro'],countries:['Turquía','Brasil','EE. UU.','Indonesia','Japón','Alemania']},pt:{name:'Português',locale:'pt-BR',vote:'votar',paint:'pintar',downvote:'reduzir',colors:['azul','verde','amarelo','vermelho','rosa','roxo','branco','preto'],countries:['Turquia','Brasil','EUA','Indonésia','Japão','Alemanha']},id:{name:'Bahasa Indonesia',locale:'id-ID',vote:'pilih',paint:'warnai',downvote:'kurangi',colors:['biru','hijau','kuning','merah','merah muda','ungu','putih','hitam'],countries:['Turki','Brasil','AS','Indonesia','Jepang','Jerman']}};
 const MESSAGES={};
 const rows=[
+['nextSeason','Sonraki sezon ayarları','Next season settings','Ajustes de la próxima temporada','Configurações da próxima temporada','Pengaturan musim berikutnya'],
+['nextSeasonHint','Taslak aktif sezonu değiştirmez. Yeni sezon yalnızca mevcut sezon kapandıktan sonra açılır. Açılış sonrası yeniden giriş gerekir.','A draft does not change the active season. A new season can start only after the current one closes. Sign in again after activation.','Un borrador no cambia la temporada activa. La nueva empieza solo tras cerrarse la actual. Vuelve a entrar después.','O rascunho não muda a temporada ativa. A nova só começa após encerrar a atual. Entre novamente depois.','Draf tidak mengubah musim aktif. Musim baru hanya dimulai setelah musim saat ini berakhir. Masuk lagi setelah aktivasi.'],
+['nextSeasonId','Yeni sezon kimliği','New season ID','ID de nueva temporada','ID da nova temporada','ID musim baru'],
+['channelLabel','Kanal adı','Channel name','Nombre del canal','Nome do canal','Nama kanal'],
+['gameMode','Oyun türü','Game mode','Modo de juego','Modo de jogo','Mode permainan'],
+['themeSetting','Tema','Theme','Tema','Tema','Tema'],
+['animalTheme','Hayvanlar','Animals','Animales','Animais','Hewan'],
+['customTheme','Özel tema JSON','Custom theme JSON','Tema JSON personalizado','Tema JSON personalizado','JSON tema khusus'],
+['connectionSource','Yayın kaynağı','Stream source','Fuente de emisión','Fonte da live','Sumber siaran'],
+['creatorUsername','TikTok kullanıcı adı (isteğe bağlı)','TikTok username (optional)','Usuario de TikTok (opcional)','Usuário TikTok (opcional)','Nama pengguna TikTok (opsional)'],
+['saveDraft','Taslağı kaydet','Save draft','Guardar borrador','Salvar rascunho','Simpan draf'],
+['activateSeason','Kapanan sezondan yeni sezona geç','Activate after season close','Activar tras el cierre','Ativar após encerrar','Aktifkan setelah musim berakhir'],
+['seasonStarted','Yeni sezon açıldı. Yönetim paneline yeniden giriş yap.','New season started. Sign in to administration again.','Nueva temporada iniciada. Vuelve a entrar al panel.','Nova temporada iniciada. Entre novamente no painel.','Musim baru dimulai. Masuk lagi ke panel administrasi.'],
+
 ['voteInterval','Oy aralığı','Vote interval','Intervalo','Intervalo','Jeda suara'],
 ['canvasBroadcastHelp','Sitede koordinat ve renk seç, oluşan komutu TikTok yorumuna yaz.','Choose coordinates and a color on the website, then post the command in the LIVE chat.','Elige coordenadas y color en la web y publica el comando en el chat LIVE.','Escolha coordenadas e cor no site e envie o comando no chat da LIVE.','Pilih koordinat dan warna di situs, lalu kirim perintah di komentar LIVE.'],
 ['notAccepting','Şu anda yeni oy veya boyama kabul edilmiyor.','New votes and paint commands are not being accepted right now.','Ahora no se aceptan nuevos votos ni comandos de pintura.','Novos votos e comandos de pintura não são aceitos agora.','Suara dan perintah warna baru tidak diterima saat ini.'],
@@ -435,10 +449,10 @@ async function connectBackend(){
   }catch{}}
   const stream=new EventSource(channelBase+'/api/events');
   stream.onmessage=e=>{try{
-    const previous=JSON.stringify(backendState?.theme);backendState=JSON.parse(e.data);backendReceivedAt=performance.now();
-    if(channelBase&&(!location.hash||location.hash==='#live'))history.replaceState(null,'','#'+backendState.mode);
+    const previous=JSON.stringify(backendState?.theme),previousMode=backendState?.mode;backendState=JSON.parse(e.data);backendReceivedAt=performance.now();
+    if(channelBase&&['','#live','#arena','#canvas'].includes(location.hash))history.replaceState(null,'','#'+backendState.mode);
     if(backendState.theme){flagData=backendState.theme.options.map(o=>[o.id,o.emoji,backendState.scores[o.id]||0]);if(!flagData.some(o=>o[0]===country))country=flagData[0][0];}
-    if(previous!==JSON.stringify(backendState.theme))render(false);else applyBackend();
+    if(previous!==JSON.stringify(backendState.theme)||previousMode!==backendState.mode)render(false);else applyBackend();
   }catch{}};
   stream.onerror=()=>{backendState={...backendState,status:'disconnected'};applyBackend()};
 }

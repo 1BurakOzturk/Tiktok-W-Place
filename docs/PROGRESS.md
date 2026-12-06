@@ -88,3 +88,13 @@ Tarayıcı testi: 1080×1920 çerçeve, 390 px görünüm, önerilen yerleşim s
 Panelden sıcak kanal/tema yönetimi aşama 7'nin açık alt adımıdır; çoklu kanal dosyasıyla çalışma hâlihazırda var. Gerçek yayın koşulları aşama 6'daki dış önkoşullara bağlı kalır.
 
 Sonuç: 47 Node testi ve 6 tarayıcı testi geçti. Son URL dil doğrulaması/overlay rehberi değişikliklerinden sonra ilgili overlay testi tekrar geçti. Ekran görüntüleri açılıp incelendi. Gerçek OBS/TikTok testi ve panelden sıcak yapılandırma ayrı açık işlerdir.
+
+## Aşama 7d — panelden sonraki sezon
+
+Owner rolüne özel beş dilli taslak formu eklendi: kanal adları, yeni sezon ID, mod, hazır/özel tema ve yayın kaynağı. Mevcut sezona uygulanmaz. Kapalı sezon + kullanılmamış ID + güncel taslak sürümü kontrolüyle aktif kayıt geçer. Taslak özel kalır; moderator erişemez. Aktif işaretçi ve yeni sezon aynı SQLite transaction'ında yazılır; audit eski sezonda kalır. Şema v4. Başlangıçta kalıcı işaretçi okunur; eski bootstrap dosyası yeni sezonu geri almaz.
+
+Kanal yeni Game/bağlantı nesnesiyle devreye girer, eski SSE kapanır, izleyici aynı URL'de yeniden bağlanır. Mod değişimi istemcide doğru ekrana geçer. Yönetici yeniden giriş yapar. Kullanıcı engelleri taşınır; bölge kilitleri yeni tuvalde sıfırlanır.
+
+Yeni testler owner/moderator ayrımı, açık sezonda engelleme, eski sürüm reddi, aynı ID'yi tekrar kullanamama, transaction yazma hatasında rollback, eski sezon puanlarının korunması ve yeniden başlangıçta aktif pointer doğrulaması. Panel tarayıcı testinde taslak kaydı ve mevcut izleyicinin arena→tuval geçişi denenir. Panelden ilk kanal ekleme/silme henüz yok; liste dosyayla oluşturulur. Bu, bütün kanal yönetimi tamamlandı iddiası değildir.
+
+Sonuç: 48 Node testi ve 7 tarayıcı testi geçti (60 rota/boyut kontrolü dahil). Yeni yazma hatası senaryosu, yeni sezon satırı ve aktif pointer için rollback'i doğruladı; tarayıcı testi panelden arena→tuval geçişinde eski izleyicinin aynı adreste yeni görünümü aldığını gösterdi. Yeni sezonda engelli kullanıcı listesi korunuyor. Yönetici oturumu geçişte yeniden giriş istiyor.

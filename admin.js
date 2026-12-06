@@ -22,7 +22,26 @@ function render(){
  const status=session.state.status;const statusKey=status==='connected'?'connected':status==='connecting'?'connecting':status==='reconnecting'?'reconnecting':status==='error'?'connectionError':status==='disconnected'?'disconnected':'connectionOff';
  connection.textContent=t(statusKey);root.prepend(connection);
  const overlay=document.createElement('a');overlay.className='secondary';overlay.href=channelBase+'/overlay.html?lang='+lang;overlay.target='_blank';overlay.rel='noopener noreferrer';overlay.textContent=t('broadcastView');root.prepend(overlay);
- document.querySelector('#action').onchange=fields;fields();requestsPanel();
+ document.querySelector('#action').onchange=fields;fields();requestsPanel();configurationPanel();
+}
+function configurationPanel(){
+ if(!session.configuration)return;
+ const {active,draft}=session.configuration,config=draft?.config||active;
+ const section=document.createElement('section');section.className='panel';section.style.marginTop='20px';
+ const heading=document.createElement('h2');heading.textContent=t('nextSeason');section.append(heading);const hint=document.createElement('p');hint.textContent=t('nextSeasonHint');section.append(hint);
+ const form=document.createElement('form');form.id='configuration-draft';form.className='admin-form';
+ const input=(name,label,value)=>{const wrap=document.createElement('label');wrap.textContent=label;const field=document.createElement('input');field.name=name;field.value=value;field.maxLength=name==='username'?25:name==='sessionId'?64:48;field.required=name!=='username';if(name==='sessionId')field.pattern='[a-zA-Z0-9_-]{1,64}';wrap.append(field);form.append(wrap)};
+ input('sessionId',t('nextSeasonId'),draft?config.sessionId:'season-'+Date.now());
+ for(const [id,l] of Object.entries(LOCALES))input('label-'+id,t('channelLabel')+' · '+l.name,config.labels[id]);
+ const select=(name,label,options,value)=>{const wrap=document.createElement('label');wrap.textContent=label;const field=document.createElement('select');field.name=name;for(const [id,text] of options){const o=document.createElement('option');o.value=id;o.textContent=text;field.append(o)}field.value=value;wrap.append(field);form.append(wrap);return field};
+ select('mode',t('gameMode'),[['arena',t('voting')],['canvas',t('canvas')]],config.mode);
+ const themeSelect=select('themeId',t('themeSetting'),[['flags',t('flags')],['animals',t('animalTheme')],['custom',t('customTheme')]],['flags','animals'].includes(config.theme.id)?config.theme.id:'custom');
+ const customLabel=document.createElement('label');customLabel.textContent=t('customTheme');const custom=document.createElement('textarea');custom.name='themeJson';custom.maxLength=24576;custom.rows=12;custom.value=JSON.stringify(config.theme,null,2);customLabel.append(custom);form.append(customLabel);const sync=()=>customLabel.hidden=themeSelect.value!=='custom';themeSelect.onchange=sync;sync();
+ select('source',t('connectionSource'),[['disabled',t('offline')],['simulation',t('demoStream')],['tiktok','TikTok LIVE']],config.source);
+ input('username',t('creatorUsername'),config.username||'');
+ const save=document.createElement('button');save.className='primary';save.textContent=t('saveDraft');form.append(save);section.append(form);
+ if(draft){const activate=document.createElement('form');activate.id='configuration-activate';activate.className='admin-form';const button=document.createElement('button');button.className='secondary';button.textContent=t('activateSeason');button.disabled=session.state.season.status!=='closed';activate.append(button);section.append(activate)}
+ root.append(section);
 }
 function requestsPanel(){
  const section=document.createElement('section');section.className='panel';section.style.marginTop='20px';
@@ -55,6 +74,14 @@ root.addEventListener('submit',async event=>{
  try{
   const data=Object.fromEntries(new FormData(form));
   if(form.id==='login'){const password=form.elements.password.value;form.elements.password.value='';session=await api('login',{role:data.role,password});session=await api('session');}
+  else if(form.id==='configuration-draft'){
+   const config={labels:Object.fromEntries(Object.keys(LOCALES).map(l=>[l,data['label-'+l]])),sessionId:data.sessionId,mode:data.mode,source:data.source,theme:data.themeId==='custom'?JSON.parse(data.themeJson):data.themeId};
+   if(data.username.trim())config.username=data.username.trim().replace(/^@/,'');
+   await api('configuration-draft',config);session=await api('session');
+  }
+  else if(form.id==='configuration-activate'){
+   const current=session.configuration;await api('configuration-activate',{expectedSessionId:current.active.sessionId,revision:current.draft.revision});session=null;render();message(t('seasonStarted'));return;
+  }
   else if(form.dataset.requestId){await api('requests',{id:form.dataset.requestId,status:data.status,reply:data.reply,verified:data.verified==='on'});session=await api('session');}
   else{for(const k of ['x1','y1','x2','y2'])if(k in data)data[k]=Number(data[k]);await api('moderate',data);session=await api('session');}
   render();message(t('adminDone'));
@@ -62,3 +89,12 @@ root.addEventListener('submit',async event=>{
 });
 root.addEventListener('click',async event=>{if(event.target.id==='logout'){try{await api('logout',{});session=null;render()}catch(error){message(error.message)}}});
 render();api('session').then(data=>{session=data;render()}).catch(()=>{});
+
+let statusRefreshBusy=false;
+setInterval(async()=>{
+ if(!session||document.hidden||statusRefreshBusy)return;
+ statusRefreshBusy=true;
+ try{const fresh=await api('session');if(session){session.state=fresh.state;const button=document.querySelector('#configuration-activate button');if(button)button.disabled=fresh.state.season.status!=='closed';}}
+ catch{if(!session)render()}
+ finally{statusRefreshBusy=false}
+},10000);
