@@ -10,9 +10,12 @@
     "build:demo": "node scripts/build-demo.cjs"
   },
   "dependencies": {
+    "gifenc": "1.0.3",
+    "playwright": "1.58.2",
+    "pngjs": "7.0.0",
     "tiktok-live-connector": "2.5.0"
   },
   "devDependencies": {
-    "playwright": "1.58.2"
+    "omggif": "1.0.10"
   }
 }

@@ -1,0 +1,3 @@
+const path=require('node:path');const {GameStore}=require('../server/store.cjs');const {prepareArchive}=require('../server/archive.cjs');
+const [file,session]=process.argv.slice(2);
+(async()=>{if(!file||!session)throw Error('Usage: node scripts/archive.cjs DATABASE SESSION');const store=new GameStore(path.resolve(file),{session});try{const result=await prepareArchive(store,session,{inProcess:true});console.log(JSON.stringify({sessionId:session,fingerprint:result.fingerprint,timelapseFrames:result.timelapseFrames}));}finally{store.close()}})().catch(error=>{console.error(error.message);process.exitCode=1});

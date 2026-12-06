@@ -36,8 +36,21 @@ function adminHandler(game,{ownerHash=process.env.ADMIN_PASSWORD_HASH,moderatorH
     reply(res,200,{role,csrf});return true;
    }
    if(!session){reply(res,401,{error:'Sign in required'});return true;}
-   if(req.method==='GET'&&url.pathname==='/api/admin/session'){reply(res,200,{role:session.role,csrf:session.csrf,state:game.snapshot(),moderation:game.privateModeration(),requests:game.store?.listRequests(session.role,now)||[],configuration:session.role==='owner'&&management?management.read():null});return true;}
+   if(req.method==='GET'&&url.pathname==='/api/admin/session'){reply(res,200,{role:session.role,csrf:session.csrf,state:game.snapshot(),moderation:game.privateModeration(),requests:game.store?.listRequests(session.role,now)||[],configuration:session.role==='owner'&&management?management.read():null,archives:game.store?require('./archive.cjs').candidates(game.store):[]});return true;}
+   if(req.method==='GET'&&url.pathname==='/api/admin/archive-preview'){
+    if(!game.store){reply(res,503,{error:'Storage required'});return true;}
+    const id=url.searchParams.get('sessionId')||game.store.session;
+    const row=require('./archive.cjs').preparedArchive(game.store,id);
+    if(!row){reply(res,404,{error:'Prepare archive first'});return true;}
+    res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'no-store'});res.end(Buffer.from(row.png));return true;
+   }
    if(req.headers['x-csrf-token']!==session.csrf){reply(res,403,{error:'CSRF token rejected'});return true;}
+   if(req.method==='POST'&&['/api/admin/archive-prepare','/api/admin/archive-review'].includes(url.pathname)){
+    if(session.role!=='owner'){reply(res,403,{error:'Owner role required'});return true;}
+    if(!game.store)throw Error('Storage required');const body=await jsonBody(req);const id=body.sessionId||game.store.session;
+    const archive=require('./archive.cjs');
+    reply(res,200,url.pathname.endsWith('-prepare')?{ok:true,metadata:await archive.prepareArchive(game.store,id)}:archive.reviewArchive(game,id,body.decision));return true;
+   }
    if(req.method==='POST'&&['/api/admin/configuration-draft','/api/admin/configuration-activate'].includes(url.pathname)){
     if(session.role!=='owner'){reply(res,403,{error:'Owner role required'});return true;}
     if(!management){reply(res,503,{error:'Channel management unavailable'});return true;}

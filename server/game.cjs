@@ -10,7 +10,7 @@ class Game extends EventEmitter {
   this.startsAt=startsAt??clock();
   if(!Number.isSafeInteger(this.startsAt))throw Error('Invalid season start');this.seen=new Map();this.last=new Map();
   this.state={rules:this.rules,season:{startsAt:this.startsAt,endsAt:this.startsAt+this.rules.seasonMs,status:'open'},round:{number:1,endsAt:Math.min(this.startsAt+this.rules.roundMs,this.startsAt+this.rules.seasonMs)},seasonPoints:{tr:0,br:0,us:0,id:0,jp:0,de:0},roundsCompleted:0,mode,status:'disabled',source:'none',username:null,scores:{tr:0,br:0,us:0,id:0,jp:0,de:0},pixels:{},giftEvents:0,followEvents:0,recent:[],revision:0};
-  this.theme=getTheme(theme);this.state.theme=this.theme;
+  this.theme=getTheme(theme);this.state.contentVersion=0;this.state.theme=this.theme;
   this.state.scores=Object.fromEntries(this.theme.options.map(o=>[o.id,0]));this.state.seasonPoints={...this.state.scores};
   this.state.moderation={paused:false,blockedUsers:[],locks:[],review:'pending'};
   this.store=store;
@@ -60,7 +60,7 @@ class Game extends EventEmitter {
     case 'undo':{
      if(!this.store||typeof input.eventId!=='string')throw Error('Persistent history required');
      const p=this.store.undoPaint(input.eventId),key=`${p.x},${p.y}`;
-     if(p.color)this.state.pixels[key]=p.color;else delete this.state.pixels[key];clean.eventId=input.eventId;m.review='pending';break;
+     if(p.color)this.state.pixels[key]=p.color;else delete this.state.pixels[key];this.state.contentVersion=(this.state.contentVersion||0)+1;clean.eventId=input.eventId;m.review='pending';break;
     }
     case 'approve':case 'reject':if(actor!=='owner'||this.state.season.status!=='closed')throw Error('Closed season and owner required');m.review=input.action==='approve'?'approved':'rejected';break;
     default:throw Error('Unknown moderation action');
@@ -76,14 +76,14 @@ class Game extends EventEmitter {
    changed=true;
    if(this.mode==='arena')for(const [id,points] of Object.entries(roundAwards(this.state.scores,this.rules.roundPoints)))this.state.seasonPoints[id]+=points;
    this.state.roundsCompleted++;
-   if(this.state.round.endsAt>=this.state.season.endsAt){this.state.season.status='closed';break;}
+   if(this.state.round.endsAt>=this.state.season.endsAt){this.state.season.status='closed';this.state.season.creator=this.state.season.creator??this.state.username;break;}
    this.state.scores=Object.fromEntries(Object.keys(this.state.scores).map(id=>[id,0]));
    this.state.round={number:this.state.round.number+1,endsAt:Math.min(this.state.round.endsAt+this.rules.roundMs,this.state.season.endsAt)};
   }
   return changed;
  }
  tick(){return this.atomic(()=>{if(this.advance())this.publish()})}
- status(status,source,username=null,connection=null){return this.atomic(()=>{Object.assign(this.state,{status,source,username,connection});this.publish()})}
+ status(status,source,username=null,connection=null){return this.atomic(()=>{Object.assign(this.state,{status,source,username,connection});if(username&&!this.state.season.creator)this.state.season.creator=username;this.publish()})}
  publish(){this.state.revision++;if(!this.deferPublish)this.emit('change',this.snapshot())}
  ingest(event){return this.atomic(()=>this.ingestEvent(event))}
  ingestEvent(event){
@@ -112,6 +112,7 @@ class Game extends EventEmitter {
   else this.state.pixels[`${command.x},${command.y}`]=command.color;
   // Expose only game actions, never raw comments, user IDs or gift payloads.
   if(this.store)this.store.action(key,now,command);
+  this.state.contentVersion=(this.state.contentVersion||0)+1;
   this.state.recent.unshift(command);this.state.recent=this.state.recent.slice(0,10);this.publish();return {accepted:true,command};
  }
 }

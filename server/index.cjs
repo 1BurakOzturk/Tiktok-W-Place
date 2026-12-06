@@ -7,6 +7,7 @@ const publicFiles=new Set(['index.html','style.css','app.js','commands.js','loca
 function createServer(game,adminOptions){
  const handleAdmin=require('./admin.cjs').adminHandler(game,adminOptions);
  const handleRequests=require('./requests.cjs').requestHandler(game);
+ const handleArchive=require('./archive.cjs').archiveHandler(game);
  const cleanupTimer=setInterval(()=>game.store?.purgeRequests(Date.now()),3600000);cleanupTimer.unref();
  const clients=new Set();
  const clockTimer=setInterval(()=>game.tick(),1000);clockTimer.unref();
@@ -17,6 +18,7 @@ function createServer(game,adminOptions){
   res.setHeader('X-Content-Type-Options','nosniff');
   if(await handleAdmin(req,res,url))return;
   if(await handleRequests(req,res,url))return;
+  if(handleArchive(req,res,url))return;
   if(url.pathname==='/api/archive'&&req.method==='GET'){const state=game.snapshot();if(state.season.status!=='closed'||state.moderation.review!=='approved'){res.writeHead(404);return res.end()}res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});return res.end(JSON.stringify(state));}
   if(req.method!=='GET'){res.writeHead(405);return res.end();}
   if(url.pathname==='/api/state'){res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});return res.end(JSON.stringify(game.snapshot()));}
