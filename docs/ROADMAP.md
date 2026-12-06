@@ -2,6 +2,14 @@
 
 Son güncelleme: 6 Aralık 2026. Bu belge tamamlanan prototipi, kalan işleri ve her aşamanın çıkış koşullarını ayırır. Onaylanmamış özellikler çalışıyor kabul edilmez. Aşağıdaki testler, “mevcut doğrulama” bölümünde belirtilmedikçe **gelecekte yapılacaktır**.
 
+## Aşama durumu
+
+- Aşama 1 tamamlandı: yerel kontroller ve GitHub Actions run 47687478961 başarılı.
+- Aşama 2 kısmi: otomatik mobil kontroller var; gerçek telefon testleri bekliyor.
+- Aşama 3 uygulandı: sunucu kuralları ve sınır testleri var; varsayılanlar pilotta değerlendirilecek.
+- Aşama 4–10: sıradaki işler; aşağıdaki testler henüz tamamlanmış sayılmaz.
+- Ayrıntılı kanıtlar: [PROGRESS.md](PROGRESS.md).
+
 ## Mevcut durum
 
 - Mobil/masaüstü canlı liste, arena, tuval, arşiv ve yardım prototipi.

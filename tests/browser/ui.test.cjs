@@ -6,7 +6,7 @@ const {Game}=require('../../server/game.cjs');
 const {createServer}=require('../../server/index.cjs');
 
 test('responsive languages, real clipboard paths, fallback and live updates', {timeout:120000}, async()=>{
- const game=new Game();const server=createServer(game);
+ let now=Date.now();const game=new Game({clock:()=>now});const server=createServer(game);
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base=`http://127.0.0.1:${server.address().port}`;
  let browser;
@@ -65,6 +65,11 @@ test('responsive languages, real clipboard paths, fallback and live updates', {t
   await page.keyboard.press('Escape');await page.goto(base+'/#arena');
   game.status('simulating','simulation');game.ingest({type:'chat',id:'ui-1',userId:'viewer',text:'!vote tr'});
   await page.waitForFunction(()=>document.querySelector('[data-country="tr"] small').textContent==='1 votes');
+  assert.ok((await page.locator('#live-rules').textContent()).includes('60'));
+  assert.ok((await page.locator('#live-rules').textContent()).includes('10'));
+  now+=game.rules.seasonMs;game.tick();
+  await page.waitForFunction(()=>document.querySelector('.arena-panel .mini-time').textContent==='Season ended');
+  assert.equal(game.snapshot().seasonPoints.tr,3);
   game.status('disconnected','simulation');
   await page.waitForFunction(()=>document.querySelector('#connection-status').textContent.includes('Disconnected'));
   await ctx.close();assert.deepEqual(errors,[]);console.log(`${routeChecks} route/viewport checks; clipboard, persistence, command tester and SSE checks passed.`);

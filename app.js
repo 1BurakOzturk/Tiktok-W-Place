@@ -1,5 +1,6 @@
 const main = document.querySelector('main');
 let backendState=null;
+let backendReceivedAt=performance.now();
 
 function preferredLanguage() {
   let saved;
@@ -55,7 +56,7 @@ function dialogContent() {
     dialog.innerHTML = `${close}<span class="eyebrow">${t('sampleArchive')}</span><h2 id="dialog-title">${t('art'+archiveIndex)}</h2><div class="card-art pixel"><canvas class="pixel-art" width="64" height="48" aria-label="${t('artLabel')}"></canvas></div><p>${dates()} · @birlikte.tuval</p><p class="note">${t('noRecords')}</p>`;
     drawArt(); return;
   }
-  dialog.innerHTML = `${close}<span class="eyebrow">${t('start')}</span><h2 id="dialog-title">${t('helpTitle')}</h2><div class="help-step"><b>01</b><div><h3>${t('step1')}</h3><p>${t('helpChoose')}</p></div></div><div class="help-step"><b>02</b><div><h3>${t('step2')}</h3><p>${t('sendComment')}</p><code>${voteCommand()}</code><br><code>${paintCommand()}</code></div></div><div class="help-step"><b>03</b><div><h3>${t('step3')}</h3><p>${t('helpTrack')}</p></div></div><h3>${t('commandLanguages')} · 5</h3><div class="command-languages">${Object.entries(LOCALES).map(([id,l])=>`<div lang="${id}"><b>${l.name}</b><code>!${l.vote} tr</code><code>!${l.paint} 24 18 ${l.colors[0]}</code></div>`).join('')}</div><p>${t('allLanguages')}</p><form id="command-test"><label for="command-input">${t('tryCommand')}</label><div class="test-row"><input id="command-input" name="command" maxlength="200" placeholder="!${locale().vote} tr" autocomplete="off" spellcheck="false" required><button class="secondary" type="submit">${t('testCommand')}</button></div><p id="command-result" role="status" aria-live="polite">${t('testNotice')}</p></form><p class="note">${t('helpNotice')}</p>`;
+  dialog.innerHTML = `${close}<span class="eyebrow">${t('start')}</span><h2 id="dialog-title">${t('helpTitle')}</h2><div class="help-step"><b>01</b><div><h3>${t('step1')}</h3><p>${t('helpChoose')}</p></div></div><div class="help-step"><b>02</b><div><h3>${t('step2')}</h3><p>${t('sendComment')}</p><code>${voteCommand()}</code><br><code>${paintCommand()}</code></div></div><div class="help-step"><b>03</b><div><h3>${t('step3')}</h3><p>${t('helpTrack')}</p></div></div><h3>${t('commandLanguages')} · 5</h3><div class="command-languages">${Object.entries(LOCALES).map(([id,l])=>`<div lang="${id}"><b>${l.name}</b><code>!${l.vote} tr</code><code>!${l.paint} 24 18 ${l.colors[0]}</code></div>`).join('')}</div><p>${t('allLanguages')}</p><form id="command-test"><label for="command-input">${t('tryCommand')}</label><div class="test-row"><input id="command-input" name="command" maxlength="200" placeholder="!${locale().vote} tr" autocomplete="off" spellcheck="false" required><button class="secondary" type="submit">${t('testCommand')}</button></div><p id="command-result" role="status" aria-live="polite">${t('testNotice')}</p></form><section class="rules-guide"><h3>${t('rulesHeading')}</h3><p>${rulesDescription()}</p></section><p class="note">${t('helpNotice')}</p>`;
 }
 function updateCommand() {
   document.querySelector('#command').textContent = paintCommand();
@@ -110,6 +111,18 @@ async function copyCommand(text) {
     manualCopy(text);
   }
 }
+function rulesDescription(){
+ const r=backendState?.rules||{roundMs:600000,cooldownMs:60000,seasonMs:604800000};
+ return t('ruleSummary').replace('{round}',format(r.roundMs/60000)).replace('{cooldown}',format(r.cooldownMs/1000)).replace('{days}',format(r.seasonMs/86400000));
+}
+function updateRoundClock(){
+ const state=backendState;
+ if(!state?.round||!['simulation','tiktok'].includes(state.source))return;
+ const node=document.querySelector('.arena-panel .mini-time');if(!node)return;
+ const elapsed=['disconnected','error'].includes(state.status)?0:performance.now()-backendReceivedAt;
+ const seconds=Math.max(0,Math.ceil((state.round.endsAt-state.serverTime-elapsed)/1000));
+ node.textContent=state.season.status==='closed'?t('seasonClosed'):`${t('round')} ${format(state.round.number)} · ${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;
+}
 function applyBackend(){
   let banner=document.querySelector('#connection-status');
   if(!banner){banner=document.createElement('div');banner.id='connection-status';banner.className='demo-banner connection-status';banner.setAttribute('role','status');main.prepend(banner);}
@@ -118,6 +131,10 @@ function applyBackend(){
   if(!state||!['simulation','tiktok'].includes(state.source))return;
   const matching=(location.hash==='#arena'&&state.mode==='arena')||(location.hash==='#canvas'&&state.mode==='canvas');
   if(matching){
+    updateRoundClock();
+    let guide=document.querySelector('#live-rules');
+    if(!guide){guide=document.createElement('section');guide.id='live-rules';guide.className='panel';document.querySelector('.sidebar').append(guide);}
+    guide.innerHTML=`<h3>${t('rulesHeading')}</h3><p>${rulesDescription()}</p><h3>${t('seasonPoints')}</h3><div class="season-scores">${Object.entries(state.seasonPoints).sort((a,b)=>b[1]-a[1]).map(([id,points])=>`<div>${countryName(id)} <b>${format(points)}</b></div>`).join('')}</div>`;
     const pill=document.querySelector('.arena-panel .pill');if(pill)pill.textContent=t(state.source==='simulation'?'simulation':'connected');
     const subtitle=document.querySelector('.detail-title p');if(subtitle)subtitle.textContent=state.username?'@'+state.username:t('simulation');
     const notice=main.querySelector('.demo-banner:not(#connection-status)');if(notice)notice.textContent=t('runtimeNotice');
@@ -135,7 +152,7 @@ function applyBackend(){
 function connectBackend(){
   if(!['http:','https:'].includes(location.protocol)||typeof EventSource==='undefined')return;
   const stream=new EventSource('/api/events');
-  stream.onmessage=e=>{try{backendState=JSON.parse(e.data);applyBackend()}catch{}};
+  stream.onmessage=e=>{try{backendState=JSON.parse(e.data);backendReceivedAt=performance.now();applyBackend()}catch{}};
   stream.onerror=()=>{backendState={...backendState,status:'disconnected'};applyBackend()};
 }
 let toastTimer;
@@ -188,3 +205,5 @@ function drawArt(){document.querySelectorAll('.pixel-art').forEach((c,i)=>paint(
 window.addEventListener('hashchange',()=>render());
 render();
 connectBackend();
+
+setInterval(updateRoundClock,1000);

@@ -5,6 +5,7 @@
 @media(max-width:900px){header{padding:0 20px}nav{gap:20px}}@media(max-width:640px){header{height:auto;min-height:77px;flex-wrap:wrap;padding:14px 18px;gap:12px}.header-tools{margin-left:auto}.language-label select{max-width:130px;font-size:12px}.language-label>span{display:none}header nav{order:3;width:100%;border-top:1px solid var(--line);padding-top:4px;justify-content:space-between;gap:10px}nav .nav-help{font-size:12px}.nav-help span{display:none}nav a,nav button{font-size:12px}.segmented{max-width:100%;flex-wrap:wrap}.segmented button{padding:8px 10px}.topline{flex-wrap:wrap}.hero h1{font-size:clamp(32px,10vw,45px)}.steps{flex-wrap:wrap;justify-content:flex-start;gap:12px}.steps>span{display:none}.step{font-size:11px}.arena-foot{flex-wrap:wrap}.card-art .card-bottom{font-size:10px;gap:12px}.card-art .card-bottom>span:last-child{text-align:right}.account{flex-wrap:wrap}.account .right{margin-left:0}.bubble.tr{left:32%}.arena-stage .bubble.de,.arena-stage .bubble.jp{width:76px;height:76px}.arena-stage .bubble.de{bottom:0;left:30%}.arena-stage .bubble.jp{left:7%}.arena-stage .bubble.tr{left:29%;width:145px;height:145px}.arena-stage .bubble.br{width:100px;height:100px;left:0}.arena-stage .bubble.us{width:92px;height:92px}.arena-stage .bubble.id{width:82px;height:82px}.arena-stage .bubble b{font-size:10px}.arena-stage .bubble small{font-size:9px}.arena-stage .bubble .flag{font-size:32px}}
 .connection-status{margin:0 0 25px;padding:12px 16px;background:#e8ecdf;border:1px solid var(--line);border-radius:12px}.arena-stage .bubble[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:3px}
 #manual-command{display:block;width:100%;min-height:74px;padding:16px;border:2px solid var(--accent);border-radius:12px;background:#f0f3ea;color:var(--ink);font:600 18px ui-monospace,monospace;resize:none;user-select:text;-webkit-user-select:text;margin:20px 0}#copy-dialog h2{padding-right:25px}#copy-dialog p{font-size:14px}#copy-dialog .primary{width:100%}
+.season-scores{display:grid;gap:8px;font-size:12px;margin-top:14px}.season-scores>div{display:flex;justify-content:space-between;gap:10px}.rules-guide{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}.rules-guide p{font-size:13px}
 </style></head>
 <body><a class="skip" href="#main">İçeriğe geç</a><header><a class="brand" href="#live" aria-label="birlikte ana sayfa"><span class="brandmark">✳</span> birlikte<span class="brand-dot">.</span></a><nav aria-label="Ana gezinme"><a href="#live" data-route="live">Canlı <span class="nav-dot"></span></a><a href="#archive" data-route="archive">Sezonlar</a><button class="nav-help" data-help>Nasıl oynanır? <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></button></nav><span class="edition">TOPLULUK OYUN ALANI</span></header>
 <main id="main"></main><footer><a class="brand" href="#live">birlikte.</a><span>Bir yorum. Binlerce ihtimal.</span><span>Tasarım prototipi · Tüm veriler örnektir.</span></footer>
@@ -53,6 +54,11 @@
 const LOCALES={tr:{name:'Türkçe',locale:'tr-TR',vote:'oy',paint:'boya',downvote:'eksi',colors:['mavi','yesil','sari','kirmizi','pembe','mor','beyaz','siyah'],countries:['Türkiye','Brezilya','ABD','Endonezya','Japonya','Almanya']},en:{name:'English',locale:'en-US',vote:'vote',paint:'paint',downvote:'downvote',colors:['blue','green','yellow','red','pink','purple','white','black'],countries:['Türkiye','Brazil','USA','Indonesia','Japan','Germany']},es:{name:'Español',locale:'es-ES',vote:'votar',paint:'pintar',downvote:'restar',colors:['azul','verde','amarillo','rojo','rosa','morado','blanco','negro'],countries:['Turquía','Brasil','EE. UU.','Indonesia','Japón','Alemania']},pt:{name:'Português',locale:'pt-BR',vote:'votar',paint:'pintar',downvote:'reduzir',colors:['azul','verde','amarelo','vermelho','rosa','roxo','branco','preto'],countries:['Turquia','Brasil','EUA','Indonésia','Japão','Alemanha']},id:{name:'Bahasa Indonesia',locale:'id-ID',vote:'pilih',paint:'warnai',downvote:'kurangi',colors:['biru','hijau','kuning','merah','merah muda','ungu','putih','hitam'],countries:['Turki','Brasil','AS','Indonesia','Jepang','Jerman']}};
 const MESSAGES={};
 const rows=[
+['rulesHeading','Kurallar','Rules','Reglas','Regras','Aturan'],
+['seasonClosed','Sezon sona erdi','Season ended','Temporada finalizada','Temporada encerrada','Musim berakhir'],
+['seasonPoints','Sezon puanları','Season points','Puntos de temporada','Pontos da temporada','Poin musim'],
+['ruleSummary','Tur: {round} dk · Ücretsiz oy aralığı: {cooldown} sn · Sezon: {days} gün. Turda ilk üç sıra 3/2/1 puan kazanır; eşit oylar aynı sıra puanını alır. Sıfır oya puan yok. Eksi oy ve hediye gücü kapalı.','Round: {round} min · Free vote interval: {cooldown} sec · Season: {days} days. Top three places earn 3/2/1 points; tied scores share place points. Zero votes earn no points. Downvotes and gift power are disabled.','Ronda: {round} min · Intervalo gratuito: {cooldown} s · Temporada: {days} días. Los tres primeros puestos ganan 3/2/1 puntos; los empates comparten puntos del puesto. Cero votos no da puntos. Votos negativos y poder por regalos desactivados.','Rodada: {round} min · Intervalo grátis: {cooldown} s · Temporada: {days} dias. Os três primeiros lugares ganham 3/2/1 pontos; empates recebem os pontos da mesma posição. Zero votos não gera pontos. Votos negativos e poder por presentes desativados.','Ronde: {round} menit · Jeda suara gratis: {cooldown} detik · Musim: {days} hari. Tiga peringkat teratas mendapat 3/2/1 poin; skor seri mendapat poin peringkat yang sama. Nol suara tidak mendapat poin. Suara negatif dan kekuatan hadiah nonaktif.'],
+
 ['manualCopy','Komutu kopyala','Copy the command','Copia el comando','Copie o comando','Salin perintah'],
 ['manualInstructions','Otomatik kopyalama tarayıcı tarafından engellendi. Seçili komuta basılı tutup Kopyala’yı seç veya Ctrl+C / ⌘C kullan.','Your browser blocked automatic copying. Press and hold the selected command and choose Copy, or use Ctrl+C / ⌘C.','El navegador bloqueó la copia automática. Mantén pulsado el comando seleccionado y elige Copiar, o usa Ctrl+C / ⌘C.','O navegador bloqueou a cópia automática. Pressione e segure o comando selecionado e escolha Copiar, ou use Ctrl+C / ⌘C.','Browser memblokir penyalinan otomatis. Tekan lama perintah yang dipilih dan pilih Salin, atau gunakan Ctrl+C / ⌘C.'],
 
@@ -176,6 +182,7 @@ for(const [key,...values] of rows){if(values.length!==5)throw Error('Incomplete 
 if(typeof module!=='undefined')module.exports={LOCALES,MESSAGES};
 </script><script>const main = document.querySelector('main');
 let backendState=null;
+let backendReceivedAt=performance.now();
 
 function preferredLanguage() {
   let saved;
@@ -231,7 +238,7 @@ function dialogContent() {
     dialog.innerHTML = `${close}<span class="eyebrow">${t('sampleArchive')}</span><h2 id="dialog-title">${t('art'+archiveIndex)}</h2><div class="card-art pixel"><canvas class="pixel-art" width="64" height="48" aria-label="${t('artLabel')}"></canvas></div><p>${dates()} · @birlikte.tuval</p><p class="note">${t('noRecords')}</p>`;
     drawArt(); return;
   }
-  dialog.innerHTML = `${close}<span class="eyebrow">${t('start')}</span><h2 id="dialog-title">${t('helpTitle')}</h2><div class="help-step"><b>01</b><div><h3>${t('step1')}</h3><p>${t('helpChoose')}</p></div></div><div class="help-step"><b>02</b><div><h3>${t('step2')}</h3><p>${t('sendComment')}</p><code>${voteCommand()}</code><br><code>${paintCommand()}</code></div></div><div class="help-step"><b>03</b><div><h3>${t('step3')}</h3><p>${t('helpTrack')}</p></div></div><h3>${t('commandLanguages')} · 5</h3><div class="command-languages">${Object.entries(LOCALES).map(([id,l])=>`<div lang="${id}"><b>${l.name}</b><code>!${l.vote} tr</code><code>!${l.paint} 24 18 ${l.colors[0]}</code></div>`).join('')}</div><p>${t('allLanguages')}</p><form id="command-test"><label for="command-input">${t('tryCommand')}</label><div class="test-row"><input id="command-input" name="command" maxlength="200" placeholder="!${locale().vote} tr" autocomplete="off" spellcheck="false" required><button class="secondary" type="submit">${t('testCommand')}</button></div><p id="command-result" role="status" aria-live="polite">${t('testNotice')}</p></form><p class="note">${t('helpNotice')}</p>`;
+  dialog.innerHTML = `${close}<span class="eyebrow">${t('start')}</span><h2 id="dialog-title">${t('helpTitle')}</h2><div class="help-step"><b>01</b><div><h3>${t('step1')}</h3><p>${t('helpChoose')}</p></div></div><div class="help-step"><b>02</b><div><h3>${t('step2')}</h3><p>${t('sendComment')}</p><code>${voteCommand()}</code><br><code>${paintCommand()}</code></div></div><div class="help-step"><b>03</b><div><h3>${t('step3')}</h3><p>${t('helpTrack')}</p></div></div><h3>${t('commandLanguages')} · 5</h3><div class="command-languages">${Object.entries(LOCALES).map(([id,l])=>`<div lang="${id}"><b>${l.name}</b><code>!${l.vote} tr</code><code>!${l.paint} 24 18 ${l.colors[0]}</code></div>`).join('')}</div><p>${t('allLanguages')}</p><form id="command-test"><label for="command-input">${t('tryCommand')}</label><div class="test-row"><input id="command-input" name="command" maxlength="200" placeholder="!${locale().vote} tr" autocomplete="off" spellcheck="false" required><button class="secondary" type="submit">${t('testCommand')}</button></div><p id="command-result" role="status" aria-live="polite">${t('testNotice')}</p></form><section class="rules-guide"><h3>${t('rulesHeading')}</h3><p>${rulesDescription()}</p></section><p class="note">${t('helpNotice')}</p>`;
 }
 function updateCommand() {
   document.querySelector('#command').textContent = paintCommand();
@@ -286,6 +293,18 @@ async function copyCommand(text) {
     manualCopy(text);
   }
 }
+function rulesDescription(){
+ const r=backendState?.rules||{roundMs:600000,cooldownMs:60000,seasonMs:604800000};
+ return t('ruleSummary').replace('{round}',format(r.roundMs/60000)).replace('{cooldown}',format(r.cooldownMs/1000)).replace('{days}',format(r.seasonMs/86400000));
+}
+function updateRoundClock(){
+ const state=backendState;
+ if(!state?.round||!['simulation','tiktok'].includes(state.source))return;
+ const node=document.querySelector('.arena-panel .mini-time');if(!node)return;
+ const elapsed=['disconnected','error'].includes(state.status)?0:performance.now()-backendReceivedAt;
+ const seconds=Math.max(0,Math.ceil((state.round.endsAt-state.serverTime-elapsed)/1000));
+ node.textContent=state.season.status==='closed'?t('seasonClosed'):`${t('round')} ${format(state.round.number)} · ${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;
+}
 function applyBackend(){
   let banner=document.querySelector('#connection-status');
   if(!banner){banner=document.createElement('div');banner.id='connection-status';banner.className='demo-banner connection-status';banner.setAttribute('role','status');main.prepend(banner);}
@@ -294,6 +313,10 @@ function applyBackend(){
   if(!state||!['simulation','tiktok'].includes(state.source))return;
   const matching=(location.hash==='#arena'&&state.mode==='arena')||(location.hash==='#canvas'&&state.mode==='canvas');
   if(matching){
+    updateRoundClock();
+    let guide=document.querySelector('#live-rules');
+    if(!guide){guide=document.createElement('section');guide.id='live-rules';guide.className='panel';document.querySelector('.sidebar').append(guide);}
+    guide.innerHTML=`<h3>${t('rulesHeading')}</h3><p>${rulesDescription()}</p><h3>${t('seasonPoints')}</h3><div class="season-scores">${Object.entries(state.seasonPoints).sort((a,b)=>b[1]-a[1]).map(([id,points])=>`<div>${countryName(id)} <b>${format(points)}</b></div>`).join('')}</div>`;
     const pill=document.querySelector('.arena-panel .pill');if(pill)pill.textContent=t(state.source==='simulation'?'simulation':'connected');
     const subtitle=document.querySelector('.detail-title p');if(subtitle)subtitle.textContent=state.username?'@'+state.username:t('simulation');
     const notice=main.querySelector('.demo-banner:not(#connection-status)');if(notice)notice.textContent=t('runtimeNotice');
@@ -311,7 +334,7 @@ function applyBackend(){
 function connectBackend(){
   if(!['http:','https:'].includes(location.protocol)||typeof EventSource==='undefined')return;
   const stream=new EventSource('/api/events');
-  stream.onmessage=e=>{try{backendState=JSON.parse(e.data);applyBackend()}catch{}};
+  stream.onmessage=e=>{try{backendState=JSON.parse(e.data);backendReceivedAt=performance.now();applyBackend()}catch{}};
   stream.onerror=()=>{backendState={...backendState,status:'disconnected'};applyBackend()};
 }
 let toastTimer;
@@ -364,4 +387,6 @@ function drawArt(){document.querySelectorAll('.pixel-art').forEach((c,i)=>paint(
 window.addEventListener('hashchange',()=>render());
 render();
 connectBackend();
+
+setInterval(updateRoundClock,1000);
 </script></body></html>
