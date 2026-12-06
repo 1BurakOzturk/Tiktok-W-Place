@@ -52,3 +52,11 @@ Beş dilli `/support.html` ve yönetim panelinde inceleme eklendi. Rastgele 256 
 31 Node testi ve 3 tarayıcı testi geçti (60 rota/boyut kontrolü dahil). Yeni testler: rol ayrımı, yanlış takip kodu, özel veri sızıntısı olmaması, doğrulama beyanı, saklama süresi, cross-origin reddi, istek limiti, sezon değişiminde takip. Mobil uçtan uca testte talep oluşturuldu, owner panelinden yanıtlandı ve kodla sonuç okundu. Dil değişiminde taslak metin korundu.
 
 Aşama 5'in yazılım akışları tamamlandı. Gerçek operatör/telefon/TikTok pilotu ve kurumun uygulanabilir gizlilik politikasının belirlenmesi dış önkoşul olarak açık kalır; bunlar tamamlanmış sayılmadı.
+
+## Aşama 6 — bağlantı dayanıklılığı (gerçek LIVE bekliyor)
+
+Denetleyici tabanlı adaptör eklendi: zaman aşımı, üstel geri çekilme/jitter, en fazla beş yeniden deneme, kararlı bağlantıda hata bütçesi yenileme, tek etkin provider ve kapanışta iptal. 401/403 erişim reddi ile depolama hatası otomatik tekrar edilmez. Geç provider sonucu ve async disconnect hataları kontrol altında; ham provider hatası kamuya/loga aktarılmaz. Bilinen eski/gelecek zamanlı paketler atılır; zamansız paketlerin yaşı doğrulanamaz. Grup kimliği olan seri hediyenin tekrar finali bir kez sayılır; hediye oy gücü kapalı kalır.
+
+41 Node testi ve 3 tarayıcı testi geçti (60 rota/boyut kontrolü dahil). Yeni 10 adaptör testi fake provider ve saatle hata, zaman aşımı, yeniden deneme bütçesi, iptal, yetki reddi, tekrar olay, grup finali, zaman filtresi ve disk hatasını doğrular. Bu testler gerçek TikTok bağlantısı değildir.
+
+Gerçek kullanıcı hesabı ve LIVE erişimi yok. TikTok Community Guidelines ve geliştirici ürün sayfasına normal HTTPS isteği bu ortamda proxy CONNECT 403 ile reddedildi. Güncel resmî koşullar incelenemedi. Aşama 6 bu iki dış önkoşul nedeniyle kısmi; yapılabilir bağımsız aşama 7 işlerine devam edilebilir. Ayrıntılı gerçek yayın testi: TIKTOK-LIVE-VALIDATION.md.

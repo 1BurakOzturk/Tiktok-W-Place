@@ -9,7 +9,8 @@ Son güncelleme: 6 Aralık 2026. Bu belge tamamlanan prototipi, kalan işleri ve
 - Aşama 3 uygulandı: sunucu kuralları ve sınır testleri var; varsayılanlar pilotta değerlendirilecek.
 - Aşama 4 uygulandı: SQLite kayıt, sezon kapanışı, yedek/geri yükleme ve çökme testleri var.
 - Aşama 5 yazılımı uygulandı: yetkili panel, kontroller, audit, arşiv kapısı ve bildirim/gizlilik takibi var; gerçek operatör pilotu ve gizlilik politikasının işletilmesi açık.
-- Aşama 6–10: sıradaki işler; aşağıdaki testler henüz tamamlanmış sayılmaz.
+- Aşama 6 kısmi: dayanıklılık/tekrar filtreleri testli; gerçek LIVE ve güncel resmî koşul incelemesi dış önkoşulları bekliyor.
+- Aşama 7–10: sıradaki bağımsız işler.
 - Ayrıntılı kanıtlar: [PROGRESS.md](PROGRESS.md).
 
 ## Mevcut durum

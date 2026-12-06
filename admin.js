@@ -17,6 +17,9 @@ function render(){
  root.insertAdjacentHTML('beforeend',`<div class="topline"><span>${t('adminRole')}: ${t(session.role==='owner'?'adminOwner':'adminModerator')}</span><button class="secondary" id="logout">${t('adminLogout')}</button></div><p id="moderation-summary"></p><form id="moderate" class="panel admin-form"><label>${t('adminAction')}<select id="action" name="action">${['pause','resume','ban','unban','lock','unlock','undo',...(session.role==='owner'?['approve','reject']:[])].map(k=>`<option value="${k}">${t('admin_'+k)}</option>`).join('')}</select></label><div id="action-fields"></div><button class="primary">${t('adminApply')}</button></form><section class="panel" style="margin-top:20px"><h2>${t('adminHistory')}</h2><pre id="history" class="admin-history"></pre></section>`);
  document.querySelector('#moderation-summary').textContent=`${t('adminAction')}: ${t(session.moderation.paused?'admin_pause':'admin_resume')} · ${session.moderation.review}`;
  document.querySelector('#history').textContent=JSON.stringify(session.moderation.audit,null,2);
+ const connection=document.createElement('p');
+ const status=session.state.status;const statusKey=status==='connected'?'connected':status==='connecting'?'connecting':status==='reconnecting'?'reconnecting':status==='error'?'connectionError':status==='disconnected'?'disconnected':'connectionOff';
+ connection.textContent=t(statusKey);root.prepend(connection);
  document.querySelector('#action').onchange=fields;fields();requestsPanel();
 }
 function requestsPanel(){

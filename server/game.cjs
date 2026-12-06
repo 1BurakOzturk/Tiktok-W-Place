@@ -16,7 +16,7 @@ class Game extends EventEmitter {
  export(){return structuredClone({version:1,state:this.state,last:[...this.last],startsAt:this.startsAt})}
  restore(payload){
   if(payload.version!==1||!payload.state?.season||!Array.isArray(payload.last))throw Error('Invalid saved session');
-  const transport={status:this.state.status,source:this.state.source,username:this.state.username};
+  const transport={status:this.state.status,source:this.state.source,username:this.state.username,connection:this.state.connection};
   this.state=structuredClone(payload.state);this.state.moderation??={paused:false,blockedUsers:[],locks:[],review:'pending'};Object.assign(this.state,transport);
   this.rules=rulesFor(this.state.rules);this.state.rules=this.rules;this.mode=this.state.mode;this.cooldown=this.rules.cooldownMs;this.startsAt=payload.startsAt;this.last=new Map(payload.last);
  }
@@ -79,7 +79,7 @@ class Game extends EventEmitter {
   return changed;
  }
  tick(){return this.atomic(()=>{if(this.advance())this.publish()})}
- status(status,source,username=null){return this.atomic(()=>{Object.assign(this.state,{status,source,username});this.publish()})}
+ status(status,source,username=null,connection=null){return this.atomic(()=>{Object.assign(this.state,{status,source,username,connection});this.publish()})}
  publish(){this.state.revision++;if(!this.deferPublish)this.emit('change',this.snapshot())}
  ingest(event){return this.atomic(()=>this.ingestEvent(event))}
  ingestEvent(event){

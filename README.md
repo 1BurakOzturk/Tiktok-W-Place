@@ -50,7 +50,7 @@ Bağlantı `tiktok-live-connector@2.5.0` kullanır. Resmî TikTok API'si değild
 - Tekrar gelen olaylar kimlikleri üzerinden elenir. Sınır dışı boyama ve yanlış moda ait komutlar işlenmez. Eksi oy aktif değildir.
 - Hediye serilerinin ara bildirimleri sayılmaz; tamamlanmış hediye ve takip bildirimleri yalnızca oturum sayaçlarına girer. Destekçi listesi ve parasal değer hesaplanmaz; hediye oy kredisi oluşturmaz.
 - Olaylarda kimlik yoksa olay reddedilir. Kamuya açık duruma kullanıcı kimliği veya ham yorum eklenmez.
-- Bağlantı hatası arayüzde gösterilir; otomatik yeniden bağlanma henüz yoktur.
+- Bağlantı hatası arayüzde gösterilir; aşağıda açıklanan sınırlı otomatik yeniden deneme uygulanır.
 - **Durum SQLite’ta kalıcıdır:** oylar, pikseller, kurallar, tekrar önleme ve bekleme süreleri yeniden başlatmada korunur. Moderasyon ve gerçek yayın doğrulaması henüz eksiktir; haftalık gerçek sezon başlatılmamalıdır.
 
 `npm test` komut ayrıştırıcı, bekleme süresi, olay tekrarı, hediye serileri, v3 veri eşlemesi, mod kontrolü ve gerçek HTTP/SSE güncellemeleri için 10 test çalıştırır.
@@ -113,3 +113,11 @@ Başvurular en fazla 90 gün; sonuçlananlar sonuç tarihinden itibaren en fazla
 Aynı Origin ve JSON gövdesi zorunludur. IP başına on dakikada en fazla 3 yeni başvuru ve 30 durum sorgusu; toplam en fazla 1000 açık başvuru sınırı vardır. IP kalıcı depolanmaz ve istemcinin X-Forwarded-For başlığına güvenilmez. Bu temel korumadır; üretim öncesi güvenilir proxy ve gerektiğinde ek spam koruması yük testleriyle ayarlanmalıdır. Haricî e-posta/mesaj gönderilmez; operatör paneli kontrol etmelidir.
 
 Şema v3 başvuruları ekler; v1/v2 veritabanları korunarak yükseltilir. Başvuru incelemesi de kalıcı denetim kaydına girer.
+
+## TikTok bağlantısının dayanıklılığı
+
+Adaptör artık bağlantı denetleyicisi döndürür; `controller.ready` ilk denemenin sonucunda tamamlanır, `controller.disconnect()` zaman aşımı ve yeniden deneme zamanlayıcılarını kapatır. Başlangıç, devam eden ağ bağlantısını bekleyerek kapanış sinyallerini engellemez. Bağlantı beklemesi 20 saniye, en fazla beş tekrar, 1–30 saniyelik üstel gecikme ve jitter vardır. 30 saniyelik kararlı bağlantı hata bütçesini yeniler. 401/403 veya depolama hatası otomatik tekrar edilmez. Sınır dolunca operatör müdahalesi gerekir.
+
+Kamu durumunda `connection` yalnızca güvenli hata kodu, retry bilgisi ve son bağlantı durumu değişimindeki olay sayaçlarını içerir. Ham hata/kimlik/yayıncı credential verileri girmez. Arayüz yeniden bağlanma durumunu gösterir. Grup kimliği olan seri hediye finali farklı mesaj kimlikleriyle tekrarlansa da bir kez sayılır. Pakette güvenilir zaman alanı varsa eski/gelecek olaylar filtrelenir; zaman alanı yoksa yaş kontrolü yapılamaz.
+
+Gerçek LIVE ve güncel uygunluk incelemesinin önkoşulları ve doğrulanmamış sınırlar: [docs/TIKTOK-LIVE-VALIDATION.md](docs/TIKTOK-LIVE-VALIDATION.md). Önceki “otomatik yeniden bağlanma henüz yoktur” notu bu güncellemeyle geçersizdir. Gerçek TikTok testi hâlâ yapılmadı.

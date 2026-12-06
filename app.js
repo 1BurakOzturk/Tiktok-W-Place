@@ -127,7 +127,7 @@ function applyBackend(){
   let banner=document.querySelector('#connection-status');
   if(!banner){banner=document.createElement('div');banner.id='connection-status';banner.className='demo-banner connection-status';banner.setAttribute('role','status');main.prepend(banner);}
   const state=backendState;
-  banner.textContent=t(state?.status==='disconnected'?'disconnected':state?.status==='error'?'connectionError':state?.status==='connecting'?'connecting':state?.source==='simulation'?'simulation':state?.status==='connected'?'connected':'connectionOff');
+  banner.textContent=t(state?.status==='disconnected'?'disconnected':state?.status==='error'?'connectionError':state?.status==='reconnecting'?'reconnecting':state?.status==='connecting'?'connecting':state?.source==='simulation'?'simulation':state?.status==='connected'?'connected':'connectionOff');
   if(!state||!['simulation','tiktok'].includes(state.source))return;
   const matching=(location.hash==='#arena'&&state.mode==='arena')||(location.hash==='#canvas'&&state.mode==='canvas');
   if(matching){
