@@ -1,0 +1,748 @@
+{
+  "startedAt": "2026-12-07T14:08:51.530Z",
+  "mode": "arena",
+  "seconds": 1800,
+  "viewers": 100,
+  "eventsPerSecond": 20,
+  "sent": 36000,
+  "accepted": 36000,
+  "received": 3600000,
+  "expectedDeliveries": 3600000,
+  "pending": 0,
+  "peakWorkerRssBytes": 182767616,
+  "memorySamples": [
+    {
+      "elapsedMs": 0,
+      "rss": 37994496
+    },
+    {
+      "elapsedMs": 9931,
+      "rss": 55713792
+    },
+    {
+      "elapsedMs": 19931,
+      "rss": 56504320
+    },
+    {
+      "elapsedMs": 29931,
+      "rss": 57159680
+    },
+    {
+      "elapsedMs": 39934,
+      "rss": 65384448
+    },
+    {
+      "elapsedMs": 49933,
+      "rss": 65380352
+    },
+    {
+      "elapsedMs": 59933,
+      "rss": 78266368
+    },
+    {
+      "elapsedMs": 69933,
+      "rss": 81887232
+    },
+    {
+      "elapsedMs": 79933,
+      "rss": 81887232
+    },
+    {
+      "elapsedMs": 89933,
+      "rss": 82366464
+    },
+    {
+      "elapsedMs": 99933,
+      "rss": 83247104
+    },
+    {
+      "elapsedMs": 109933,
+      "rss": 83582976
+    },
+    {
+      "elapsedMs": 119933,
+      "rss": 110718976
+    },
+    {
+      "elapsedMs": 129937,
+      "rss": 112422912
+    },
+    {
+      "elapsedMs": 139936,
+      "rss": 113864704
+    },
+    {
+      "elapsedMs": 149937,
+      "rss": 115175424
+    },
+    {
+      "elapsedMs": 159937,
+      "rss": 115175424
+    },
+    {
+      "elapsedMs": 169937,
+      "rss": 115175424
+    },
+    {
+      "elapsedMs": 179937,
+      "rss": 115175424
+    },
+    {
+      "elapsedMs": 189937,
+      "rss": 115175424
+    },
+    {
+      "elapsedMs": 199938,
+      "rss": 115257344
+    },
+    {
+      "elapsedMs": 209938,
+      "rss": 115523584
+    },
+    {
+      "elapsedMs": 219938,
+      "rss": 115523584
+    },
+    {
+      "elapsedMs": 229938,
+      "rss": 115437568
+    },
+    {
+      "elapsedMs": 239938,
+      "rss": 115437568
+    },
+    {
+      "elapsedMs": 249938,
+      "rss": 115265536
+    },
+    {
+      "elapsedMs": 259941,
+      "rss": 115617792
+    },
+    {
+      "elapsedMs": 269940,
+      "rss": 115355648
+    },
+    {
+      "elapsedMs": 279940,
+      "rss": 115445760
+    },
+    {
+      "elapsedMs": 289941,
+      "rss": 115363840
+    },
+    {
+      "elapsedMs": 299940,
+      "rss": 115646464
+    },
+    {
+      "elapsedMs": 309940,
+      "rss": 72671232
+    },
+    {
+      "elapsedMs": 319940,
+      "rss": 72933376
+    },
+    {
+      "elapsedMs": 329940,
+      "rss": 87875584
+    },
+    {
+      "elapsedMs": 339940,
+      "rss": 88006656
+    },
+    {
+      "elapsedMs": 349940,
+      "rss": 88006656
+    },
+    {
+      "elapsedMs": 359940,
+      "rss": 89055232
+    },
+    {
+      "elapsedMs": 369940,
+      "rss": 89055232
+    },
+    {
+      "elapsedMs": 379940,
+      "rss": 114323456
+    },
+    {
+      "elapsedMs": 389940,
+      "rss": 114962432
+    },
+    {
+      "elapsedMs": 399940,
+      "rss": 115224576
+    },
+    {
+      "elapsedMs": 409941,
+      "rss": 115355648
+    },
+    {
+      "elapsedMs": 419942,
+      "rss": 115879936
+    },
+    {
+      "elapsedMs": 429941,
+      "rss": 75059200
+    },
+    {
+      "elapsedMs": 439941,
+      "rss": 87642112
+    },
+    {
+      "elapsedMs": 449945,
+      "rss": 87642112
+    },
+    {
+      "elapsedMs": 459946,
+      "rss": 90787840
+    },
+    {
+      "elapsedMs": 469944,
+      "rss": 90787840
+    },
+    {
+      "elapsedMs": 479944,
+      "rss": 91443200
+    },
+    {
+      "elapsedMs": 489945,
+      "rss": 115384320
+    },
+    {
+      "elapsedMs": 499945,
+      "rss": 115548160
+    },
+    {
+      "elapsedMs": 509950,
+      "rss": 116293632
+    },
+    {
+      "elapsedMs": 519948,
+      "rss": 117542912
+    },
+    {
+      "elapsedMs": 529948,
+      "rss": 117547008
+    },
+    {
+      "elapsedMs": 539948,
+      "rss": 117547008
+    },
+    {
+      "elapsedMs": 549948,
+      "rss": 117547008
+    },
+    {
+      "elapsedMs": 559948,
+      "rss": 117424128
+    },
+    {
+      "elapsedMs": 569947,
+      "rss": 117456896
+    },
+    {
+      "elapsedMs": 579949,
+      "rss": 118222848
+    },
+    {
+      "elapsedMs": 589951,
+      "rss": 118104064
+    },
+    {
+      "elapsedMs": 599954,
+      "rss": 119263232
+    },
+    {
+      "elapsedMs": 609951,
+      "rss": 119902208
+    },
+    {
+      "elapsedMs": 619951,
+      "rss": 119877632
+    },
+    {
+      "elapsedMs": 629951,
+      "rss": 120008704
+    },
+    {
+      "elapsedMs": 639951,
+      "rss": 119877632
+    },
+    {
+      "elapsedMs": 649951,
+      "rss": 173735936
+    },
+    {
+      "elapsedMs": 659952,
+      "rss": 172900352
+    },
+    {
+      "elapsedMs": 669957,
+      "rss": 172724224
+    },
+    {
+      "elapsedMs": 679956,
+      "rss": 172740608
+    },
+    {
+      "elapsedMs": 689956,
+      "rss": 174907392
+    },
+    {
+      "elapsedMs": 699956,
+      "rss": 174587904
+    },
+    {
+      "elapsedMs": 709956,
+      "rss": 174587904
+    },
+    {
+      "elapsedMs": 719956,
+      "rss": 174587904
+    },
+    {
+      "elapsedMs": 729958,
+      "rss": 174587904
+    },
+    {
+      "elapsedMs": 739956,
+      "rss": 174587904
+    },
+    {
+      "elapsedMs": 749957,
+      "rss": 174637056
+    },
+    {
+      "elapsedMs": 759957,
+      "rss": 175947776
+    },
+    {
+      "elapsedMs": 769959,
+      "rss": 174637056
+    },
+    {
+      "elapsedMs": 779959,
+      "rss": 177397760
+    },
+    {
+      "elapsedMs": 789961,
+      "rss": 177963008
+    },
+    {
+      "elapsedMs": 799959,
+      "rss": 177336320
+    },
+    {
+      "elapsedMs": 809959,
+      "rss": 177004544
+    },
+    {
+      "elapsedMs": 819966,
+      "rss": 177266688
+    },
+    {
+      "elapsedMs": 829963,
+      "rss": 179236864
+    },
+    {
+      "elapsedMs": 839963,
+      "rss": 177926144
+    },
+    {
+      "elapsedMs": 849963,
+      "rss": 179236864
+    },
+    {
+      "elapsedMs": 859963,
+      "rss": 177926144
+    },
+    {
+      "elapsedMs": 869963,
+      "rss": 179007488
+    },
+    {
+      "elapsedMs": 879963,
+      "rss": 178221056
+    },
+    {
+      "elapsedMs": 889963,
+      "rss": 177827840
+    },
+    {
+      "elapsedMs": 899963,
+      "rss": 177827840
+    },
+    {
+      "elapsedMs": 909963,
+      "rss": 177827840
+    },
+    {
+      "elapsedMs": 919963,
+      "rss": 177827840
+    },
+    {
+      "elapsedMs": 929963,
+      "rss": 177827840
+    },
+    {
+      "elapsedMs": 939963,
+      "rss": 179138560
+    },
+    {
+      "elapsedMs": 949963,
+      "rss": 179007488
+    },
+    {
+      "elapsedMs": 959963,
+      "rss": 179007488
+    },
+    {
+      "elapsedMs": 969964,
+      "rss": 178876416
+    },
+    {
+      "elapsedMs": 979964,
+      "rss": 178233344
+    },
+    {
+      "elapsedMs": 989977,
+      "rss": 177860608
+    },
+    {
+      "elapsedMs": 999977,
+      "rss": 177881088
+    },
+    {
+      "elapsedMs": 1009979,
+      "rss": 178298880
+    },
+    {
+      "elapsedMs": 1019979,
+      "rss": 179630080
+    },
+    {
+      "elapsedMs": 1029979,
+      "rss": 178601984
+    },
+    {
+      "elapsedMs": 1039979,
+      "rss": 178757632
+    },
+    {
+      "elapsedMs": 1049979,
+      "rss": 179826688
+    },
+    {
+      "elapsedMs": 1059984,
+      "rss": 178663424
+    },
+    {
+      "elapsedMs": 1069984,
+      "rss": 179867648
+    },
+    {
+      "elapsedMs": 1079983,
+      "rss": 178712576
+    },
+    {
+      "elapsedMs": 1089983,
+      "rss": 179126272
+    },
+    {
+      "elapsedMs": 1099983,
+      "rss": 178761728
+    },
+    {
+      "elapsedMs": 1109983,
+      "rss": 179838976
+    },
+    {
+      "elapsedMs": 1119983,
+      "rss": 178814976
+    },
+    {
+      "elapsedMs": 1129983,
+      "rss": 178823168
+    },
+    {
+      "elapsedMs": 1139984,
+      "rss": 178847744
+    },
+    {
+      "elapsedMs": 1149988,
+      "rss": 178946048
+    },
+    {
+      "elapsedMs": 1159987,
+      "rss": 178946048
+    },
+    {
+      "elapsedMs": 1169987,
+      "rss": 178946048
+    },
+    {
+      "elapsedMs": 1179988,
+      "rss": 179105792
+    },
+    {
+      "elapsedMs": 1189988,
+      "rss": 179310592
+    },
+    {
+      "elapsedMs": 1199988,
+      "rss": 179445760
+    },
+    {
+      "elapsedMs": 1209987,
+      "rss": 179322880
+    },
+    {
+      "elapsedMs": 1219987,
+      "rss": 179847168
+    },
+    {
+      "elapsedMs": 1229988,
+      "rss": 179978240
+    },
+    {
+      "elapsedMs": 1239988,
+      "rss": 180105216
+    },
+    {
+      "elapsedMs": 1249988,
+      "rss": 179073024
+    },
+    {
+      "elapsedMs": 1259989,
+      "rss": 179335168
+    },
+    {
+      "elapsedMs": 1269988,
+      "rss": 179073024
+    },
+    {
+      "elapsedMs": 1279988,
+      "rss": 179863552
+    },
+    {
+      "elapsedMs": 1289988,
+      "rss": 179101696
+    },
+    {
+      "elapsedMs": 1299991,
+      "rss": 179118080
+    },
+    {
+      "elapsedMs": 1309989,
+      "rss": 179134464
+    },
+    {
+      "elapsedMs": 1319989,
+      "rss": 179265536
+    },
+    {
+      "elapsedMs": 1329989,
+      "rss": 179134464
+    },
+    {
+      "elapsedMs": 1339990,
+      "rss": 179138560
+    },
+    {
+      "elapsedMs": 1349990,
+      "rss": 179945472
+    },
+    {
+      "elapsedMs": 1359990,
+      "rss": 179425280
+    },
+    {
+      "elapsedMs": 1369990,
+      "rss": 179183616
+    },
+    {
+      "elapsedMs": 1379990,
+      "rss": 179208192
+    },
+    {
+      "elapsedMs": 1389990,
+      "rss": 179740672
+    },
+    {
+      "elapsedMs": 1399991,
+      "rss": 179417088
+    },
+    {
+      "elapsedMs": 1409991,
+      "rss": 179441664
+    },
+    {
+      "elapsedMs": 1419991,
+      "rss": 180121600
+    },
+    {
+      "elapsedMs": 1429991,
+      "rss": 179519488
+    },
+    {
+      "elapsedMs": 1439991,
+      "rss": 179535872
+    },
+    {
+      "elapsedMs": 1449991,
+      "rss": 179818496
+    },
+    {
+      "elapsedMs": 1459991,
+      "rss": 179646464
+    },
+    {
+      "elapsedMs": 1469991,
+      "rss": 179646464
+    },
+    {
+      "elapsedMs": 1479991,
+      "rss": 180183040
+    },
+    {
+      "elapsedMs": 1489990,
+      "rss": 179642368
+    },
+    {
+      "elapsedMs": 1499991,
+      "rss": 180125696
+    },
+    {
+      "elapsedMs": 1509991,
+      "rss": 179757056
+    },
+    {
+      "elapsedMs": 1519991,
+      "rss": 180068352
+    },
+    {
+      "elapsedMs": 1529991,
+      "rss": 179826688
+    },
+    {
+      "elapsedMs": 1539991,
+      "rss": 179847168
+    },
+    {
+      "elapsedMs": 1549991,
+      "rss": 179875840
+    },
+    {
+      "elapsedMs": 1559991,
+      "rss": 179900416
+    },
+    {
+      "elapsedMs": 1569991,
+      "rss": 180707328
+    },
+    {
+      "elapsedMs": 1579991,
+      "rss": 180076544
+    },
+    {
+      "elapsedMs": 1589991,
+      "rss": 180228096
+    },
+    {
+      "elapsedMs": 1599991,
+      "rss": 180383744
+    },
+    {
+      "elapsedMs": 1609993,
+      "rss": 180019200
+    },
+    {
+      "elapsedMs": 1619992,
+      "rss": 180043776
+    },
+    {
+      "elapsedMs": 1629992,
+      "rss": 180068352
+    },
+    {
+      "elapsedMs": 1639997,
+      "rss": 180744192
+    },
+    {
+      "elapsedMs": 1649996,
+      "rss": 181952512
+    },
+    {
+      "elapsedMs": 1660001,
+      "rss": 181977088
+    },
+    {
+      "elapsedMs": 1670000,
+      "rss": 182394880
+    },
+    {
+      "elapsedMs": 1680000,
+      "rss": 182030336
+    },
+    {
+      "elapsedMs": 1690000,
+      "rss": 182054912
+    },
+    {
+      "elapsedMs": 1700000,
+      "rss": 182210560
+    },
+    {
+      "elapsedMs": 1710000,
+      "rss": 182767616
+    },
+    {
+      "elapsedMs": 1720000,
+      "rss": 182132736
+    },
+    {
+      "elapsedMs": 1730005,
+      "rss": 182149120
+    },
+    {
+      "elapsedMs": 1740002,
+      "rss": 182562816
+    },
+    {
+      "elapsedMs": 1750006,
+      "rss": 182583296
+    },
+    {
+      "elapsedMs": 1760004,
+      "rss": 182341632
+    },
+    {
+      "elapsedMs": 1770004,
+      "rss": 182231040
+    },
+    {
+      "elapsedMs": 1780005,
+      "rss": 182247424
+    },
+    {
+      "elapsedMs": 1790005,
+      "rss": 182255616
+    },
+    {
+      "elapsedMs": 1800011,
+      "rss": 182288384
+    }
+  ],
+  "failure": null,
+  "elapsedMs": 1807612,
+  "achievedEventsPerSecond": 19.915778386069576,
+  "p50Ms": 6,
+  "p95Ms": 10,
+  "p99Ms": 19,
+  "latencyIncludes": "parent submission + IPC + SQLite commit + SSE delivery to local HTTP clients",
+  "overflowBucketMs": 10001,
+  "passed": true
+}

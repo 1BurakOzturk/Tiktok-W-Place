@@ -1,0 +1,9 @@
+{
+  "integrity": "ok",
+  "events": 36000,
+  "actions": 36000,
+  "contentVersion": 36000,
+  "roundsCompleted": 3,
+  "duplicateReason": "duplicate",
+  "backupComplete": true
+}

@@ -152,3 +152,9 @@ Tek kanallı başlangıç artık portun açılmasını bekler; simülasyon/TikTo
 Süren arena yük ölçümü önceden açılmış bağımsız worker'da devam ediyor; bu düzeltme o worker'ın çalıştırdığı `createServer` davranışını değiştirmedi. Yük raporu koşu başlangıcındaki sürüme ait olarak kaydedilecektir.
 
 Doğrulama: 65/65 Node testi ve 10/10 tarayıcı testi başarılı; `git diff --check` temiz. Zaman kaynaklı yeniden üretilen test ekran görüntüsü bu düzeltmeye dahil edilmedi.
+
+## Aşama 10d — arena 30 dakika yük ve gerçek kopyadan geri dönüş
+
+Başlangıç commit'i 68a0457 olan koşu tamamlandı: 100 yerel SSE okuyucusu, 36.000 kabul edilmiş olay, 3.600.000 eksiksiz teslimat, 30 dk 7,612 sn, gerçekleşen 19,916 olay/sn, p95 10 ms/p99 19 ms. Hız/gecikme/sıra/teslimat kontrolleri geçti. RSS 36,23→173,84 MiB (tepe 174,30); uzun süreli bellek kararlılığı kanıtı sayılmadı. Ham JSON ve bellek grafiği rapora eklendi.
+
+Kaynak ve yedekten yeni dosyaya geri açılan SQLite bütünlüğü, 36.000 event/action ve tekrar olay reddi ayrıca doğrulandı. Ayrıntılar [ölçüm raporunda](reports/2026-12-07-arena-load.md). Testin başında aynı makinede kısa testler de çalıştı; gerçek TikTok, tuval yükü, çoklu toplam kapasite veya 24 saat sonucu değildir. Önceden çalışan worker, sonraki başlangıç düzeltmesinden etkilenmedi. Rapor JSON'u, disk sayımları, geri dönüş sonucu ve üretilen grafiğin görsel kontrolü tamamlandı; `git diff --check` temiz.
