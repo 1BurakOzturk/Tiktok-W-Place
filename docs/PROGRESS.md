@@ -204,3 +204,9 @@ Tarayıcı paketine gerçek `file://` demo açılışı, dış HTTP isteği olma
 Yerel tarayıcı paketi: 11 geçti, 1 yönetici politikası nedeniyle çalıştırılamadı, 0 başarısız. Dosyadan pano sonucu GitHub Actions tamamlanmadan doğrulandı sayılmayacak. Uygulama kodu değişmedi; süren gerçek renk değişimli yük koşusu önceki worker sürümüyle devam ediyor. Saat kaynaklı test ekran görüntüsü değişimi commit'e alınmadı.
 
 Dosya kontrolünün CI doğrulaması: commit 078114c için [GitHub Actions run 47856795075](https://github.com/1BurakOzturk/Tiktok-W-Place/actions/runs/47856795075) başarılı. API'den Node, tarayıcı paketi ve demo üretim adımlarının üçü de success olarak doğrulandı. Dosya testindeki yerel skip dalı GITHUB_ACTIONS=true iken kullanılamaz; CI'da test zorunludur. Ayrıntılı run log arşivi indirmesi ayrı ağ alanında Forbidden aldı; log içeriğinin okunduğu iddia edilmez. Yerel 11 geçti/1 politika engeli sonucu ile CI başarısı ayrı kayıtlardır; gerçek telefon doğrulaması değildir.
+
+## Ekonomik barındırma seçenekleri
+
+Kullanıcı mevcut sunucu/alan adı olmadığını ve ekonomik başlanmasını istediğini belirtti. Tek kanallı pilot için 2 vCPU/4 GB/kalıcı SSD Linux VPS başlangıç önerisi, Hetzner/Railway/Render adayları, bakım sorumluluğu, doğrulanacak teklif maddeleri ve gerçek hedefe çıkış sırası [HOSTING-PLAN.md](HOSTING-PLAN.md) dosyasına yazıldı. Hiçbir satın alma/hesap oluşturma yapılmadı. Önceki ölçümden türetilen ~0,8 TB/hafta sabit 100 web izleyicisi/20 olay-sn senaryosu trafik bütçesine eklendi; kullanıcı sayısı garantisi veya gerçek fatura sayılmadı.
+
+Fiyat sayfalarının üçü de normal HTTPS'te proxy CONNECT 403 aldı; güncel rakamlar uydurulmadı. Mevcut taslak alanları korunarak beş resmî sağlayıcı alan adı ağ taslağına kaydedildi; etkinleşme/yayım doğrulanmadı. Kod değişmedi; doküman bağlantıları ve `git diff --check` kontrol edildi. Gerçek renk değişimli uzun koşu devam ediyor.
