@@ -24,7 +24,7 @@ test('auth, CSRF, roles, logout, expiry, archive gate and login throttling',asyn
  assert.equal((await post('moderate',{action:'pause'},cookie)).status,403);assert.equal((await post('moderate',{action:'pause'},cookie,auth.csrf)).status,200);assert.equal(game.snapshot().moderation.paused,true);
  assert.equal((await post('moderate',{action:'resume'},cookie,auth.csrf)).status,200);
  const mod=await post('login',{role:'moderator',password:fixturePassword+'-mod'});const mc=mod.headers.get('set-cookie').split(';')[0],ma=await mod.json();
- now=1000;game.tick();assert.equal((await post('moderate',{action:'approve'},mc,ma.csrf)).status,403);assert.equal((await post('moderate',{action:'approve'},cookie,auth.csrf)).status,200);assert.equal((await fetch(base+'/api/archive')).status,200);
+ now=1000;game.tick();assert.equal((await post('moderate',{action:'approve'},mc,ma.csrf)).status,403);assert.equal((await post('moderate',{action:'approve'},cookie,auth.csrf)).status,403);game.moderate({action:'approve'},'owner');assert.equal((await fetch(base+'/api/archive')).status,200);
  await post('logout',{},cookie,auth.csrf);assert.equal((await fetch(base+'/api/admin/session',{headers:{Cookie:cookie}})).status,401);
  now+=8*3600000;assert.equal((await fetch(base+'/api/admin/session',{headers:{Cookie:mc}})).status,401);
  for(let i=0;i<5;i++)assert.equal((await post('login',{password:'wrong'})).status,401);

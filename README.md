@@ -175,3 +175,13 @@ Kapanmış bir sezon için `node scripts/archive.cjs DATABASE SESSION` özel ar�
 `GET /api/archives` yalnızca kapanmış, **onaylanmış ve güncel içerikle eşleşen** çıktıları listeler. Dosya yolu `/api/archives/SESSION/FINGERPRINT/final.png` veya `timelapse.gif`; uzun/Unicode oturum kimliği için `/api/archive-file?sessionId=...&fingerprint=...&asset=final.png` da vardır. Çoklu kanalda aynı yollar `/c/KANAL` önekini kullanır. Kamu erişimi her istekte yeniden kontrol edilir; onay kaldırılırsa veya içerik geri alınırsa eski dosya isteği 404 olur.
 
 Owner, `/api/admin/archive-review` ile eski kapanmış sezonu da onaylayabilir/reddedebilir. `/api/admin/archive-preview?sessionId=...` yalnızca yetkili oturumla PNG gösterir. Bu API'ler henüz ana sezon koleksiyonu ve inceleme paneline bağlanmadı; o arayüz bir sonraki alt adımdır. Hem final PNG **hem animasyonun bütün içeriği** moderatör tarafından incelenmelidir: yalnızca üstü boyanmış sorunlu içerik, geri alınmadıysa eski karelerde bulunabilir. Yazılım otomatik görsel uygunluk garantisi vermez.
+
+## Sezon koleksiyonu ve inceleme arayüzü (aşama 9b)
+
+Canlı site **Sezonlar** bağlantısı `/seasons.html` sayfasını açar. Tek kanal koleksiyonunu; çoklu kanal kök sayfası bütün kanallardaki onaylı arşivleri birleştirir. Aynı sezon kimliği iki kanalda kullanılsa bile bağlantılar kanal önekiyle ayrılır. Bir kanal yüklenemezse kısmi hata belirtilir; eksik veri “hiç sezon yok” diye sunulmaz. Liste/detay otuz saniyede bir yenilenir.
+
+Sezon ayrıntısında tarih aralığı (ziyaretçinin tarayıcı saat dilimiyle), yayıncı hesabı, final görseli, PNG indirme, varsa GIF oynat/durdur/indirme, kurallar, arena sezon puanları ve paylaşım bağlantısı vardır. GIF kendiliğinden başlamaz. Beş dil desteklenir; dil değişimi bağlantıya da yazılır. Destekçi sıralaması için doğrulanmış veri yoksa bu açıkça belirtilir; örnek isim veya para tutarı eklenmez. İndirilen çevrimdışı prototipte örnek arşiv görünümü kalır; gerçek arşiv sunucu gerektirir.
+
+Owner panelindeki **Sezon arşivi incelemesi**, kapanmış eski sezonları da listeler. Hazırla düğmesi çıktıları özel alanda üretir. PNG önizlemesi ve GIF incelemesi yalnızca yetkili oturumdadır. Yayımla onayı için güncel çıktı ve bütün görsellerin incelendiğini belirten kutu gerekir; bu, kişinin beyanıdır, otomatik içerik denetimi değildir. Moderator önizleyebilir ancak hazırlama/onay yetkisi owner'dadır. Onay kaldırılırsa koleksiyon ve dosya erişimi kapanır. Eski genel moderasyon menüsündeki onay seçenekleri bu inceleme bölümüne taşındı.
+
+Kalıcı sayfa örneği: `/c/KANAL/seasons.html?season=SEZON&lang=tr`. Bu adresi paylaşmak dağıtım ortamına erişim yetkisi vermez; kişisel Cloud önizlemesi kamu sitesi değildir. Kamu paylaşımı HTTPS barındırma adımına bağlıdır.

@@ -33,7 +33,7 @@ function shell() {
   document.documentElement.lang = language;
   document.title = `birlikte — ${t('changes')}`;
   document.querySelector('.skip').textContent = t('skip');
-  document.querySelector('header').innerHTML = `<a class="brand" href="${channelBase?'/':'#live'}" aria-label="birlikte · ${t('home')}"><span class="brandmark">✳</span> birlikte<span class="brand-dot">.</span></a><nav aria-label="${t('nav')}"><a href="${channelBase?'/':'#live'}" data-route="live">${t('live')}<span class="nav-dot"></span></a><a href="#archive" data-route="archive">${t('seasons')}</a><button class="nav-help" data-help aria-label="${t('how')}">${t('how')}<span>${arrow}</span></button></nav><div class="header-tools"><span class="edition">${t('edition')}</span><label class="language-label"><span aria-hidden="true">◎</span><select id="language" aria-label="Language / Dil">${Object.entries(LOCALES).map(([id,l])=>`<option value="${id}" ${id===language?'selected':''}>${l.name}</option>`).join('')}</select></label></div>`;
+  document.querySelector('header').innerHTML = `<a class="brand" href="${channelBase?'/':'#live'}" aria-label="birlikte · ${t('home')}"><span class="brandmark">✳</span> birlikte<span class="brand-dot">.</span></a><nav aria-label="${t('nav')}"><a href="${channelBase?'/':'#live'}" data-route="live">${t('live')}<span class="nav-dot"></span></a><a href="${['http:','https:'].includes(location.protocol)?channelBase+'/seasons.html':'#archive'}" data-route="archive">${t('seasons')}</a><button class="nav-help" data-help aria-label="${t('how')}">${t('how')}<span>${arrow}</span></button></nav><div class="header-tools"><span class="edition">${t('edition')}</span><label class="language-label"><span aria-hidden="true">◎</span><select id="language" aria-label="Language / Dil">${Object.entries(LOCALES).map(([id,l])=>`<option value="${id}" ${id===language?'selected':''}>${l.name}</option>`).join('')}</select></label></div>`;
   document.querySelector('footer').innerHTML = `<a class="brand" href="#live">birlikte.</a><span>${t('tagline')}</span><span>${t('prototype')}</span>${['http:','https:'].includes(location.protocol)?`<a href="${channelBase}/support.html">${t('supportTitle')}</a>`:''}`;
 }
 function home() {
@@ -56,6 +56,7 @@ function canvasPage() {
   paint(document.querySelector('#painting'));
 }
 function archive() {
+  if(['http:','https:'].includes(location.protocol)){location.replace(channelBase+'/seasons.html');return;}
   main.innerHTML = `<section class="hero"><div><span class="eyebrow">${t('archiveLabel')}</span><h1>${t('archiveTitle')}<br><em>${t('archiveAccent')}</em></h1></div><p>${t('archiveIntro')}</p></section><div class="topline"><h2>${t('collection')}</h2><span class="quiet">${t('sampleArchive')}</span></div><section class="archive-grid">${[0,1,2].map(i=>`<article class="game-card archive-card">${art('canvas')}<div class="card-info"><span class="eyebrow">${t('sampleSeason')} 0${i+1}</span><h2>${t('art'+i)}</h2><p>${t('sampleDate')}: ${dates()}<br>@birlikte.tuval · ${t('canvas')}</p><button class="text-button" data-season="${i}">${t('inspect')} ${arrow}</button></div></article>`).join('')}</section><p class="demo-banner">${t('collectionNotice')}</p>`;
   drawArt();
 }

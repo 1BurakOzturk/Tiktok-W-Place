@@ -106,3 +106,15 @@ Hediye ekonomisinin güncel kural incelemesi dış önkoşul olarak beklerken ba
 Dosya tabanlı üretim ayrı Node worker'da; en fazla iki iş ve 120 saniye sınırı. Aynı sezon işi birleştirilir ve aynı içerik çift kayıt üretmez. Hazırlık sırasında değişen içeriğe ait çıktı commit edilmez. Güncellik/onay ve dosya özeti her kamu dosyası isteğinde kontrol edilir. Eski sezona sonraki sezon aktifken hazırlanıp onay verilebilir. Yayıncı hesabı sezon sırasında saklanır; gecikmiş kapanışta yeniden başlatma onu silmez. Destekçi adları/hediye değeri veya para sıralaması üretilmez.
 
 Testler: PNG/GIF son kare eşliği, geri alma, idempotent üretim, onaysız erişim reddi, onayın kaldırılması, stale içerik, render hatası, worker çıktısı, yedek geri dönüşü, bozuk blob'un reddi ve onarımı, gecikmiş kapanışta hesap korunması. Arena PNG'si gerçekten üretildi ve dosya açılarak incelendi; test görselinin 1970 zamanı ve fixture hesabı sentetik saat testindendir. API ve altyapı var; ana koleksiyon ve moderatör inceleme arayüzü bir sonraki alt adımdır.
+
+## Aşama 9b — gerçek koleksiyon ve inceleme sayfası
+
+Beş dilli seasons.html gerçek onaylı kayıtları listeliyor; çoklu kökte kanalları birleştiriyor, ayrıntı kanalına özel kalıcı bağlantıda açılıyor. Tarih/saat ziyaretçi saat dilimine göre, kural metni oyun türüne göre gösteriliyor. PNG/GIF indirme, isteğe bağlı animasyon, sezon puanları ve paylaşım bağlantısı var. Destekçi tablosu doğrulanmış veri yokken üretilmiyor. Kısmi ağ hataları boş başarıyla gizlenmiyor.
+
+Owner arşiv panelinden PNG/GIF hazırlayıp özel önizlemeden inceleyebilir. GIF incelemesi kullanıcı açınca başlıyor. İnceleme kutusu ve güncel çıktı olmadan onay API'si reddediyor; moderator yayımlayamaz. Onay kaldırılınca dosya 404, yenilenen detay erişilemez duruma geçiyor. Eski oturumlar yeni sezon aktifken de incelemeye alınabilir.
+
+Yeni tarayıcı senaryoları: hazırlama→özel PNG/GIF→inceleme beyanı→onay→gerçek koleksiyon/detay/indirme→geri çekme; 320 px görünüm ve dil/link tercihi; aynı sezon kimliğine sahip iki kanalın ayrı linkleri; bir kanalda 503 olduğunda kısmi uyarı. Tasarım görüntüsü design/archive-public-390.png sentetik fixture hesabı ve bir saniyelik test sezonudur, gerçek yayın değildir.
+
+Aşama 9'un yazılım arşiv akışı tamamlandı. MP4 video, arena timelapse ve doğrulanmış destekçi sıralaması yok; tuval animasyonu GIF'tir. Gerçek yedi günlük sezon/pilot ve kamu barındırma henüz doğrulanmadı.
+
+Son doğrulama: `npm test` 56/56, `npm run test:ui` 10/10 başarılı; demo yeniden üretildi ve `git diff --check` temiz. Genel moderasyon API'sinden arşiv onayı/reddi kapatıldı; HTTP yayını yalnızca özel inceleme akışından geçer. Koleksiyonun son 100 kayıt sınırı dışındaki eski sezonun kalıcı bağlantısı da test edildi.

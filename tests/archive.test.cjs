@@ -36,3 +36,9 @@ test('corrupted artifact bytes are refused and regeneration repairs the cache',a
 test('creator is retained when the server closes an overdue season after restart',()=>{
  const store=new GameStore(':memory:');let now=0;const game=new Game({store,clock:()=>now,rules:{seasonMs:1000,roundMs:1000}});game.status('connected','tiktok','fixture_creator');now=2000;const restarted=new Game({store,clock:()=>now});assert.equal(restarted.snapshot().username,null);restarted.tick();assert.equal(restarted.snapshot().season.creator,'fixture_creator');store.close();
 });
+test('permanent metadata lookup still resolves a season older than the collection window',async()=>{
+ const f=fixture();f.close();const payload=JSON.stringify(f.game.export());
+ for(let i=0;i<101;i++){const id='history-'+i;f.store.db.prepare('INSERT INTO sessions(id,payload) VALUES(?,?)').run(id,payload);await prepareArchive(f.store,id);reviewArchive(f.game,id,'approve');f.store.db.prepare('UPDATE archives SET created=? WHERE session=?').run(i,id)}
+ assert.equal(listArchives(f.store).length,100);assert.equal(listArchives(f.store).some(a=>a.sessionId==='history-0'),false);
+ const server=createServer(f.game);await new Promise(r=>server.listen(0,'127.0.0.1',r));try{const data=await (await fetch('http://127.0.0.1:'+server.address().port+'/api/archives?sessionId=history-0')).json();assert.equal(data.archives[0].sessionId,'history-0')}finally{server.closeAllConnections();await new Promise(r=>server.close(r));f.store.close()}
+});

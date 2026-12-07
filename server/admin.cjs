@@ -42,13 +42,14 @@ function adminHandler(game,{ownerHash=process.env.ADMIN_PASSWORD_HASH,moderatorH
     const id=url.searchParams.get('sessionId')||game.store.session;
     const row=require('./archive.cjs').preparedArchive(game.store,id);
     if(!row){reply(res,404,{error:'Prepare archive first'});return true;}
-    res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'no-store'});res.end(Buffer.from(row.png));return true;
+    const gif=url.searchParams.get('asset')==='gif';if(gif&&!row.gif){reply(res,404,{error:'No timelapse'});return true;}res.writeHead(200,{'Content-Type':gif?'image/gif':'image/png','Cache-Control':'no-store'});res.end(Buffer.from(gif?row.gif:row.png));return true;
    }
    if(req.headers['x-csrf-token']!==session.csrf){reply(res,403,{error:'CSRF token rejected'});return true;}
    if(req.method==='POST'&&['/api/admin/archive-prepare','/api/admin/archive-review'].includes(url.pathname)){
     if(session.role!=='owner'){reply(res,403,{error:'Owner role required'});return true;}
     if(!game.store)throw Error('Storage required');const body=await jsonBody(req);const id=body.sessionId||game.store.session;
     const archive=require('./archive.cjs');
+    if(url.pathname.endsWith('-review')&&body.decision==='approve'&&(body.reviewed!==true||!archive.preparedArchive(game.store,id)))throw Error('Review current artifacts first');
     reply(res,200,url.pathname.endsWith('-prepare')?{ok:true,metadata:await archive.prepareArchive(game.store,id)}:archive.reviewArchive(game,id,body.decision));return true;
    }
    if(req.method==='POST'&&['/api/admin/configuration-draft','/api/admin/configuration-activate'].includes(url.pathname)){
@@ -62,7 +63,7 @@ function adminHandler(game,{ownerHash=process.env.ADMIN_PASSWORD_HASH,moderatorH
     sessions.delete(token);res.setHeader('Set-Cookie',`birlikte_admin=; Path=${cookiePath}; HttpOnly; SameSite=Strict; Max-Age=0`);reply(res,200,{ok:true});return true;
    }
    if(req.method==='POST'&&url.pathname==='/api/admin/moderate'){
-    const body=await jsonBody(req);if(['approve','reject'].includes(body.action)&&session.role!=='owner'){reply(res,403,{error:'Owner role required'});return true;}
+    const body=await jsonBody(req);if(['approve','reject'].includes(body.action)){reply(res,403,{error:'Use the archive review endpoint'});return true;}
     game.moderate(body,session.role);reply(res,200,{ok:true,moderation:game.privateModeration()});return true;
    }
    reply(res,404,{error:'Unknown admin operation'});return true;

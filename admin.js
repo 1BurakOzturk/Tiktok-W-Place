@@ -15,14 +15,39 @@ function render(){
  document.documentElement.lang=lang;
  root.innerHTML=`<span class="eyebrow">${t('adminTitle')}</span><h1>${t('adminTitle')}</h1><p id="admin-message" role="status" aria-live="polite"></p>`;
  if(!session){root.insertAdjacentHTML('beforeend',`<form id="login" class="panel admin-form"><label>${t('adminRole')}<select name="role"><option value="owner">${t('adminOwner')}</option><option value="moderator">${t('adminModerator')}</option></select></label><label>${t('adminPassword')}<input name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required></label><button class="primary">${t('adminLogin')}</button></form>`);return;}
- root.insertAdjacentHTML('beforeend',`<div class="topline"><span>${t('adminRole')}: ${t(session.role==='owner'?'adminOwner':'adminModerator')}</span><button class="secondary" id="logout">${t('adminLogout')}</button></div><p id="moderation-summary"></p><form id="moderate" class="panel admin-form"><label>${t('adminAction')}<select id="action" name="action">${['pause','resume','ban','unban','lock','unlock','undo',...(session.role==='owner'?['approve','reject']:[])].map(k=>`<option value="${k}">${t('admin_'+k)}</option>`).join('')}</select></label><div id="action-fields"></div><button class="primary">${t('adminApply')}</button></form><section class="panel" style="margin-top:20px"><h2>${t('adminHistory')}</h2><pre id="history" class="admin-history"></pre></section>`);
+ root.insertAdjacentHTML('beforeend',`<div class="topline"><span>${t('adminRole')}: ${t(session.role==='owner'?'adminOwner':'adminModerator')}</span><button class="secondary" id="logout">${t('adminLogout')}</button></div><p id="moderation-summary"></p><form id="moderate" class="panel admin-form"><label>${t('adminAction')}<select id="action" name="action">${['pause','resume','ban','unban','lock','unlock','undo'].map(k=>`<option value="${k}">${t('admin_'+k)}</option>`).join('')}</select></label><div id="action-fields"></div><button class="primary">${t('adminApply')}</button></form><section class="panel" style="margin-top:20px"><h2>${t('adminHistory')}</h2><pre id="history" class="admin-history"></pre></section>`);
  document.querySelector('#moderation-summary').textContent=`${t('adminAction')}: ${t(session.moderation.paused?'admin_pause':'admin_resume')} · ${session.moderation.review}`;
  document.querySelector('#history').textContent=JSON.stringify(session.moderation.audit,null,2);
  const connection=document.createElement('p');
  const status=session.state.status;const statusKey=status==='connected'?'connected':status==='connecting'?'connecting':status==='reconnecting'?'reconnecting':status==='error'?'connectionError':status==='disconnected'?'disconnected':'connectionOff';
  connection.textContent=t(statusKey);root.prepend(connection);
  const overlay=document.createElement('a');overlay.className='secondary';overlay.href=channelBase+'/overlay.html?lang='+lang;overlay.target='_blank';overlay.rel='noopener noreferrer';overlay.textContent=t('broadcastView');root.prepend(overlay);
- document.querySelector('#action').onchange=fields;fields();requestsPanel();configurationPanel();
+ document.querySelector('#action').onchange=fields;fields();requestsPanel();configurationPanel();archivePanel();
+}
+function archivePanel(){
+ document.querySelector('#archive-panel')?.remove();
+ if(!session.archives?.length)return;
+ const section=document.createElement('section');section.id='archive-panel';section.className='panel archive-review';const heading=document.createElement('h2');heading.textContent=t('archiveReview');section.append(heading);const info=document.createElement('p');info.textContent=t('archivePreparedNotice');section.append(info);
+ for(const candidate of session.archives){
+  const card=document.createElement('section');card.className='archive-review';card.dataset.archiveSession=candidate.sessionId;
+  const title=document.createElement('h3');title.textContent=candidate.sessionId+' · '+t('archive_'+candidate.review);card.append(title);
+  if(session.role==='owner'){
+   const prepare=document.createElement('button');prepare.type='button';prepare.className='secondary';prepare.textContent=t('archivePrepare');prepare.dataset.prepareArchive=candidate.sessionId;
+   prepare.onclick=async()=>{prepare.disabled=true;message(t('archivePreparing'));try{await api('archive-prepare',{sessionId:candidate.sessionId});session=await api('session');render();message(t('adminDone'))}catch(error){message(error.message)}finally{if(prepare.isConnected)prepare.disabled=false}};card.append(prepare);
+  }
+  if(candidate.ready){
+   const image=document.createElement('img');image.src=channelBase+'/api/admin/archive-preview?sessionId='+encodeURIComponent(candidate.sessionId);image.alt=candidate.sessionId;card.append(image);
+   if(candidate.timelapseFrames>0){const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent=t('playTimelapse');details.append(summary);details.ontoggle=()=>{if(details.open&&!details.querySelector('img')){const gif=document.createElement('img');gif.src=channelBase+'/api/admin/archive-preview?asset=gif&sessionId='+encodeURIComponent(candidate.sessionId);gif.alt=t('playTimelapse');details.append(gif)}};card.append(details);}
+   if(session.role==='owner'){
+    const form=document.createElement('form');form.className='admin-form';form.dataset.archiveReview=candidate.sessionId;
+    const label=document.createElement('label');label.className='review-check';const check=document.createElement('input');check.type='checkbox';check.name='reviewed';label.append(check,document.createTextNode(t('archiveInspect')));form.append(label);
+    const buttons=document.createElement('div');buttons.className='review-buttons';for(const decision of ['approve','reject']){const b=document.createElement('button');b.type='submit';b.name='decision';b.value=decision;b.className=decision==='approve'?'primary':'secondary';b.textContent=t('admin_'+decision);buttons.append(b)}form.append(buttons);card.append(form);
+   }
+  }
+  if(candidate.ready&&candidate.review==='approved'){const link=document.createElement('a');link.href=channelBase+'/seasons.html?'+new URLSearchParams({season:candidate.sessionId,lang});link.className='text-button';link.textContent=t('inspect');card.append(link)}
+  section.append(card);
+ }
+ root.append(section);
 }
 function configurationPanel(){
  if(!session.configuration)return;
@@ -70,10 +95,11 @@ function fields(){
  }
 }
 root.addEventListener('submit',async event=>{
- event.preventDefault();const form=event.target;const button=form.querySelector('button');button.disabled=true;
+ event.preventDefault();const form=event.target;const button=event.submitter||form.querySelector('button');button.disabled=true;
  try{
   const data=Object.fromEntries(new FormData(form));
   if(form.id==='login'){const password=form.elements.password.value;form.elements.password.value='';session=await api('login',{role:data.role,password});session=await api('session');}
+  else if(form.dataset.archiveReview){const decision=event.submitter?.value;if(decision==='approve'&&data.reviewed!=='on')throw Error(t('archiveReviewRequired'));await api('archive-review',{sessionId:form.dataset.archiveReview,decision,reviewed:data.reviewed==='on'});session=await api('session');}
   else if(form.id==='configuration-draft'){
    const config={labels:Object.fromEntries(Object.keys(LOCALES).map(l=>[l,data['label-'+l]])),sessionId:data.sessionId,mode:data.mode,source:data.source,theme:data.themeId==='custom'?JSON.parse(data.themeJson):data.themeId};
    if(data.username.trim())config.username=data.username.trim().replace(/^@/,'');
@@ -94,7 +120,7 @@ let statusRefreshBusy=false;
 setInterval(async()=>{
  if(!session||document.hidden||statusRefreshBusy)return;
  statusRefreshBusy=true;
- try{const fresh=await api('session');if(session){session.state=fresh.state;const button=document.querySelector('#configuration-activate button');if(button)button.disabled=fresh.state.season.status!=='closed';}}
+ try{const expected=session.csrf;const fresh=await api('session');if(session&&session.csrf===expected){session.state=fresh.state;if(JSON.stringify(session.archives)!==JSON.stringify(fresh.archives)){session.archives=fresh.archives;archivePanel();}const button=document.querySelector('#configuration-activate button');if(button)button.disabled=fresh.state.season.status!=='closed';}}
  catch{if(!session)render()}
  finally{statusRefreshBusy=false}
 },10000);

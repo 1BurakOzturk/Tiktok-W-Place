@@ -13,7 +13,7 @@ Son güncelleme: 6 Aralık 2026. Bu belge tamamlanan prototipi, kalan işleri ve
 - Aşama 7a uygulandı: tema JSON’u, bayrak/hayvan seçenekleri, çok dilli alias ve sezon izolasyonu.
 - Aşama 7b çoklu kanal, 7c dikey yayın ve 7d panelden sonraki sezon taslağı uygulandı; ilk kanal ekleme/silme dosyayla yapılır.
 - Aşama 8 hediye modeli güncel uygunluk incelemesini bekliyor; ücretli oy gücü kapalı.
-- Aşama 9a arşiv üretimi/erişim kapısı uygulandı; koleksiyon/inceleme arayüzü sırada.
+- Aşama 9a/9b PNG/GIF arşivi, koleksiyon ve inceleme arayüzü uygulandı; gerçek sezon/pilot bekliyor.
 - Aşama 10 yük, yayınlama ve gerçek pilot açık.
 - Ayrıntılı kanıtlar: [PROGRESS.md](PROGRESS.md).
 

@@ -72,10 +72,10 @@ function approvedArchive(store,session){
  const state=load(store,session);return state.moderation?.review==='approved'?preparedArchive(store,session):null;
 }
 function listArchives(store){
- const result=[];for(const row of store.db.prepare('SELECT session FROM archives ORDER BY created DESC LIMIT 100').all()){try{const state=load(store,row.session);if(state.moderation?.review!=='approved')continue;const archive=store.db.prepare('SELECT fingerprint,metadata FROM archives WHERE session=?').get(row.session);if(archive.fingerprint===fingerprint(store,row.session,state))result.push(JSON.parse(archive.metadata))}catch{}}return result;
+ const result=[];for(const row of store.db.prepare("SELECT a.session FROM archives a JOIN sessions s ON s.id=a.session WHERE json_extract(s.payload,'$.state.season.status')='closed' AND json_extract(s.payload,'$.state.moderation.review')='approved' ORDER BY a.created DESC LIMIT 100").all()){try{const state=load(store,row.session);if(state.moderation?.review!=='approved')continue;const archive=store.db.prepare('SELECT fingerprint,metadata FROM archives WHERE session=?').get(row.session);if(archive.fingerprint===fingerprint(store,row.session,state))result.push(JSON.parse(archive.metadata))}catch{}}return result;
 }
 function candidates(store){
- return store.db.prepare("SELECT id,payload FROM sessions WHERE json_extract(payload,'$.state.season.status')='closed' ORDER BY rowid DESC LIMIT 100").all().map(row=>{const state=JSON.parse(row.payload).state,artifact=store.db.prepare('SELECT fingerprint FROM archives WHERE session=?').get(row.id);return {sessionId:row.id,review:state.moderation?.review||'pending',ready:artifact?.fingerprint===fingerprint(store,row.id,state),mode:state.mode}});
+ return store.db.prepare("SELECT id,payload FROM sessions WHERE json_extract(payload,'$.state.season.status')='closed' ORDER BY rowid DESC LIMIT 100").all().map(row=>{const state=load(store,row.id),artifact=store.db.prepare('SELECT fingerprint,metadata FROM archives WHERE session=?').get(row.id);return {sessionId:row.id,review:state.moderation?.review||'pending',ready:artifact?.fingerprint===fingerprint(store,row.id,state),mode:state.mode,timelapseFrames:artifact?JSON.parse(artifact.metadata).timelapseFrames:0}});
 }
 function reviewArchive(game,session,decision){
  if(!['approve','reject'].includes(decision))throw Error('Invalid review');
@@ -91,7 +91,7 @@ function archiveHandler(game){return (req,res,url)=>{
  if(!url.pathname.startsWith('/api/archives')&&url.pathname!=='/api/archive-file')return false;
  if(req.method!=='GET'){res.writeHead(405);res.end();return true;}
  if(!game.store){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({archives:[]}));return true;}
- if(url.pathname==='/api/archives'){res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({archives:listArchives(game.store)}));return true;}
+ if(url.pathname==='/api/archives'){res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({archives:url.searchParams.has('sessionId')?(()=>{try{const row=approvedArchive(game.store,url.searchParams.get('sessionId'));return row?[JSON.parse(row.metadata)]:[]}catch{return []}})():listArchives(game.store)}));return true;}
  let match=url.pathname.match(/^\/api\/archives\/([a-zA-Z0-9_-]{1,64})\/([a-f0-9]{64})\/(final.png|timelapse.gif)$/);
  if(url.pathname==='/api/archive-file'){const id=url.searchParams.get('sessionId'),hash=url.searchParams.get('fingerprint'),asset=url.searchParams.get('asset');match=id&&id.length<=160&&/^[a-f0-9]{64}$/.test(hash||'')&&['final.png','timelapse.gif'].includes(asset)?[null,id,hash,asset]:null;}
  try{const row=match&&approvedArchive(game.store,match[1]);if(!row||row.fingerprint!==match[2])throw Error('Private artifact');const gif=match[3]==='timelapse.gif';const bytes=gif?row.gif:row.png;if(!bytes)throw Error('No artifact');res.writeHead(200,{'Content-Type':gif?'image/gif':'image/png','Cache-Control':'no-store'});res.end(Buffer.from(bytes));}

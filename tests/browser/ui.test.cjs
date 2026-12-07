@@ -21,10 +21,11 @@ test('responsive languages, real clipboard paths, fallback and live updates', {t
    for(const lang of ['tr','en','es','pt','id']){
     await page.selectOption('#language',lang);
     for(const route of ['live','arena','canvas','archive']){
-     await page.goto(base+'/#'+route);await page.locator('h1').waitFor();
+     await page.goto(route==='archive'?base+'/seasons.html':base+'/#'+route);await page.locator('h1').waitFor();
      assert.equal(await page.locator('html').getAttribute('lang'),lang);
      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`${lang}/${route}/${width}`);routeChecks++;
     }
+    await page.goto(base);
    }
    await page.reload();assert.equal(await page.locator('html').getAttribute('lang'),'id');
    await ctx.close();
