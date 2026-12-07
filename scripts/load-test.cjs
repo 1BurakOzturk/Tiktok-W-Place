@@ -3,12 +3,14 @@ const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 if(process.argv[2]==='--worker'){
  const {GameStore}=require('../server/store.cjs'),{Game}=require('../server/game.cjs'),{createServer}=require('../server/index.cjs');
  const store=new GameStore(process.argv[3],{session:'load-test'}),game=new Game({store,mode:process.argv[4]}),server=createServer(game,{ownerHash:'',moderatorHash:''});
- const memory=setInterval(()=>process.send?.({memory:process.memoryUsage().rss}),10000);memory.unref();
+ const lag=require('node:perf_hooks').monitorEventLoopDelay({resolution:20});lag.enable();
+ const sample=()=>{const usage=process.memoryUsage(),cpu=process.cpuUsage(),loopDelay=lag.count?{p99Ms:lag.percentile(99)/1e6,maxMs:lag.max/1e6,resolutionMs:20}:null;lag.reset();return {memory:usage.rss,usage,cpu,loopDelay}};
+ const memory=setInterval(()=>process.send?.(sample()),10000);memory.unref();
  process.on('message',message=>{
   if(message.event){try{const result=game.ingest(message.event);process.send({ack:message.seq,accepted:result.accepted})}catch{process.send({failure:'ingest-failed'})}}
-  if(message.stop){clearInterval(memory);server.closeAllConnections();server.close(()=>{store.close();process.disconnect()})}
+  if(message.stop){clearInterval(memory);lag.disable();server.closeAllConnections();server.close(()=>{store.close();process.disconnect()})}
  });
- process.on('disconnect',()=>process.exit());server.listen(0,'127.0.0.1',()=>process.send({port:server.address().port,memory:process.memoryUsage().rss}));
+ process.on('disconnect',()=>process.exit());server.listen(0,'127.0.0.1',()=>process.send({port:server.address().port,...sample()}));
 }else main().catch(error=>{console.error(error.message);process.exitCode=1});
 async function main(){
  const {fork}=require('node:child_process');
@@ -23,7 +25,7 @@ async function main(){
  child.on('message',message=>{
   if(message.failure)fail(message.failure);
   if(message.ack){if(message.accepted)accepted++;else fail('event-rejected')}
-  if(message.memory){peakRss=Math.max(peakRss,message.memory);memory.push({elapsedMs:start?Date.now()-start:0,rss:message.memory})}
+  if(message.memory){peakRss=Math.max(peakRss,message.memory);memory.push({elapsedMs:start?Date.now()-start:0,rss:message.memory,usage:message.usage,cpu:message.cpu,loopDelay:message.loopDelay})}
  });
  const startedAt=new Date().toISOString();let progressTimer,producer;
  const snapshot=()=>({startedAt,mode,seconds,viewers,eventsPerSecond:rate,sent,accepted,received,expectedDeliveries:sent*viewers,pending:pending.size,peakWorkerRssBytes:peakRss,memorySamples:memory,failure});

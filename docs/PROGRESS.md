@@ -158,3 +158,9 @@ Doğrulama: 65/65 Node testi ve 10/10 tarayıcı testi başarılı; `git diff --
 Başlangıç commit'i 68a0457 olan koşu tamamlandı: 100 yerel SSE okuyucusu, 36.000 kabul edilmiş olay, 3.600.000 eksiksiz teslimat, 30 dk 7,612 sn, gerçekleşen 19,916 olay/sn, p95 10 ms/p99 19 ms. Hız/gecikme/sıra/teslimat kontrolleri geçti. RSS 36,23→173,84 MiB (tepe 174,30); uzun süreli bellek kararlılığı kanıtı sayılmadı. Ham JSON ve bellek grafiği rapora eklendi.
 
 Kaynak ve yedekten yeni dosyaya geri açılan SQLite bütünlüğü, 36.000 event/action ve tekrar olay reddi ayrıca doğrulandı. Ayrıntılar [ölçüm raporunda](reports/2026-12-07-arena-load.md). Testin başında aynı makinede kısa testler de çalıştı; gerçek TikTok, tuval yükü, çoklu toplam kapasite veya 24 saat sonucu değildir. Önceden çalışan worker, sonraki başlangıç düzeltmesinden etkilenmedi. Rapor JSON'u, disk sayımları, geri dönüş sonucu ve üretilen grafiğin görsel kontrolü tamamlandı; `git diff --check` temiz.
+
+## Uzun koşu için ayrıntılı worker ölçümleri
+
+Sonraki yük/dayanıklılık koşularında RSS'ye ek olarak heap, external/ArrayBuffer, birikimli worker CPU ve 10 saniyelik pencerelerde olay döngüsü p99/max ölçülüyor. 20 ms histogram çözünürlüğü ve pencere sınırı açıkça belgelendi. Bunlar test aracının ölçümleridir; kamu API'sine özel metrik/donanım bilgisi eklenmedi. Başlamış tuval koşusu eski araç sürümüyle devam ediyor; yeni alanlar o rapora uydurulmayacak.
+
+Doğrulama: 65/65 Node testi başarılı. Ayrı 11 saniyelik araç kontrolünde 55 olay/165 teslimat eksiksiz; ikinci periyodik örneğin gerçek heap/CPU ve sonlu loop p99/max değerleri ayrıca doğrulandı. `git diff --check` temiz. Uygulama arayüzü değişmedi; bu adımda tarayıcı paketi tekrar çalıştırılmadı.

@@ -30,7 +30,7 @@ Gecikme ana süreçteki gönderim zamanından IPC, SQLite commit ve yerel SSE ok
 
 ![Server RSS zaman serisi](2026-12-07-arena-memory.png)
 
-RSS ilk bölümde dalgalanarak ve basamaklar halinde büyüdü; yaklaşık 11. dakikadan sonra 167–174 MiB aralığında seyretti. Bu örnekler heap kullanımını/GC'yi ayrı ölçmediği için neden hakkında kesin karar verilmez. “Bellek sızıntısı yok” veya haftalık kararlılık sonucu çıkarılmaz. Daha uzun koşuda heap/external bellek örnekleri de alınmalıdır.
+Tablodaki tepe, 10 saniye aralıklı örneklerin en büyüğüdür; aradaki anlık tepeyi garanti etmez. RSS ilk bölümde dalgalanarak ve basamaklar halinde büyüdü; yaklaşık 11. dakikadan sonra 167–174 MiB aralığında seyretti. Bu örnekler heap kullanımını/GC'yi ayrı ölçmediği için neden hakkında kesin karar verilmez. “Bellek sızıntısı yok” veya haftalık kararlılık sonucu çıkarılmaz. Daha uzun koşuda heap/external bellek örnekleri de alınmalıdır.
 
 ## Disk ve yedekten geri dönüş
 
