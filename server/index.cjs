@@ -2,31 +2,36 @@ const http=require('node:http');
 const fs=require('node:fs/promises');
 const path=require('node:path');
 const {Game}=require('./game.cjs');
+const {healthHandler,safeHandler}=require('./health.cjs');
 const root=path.resolve(__dirname,'..');
 const publicFiles=new Set(['index.html','style.css','app.js','commands.js','locales.js','design/birlikte-demo.html','admin.html','admin.js','support.html','support.js','overlay.html','overlay.js','overlay.css','pixel-art.js','seasons.html','seasons.js']);
 function createServer(game,adminOptions){
+ const handleHealth=healthHandler(()=>[game]);
  const handleAdmin=require('./admin.cjs').adminHandler(game,adminOptions);
  const handleRequests=require('./requests.cjs').requestHandler(game);
  const handleArchive=require('./archive.cjs').archiveHandler(game);
  const cleanupTimer=setInterval(()=>game.store?.purgeRequests(Date.now()),3600000);cleanupTimer.unref();
  const clients=new Set();
  const clockTimer=setInterval(()=>game.tick(),1000);clockTimer.unref();
- const send=state=>{for(const res of clients){if(res.writableLength>1e6){res.destroy();clients.delete(res);continue}res.write(`data: ${JSON.stringify(state)}\n\n`);}};
+ const writeFrame=(res,frame)=>{if(res.writableLength>1e6){res.destroy();clients.delete(res);return}res.write(frame)};
+ const send=state=>{const frame=`data: ${JSON.stringify(state)}\n\n`;for(const res of clients)writeFrame(res,frame)};
  game.on('change',send);
- const server=http.createServer(async(req,res)=>{
+ const server=http.createServer(safeHandler(async(req,res)=>{
   const url=new URL(req.url,'http://localhost');
   res.setHeader('X-Content-Type-Options','nosniff');
+  if(handleHealth(req,res,url))return;
   if(await handleAdmin(req,res,url))return;
   if(await handleRequests(req,res,url))return;
   if(handleArchive(req,res,url))return;
   if(url.pathname==='/api/archive'&&req.method==='GET'){const state=game.snapshot();if(state.season.status!=='closed'||state.moderation.review!=='approved'){res.writeHead(404);return res.end()}res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});return res.end(JSON.stringify(state));}
   if(req.method!=='GET'){res.writeHead(405);return res.end();}
-  if(url.pathname==='/api/state'){res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});return res.end(JSON.stringify(game.snapshot()));}
+  if(url.pathname==='/api/state'){const body=JSON.stringify(game.snapshot());res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});return res.end(body);}
   if(url.pathname==='/api/events'){
    if(clients.size>=100){res.writeHead(503);return res.end();}
+   const frame=`data: ${JSON.stringify(game.snapshot())}\n\n`;
    res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache','Connection':'keep-alive','X-Accel-Buffering':'no'});
-   res.write(`data: ${JSON.stringify(game.snapshot())}\n\n`);clients.add(res);
-   const timer=setInterval(()=>res.write(': heartbeat\n\n'),15000);
+   res.write(frame);clients.add(res);
+   const timer=setInterval(()=>writeFrame(res,': heartbeat\n\n'),15000);
    req.on('close',()=>{clearInterval(timer);clients.delete(res)});return;
   }
   const name=url.pathname==='/'?'index.html':url.pathname.slice(1);
@@ -35,7 +40,7 @@ function createServer(game,adminOptions){
   }
   if(!publicFiles.has(name)){res.writeHead(404);return res.end('Not found');}
   try{const data=await fs.readFile(path.join(root,name));res.writeHead(200,{'Content-Type':name.endsWith('.html')?'text/html; charset=utf-8':name.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8','Cache-Control':'no-cache'});res.end(data)}catch{res.writeHead(500);res.end('Unavailable')}
- });
+ }));
  server.on('close',()=>{clearInterval(cleanupTimer);clearInterval(clockTimer);game.off('change',send);for(const res of clients)res.end()});return server;
 }
 async function start(){

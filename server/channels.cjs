@@ -80,8 +80,11 @@ function createChannelServer(input,{dataDir=path.resolve('.runtime/channels'),ad
   authorize([...channels.values()].map(c=>c.config));
   for(const item of channels.values())startSource(item);
  }catch(error){cleanup();throw error}
- const server=http.createServer((req,res)=>{
+ const {healthHandler,safeHandler}=require('./health.cjs');
+ const handleHealth=healthHandler(()=>closed?[]:[...channels.values()].map(c=>c.game));
+ const server=http.createServer(safeHandler((req,res)=>{
   const url=new URL(req.url,'http://localhost');res.setHeader('X-Content-Type-Options','nosniff');
+  if(handleHealth(req,res,url))return;
   if(url.pathname==='/api/channels'){
    if(req.method!=='GET'){res.writeHead(405);return res.end()}
    const list=[...channels].map(([id,{config,game}])=>{const state=game.snapshot();return {id,labels:config.labels,mode:state.mode,theme:state.theme,source:config.source,status:state.status,username:state.username,season:state.season}});
@@ -97,7 +100,7 @@ function createChannelServer(input,{dataDir=path.resolve('.runtime/channels'),ad
    res.writeHead(302,{Location:`/c/${channel.config.id}${url.pathname}`});return res.end();
   }else if(url.pathname.startsWith('/api/admin/')||url.pathname.startsWith('/api/requests')){res.writeHead(404);return res.end();}
   channel.child.emit('request',req,res);
- });
+ }));
  server.channels=channels;server.on('close',cleanup);server.cleanup=cleanup;return server;
 }
 module.exports={validateChannels,createChannelServer};

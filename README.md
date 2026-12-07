@@ -185,3 +185,7 @@ Sezon ayrıntısında tarih aralığı (ziyaretçinin tarayıcı saat dilimiyle)
 Owner panelindeki **Sezon arşivi incelemesi**, kapanmış eski sezonları da listeler. Hazırla düğmesi çıktıları özel alanda üretir. PNG önizlemesi ve GIF incelemesi yalnızca yetkili oturumdadır. Yayımla onayı için güncel çıktı ve bütün görsellerin incelendiğini belirten kutu gerekir; bu, kişinin beyanıdır, otomatik içerik denetimi değildir. Moderator önizleyebilir ancak hazırlama/onay yetkisi owner'dadır. Onay kaldırılırsa koleksiyon ve dosya erişimi kapanır. Eski genel moderasyon menüsündeki onay seçenekleri bu inceleme bölümüne taşındı.
 
 Kalıcı sayfa örneği: `/c/KANAL/seasons.html?season=SEZON&lang=tr`. Bu adresi paylaşmak dağıtım ortamına erişim yetkisi vermez; kişisel Cloud önizlemesi kamu sitesi değildir. Kamu paylaşımı HTTPS barındırma adımına bağlıdır.
+
+### İşletim ve sağlık kontrolü
+
+`GET /healthz` HTTP canlılığını, `GET /readyz` sezon/SQLite oturumunun okunabilirliğini kontrol eder. Çoklu kanalda kök readiness tüm kanalları kapsar; `/c/ID/readyz` kanal özelindedir. Bu sonuç gerçek TikTok, disk yazma veya yedek başarısı anlamına gelmez. HTTPS, süreç yönetimi, SSE proxy ayarı ve yedekten dönüş sırası [işletim taslağında](docs/OPERATIONS.md). Henüz üretim barındırması kurulmadı.

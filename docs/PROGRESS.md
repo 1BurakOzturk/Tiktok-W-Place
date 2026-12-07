@@ -118,3 +118,11 @@ Yeni tarayıcı senaryoları: hazırlama→özel PNG/GIF→inceleme beyanı→on
 Aşama 9'un yazılım arşiv akışı tamamlandı. MP4 video, arena timelapse ve doğrulanmış destekçi sıralaması yok; tuval animasyonu GIF'tir. Gerçek yedi günlük sezon/pilot ve kamu barındırma henüz doğrulanmadı.
 
 Son doğrulama: `npm test` 56/56, `npm run test:ui` 10/10 başarılı; demo yeniden üretildi ve `git diff --check` temiz. Genel moderasyon API'sinden arşiv onayı/reddi kapatıldı; HTTP yayını yalnızca özel inceleme akışından geçer. Koleksiyonun son 100 kayıt sınırı dışındaki eski sezonun kalıcı bağlantısı da test edildi.
+
+## Aşama 10a — sağlık kontrolü ve HTTP dayanıklılığı
+
+`/healthz` ve `/readyz`, çoklu kanal kök toplaması ve kanal özelinde kontroller eklendi. Liveness veritabanı erişimi bozukken 200 kalır; readiness 503 döner. Kamu yanıtları exception, hesap veya dosya yolu taşımaz. Beklenmeyen async HTTP hatası artık genel 500 döndürür; başlamış yanıt güvenli biçimde kapatılır. Durum/SSE ilk çıktısı başlıklar gönderilmeden önce hazırlanır. SSE çerçevesi yayın başına bir kez serialize edilir; heartbeat de yavaş istemci kuyruğu sınırına tabidir.
+
+100 eşzamanlı SSE istemcisine gerçek HTTP üzerinden aynı güncelleme ulaştı; 101. bağlantı reddedildi ve ayrılan bağlantının kontenjanı geri açıldı. Bu kısa kapasite kontrolü 30 dakikalık yük veya 24 saat dayanıklılık testi yerine geçmez. İşletim taslağı eklendi; gerçek HTTPS, barındırma, alarm ve yedek zamanlayıcısı kurulmuş değildir.
+
+Doğrulama: 59/59 Node testi ve 10/10 tarayıcı testi başarılı; `git diff --check` temiz. Kasıtlı HTTP hata senaryosundaki sabit hata kaydı beklenen davranıştır. Testin tekrar ürettiği zamanlayıcı kaynaklı ekran görüntüsü değişimleri bu işlev değişikliğine dahil edilmedi.

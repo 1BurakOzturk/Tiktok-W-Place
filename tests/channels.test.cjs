@@ -9,6 +9,7 @@ test('channel routes isolate state, event IDs, moderation, cookies and SSE',asyn
  const server=createChannelServer(config(),{dataDir:dir,adminOptions:{ownerHash:passwordHash(password)}});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
  try{
  const list=await (await fetch(base+'/api/channels')).json();assert.equal(list.channels.length,2);assert.equal(list.channels[1].theme.id,'animals');
+ assert.equal((await fetch(base+'/healthz')).status,200);assert.equal((await fetch(base+'/readyz')).status,200);assert.equal((await fetch(base+'/c/flags/readyz')).status,200);
  assert.equal((await fetch(base+'/c/missing/api/state')).status,404);assert.equal((await fetch(base+'/api/admin/session')).status,404);
  const a=server.channels.get('flags').game,b=server.channels.get('animals').game;
  assert.equal(a.ingest({type:'chat',id:'same',userId:'same',text:'!vote tr'}).accepted,true);assert.equal(b.ingest({type:'chat',id:'same',userId:'same',text:'!oy kedi'}).accepted,true);
@@ -17,6 +18,7 @@ test('channel routes isolate state, event IDs, moderation, cookies and SSE',asyn
  assert.equal((await fetch(base+'/c/animals/api/admin/session',{headers:{Cookie}})).status,401);
  await fetch(base+'/c/flags/api/admin/moderate',{method:'POST',headers:{Cookie,Origin:base,'Content-Type':'application/json','X-CSRF-Token':token.csrf},body:JSON.stringify({action:'pause'})});assert.equal(a.snapshot().moderation.paused,true);assert.equal(b.snapshot().moderation.paused,false);
  const controller=new AbortController();const stream=await fetch(base+'/c/animals/api/events',{signal:controller.signal});const reader=stream.body.getReader();await reader.read();b.status('simulating','simulation');const text=new TextDecoder().decode((await reader.read()).value);assert.ok(text.includes('"id":"animals"'));assert.ok(!text.includes('"id":"flags"'));controller.abort();
+ server.cleanup();assert.equal((await fetch(base+'/readyz')).status,503);assert.equal((await fetch(base+'/healthz')).status,200);
  }finally{server.closeAllConnections();await new Promise(r=>server.close(r))}
 });
 test('TikTok channels require an explicit runtime opt-in',()=>{
