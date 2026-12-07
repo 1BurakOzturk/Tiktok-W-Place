@@ -140,3 +140,7 @@ Tek komutla her kaynak için SQLite tutarlı kopyası, kopya bütünlük kontrol
 30 dakikalık arena yük ölçümü ayrı test verisinde sürüyor; bu geliştirme sırasında aynı makinede kısa Node testleri de çalıştığından sonuç değerlendirmesinde bu eşzamanlı çalışma belirtilecektir. Ara kontrol (~100 saniye): 1.991 olay/199.100 teslimat, bekleyen yok, raporlanan hata yok. Bu bir final dayanıklılık sonucu değildir.
 
 Yedek aracı doğrulaması: `npm test` 64/64 başarılı ve `git diff --check` temiz. UI değişmediği için bu adımda tarayıcı paketi tekrar çalıştırılmadı.
+
+## Gerçek cihaz ve pilot kayıt hazırlığı
+
+Pano içeriğini başka bir metin alanına yapıştırarak doğrulama, beş dilin aynı hak sınırı, fiziksel mobil/ekran okuyucu, TikTok'a geçiş, ağ dönüşü, OBS örtüşmesi, arşiv geri çekme ve kısa pilot ölçümleri için doldurulacak kabul formu eklendi. Formun tüm gerçek cihaz/hesap/operatör alanları bekliyor; bu belge testlerin yapıldığı veya üretime hazır olunduğu anlamına gelmez. Doküman değişikliği `git diff --check` ile kontrol edildi; uygulama değişmedi.

@@ -131,3 +131,5 @@ npm run build:demo
 ```
 
 Node testleri ve tarayıcı testleri ayrı raporlanır. CI'da başarısızlık testleri devre dışı bırakarak kapatılmaz. Gerçek LIVE, iOS/Safari, yük ve üretim testleri bu komutlara dahil değildir.
+
+Gerçek cihaz, OBS ve gözetimli kısa pilot için doldurulacak kayıt: [PILOT-ACCEPTANCE.md](PILOT-ACCEPTANCE.md). Bu bir test formudur; satırların hiçbiri gerçek cihazda henüz çalıştırılmış sayılmaz.
