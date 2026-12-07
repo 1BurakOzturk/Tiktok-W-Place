@@ -1,0 +1,103 @@
+{
+  "startedAt": "2026-12-07T15:27:03.473Z",
+  "mode": "canvas",
+  "workload": "alternating-canvas-passes",
+  "seconds": 32,
+  "viewers": 1,
+  "eventsPerSecond": 100,
+  "sent": 3200,
+  "accepted": 3200,
+  "changedPaintActions": 3200,
+  "received": 3200,
+  "receivedBodyBytes": 2131364,
+  "expectedDeliveries": 3200,
+  "pending": 0,
+  "peakWorkerRssBytes": 212078592,
+  "memorySamples": [
+    {
+      "elapsedMs": 0,
+      "rss": 38219776,
+      "usage": {
+        "rss": 38219776,
+        "heapTotal": 11325440,
+        "heapUsed": 7114768,
+        "external": 2792754,
+        "arrayBuffers": 145939
+      },
+      "cpu": {
+        "user": 35353,
+        "system": 34568
+      },
+      "loopDelay": null
+    },
+    {
+      "elapsedMs": 9986,
+      "rss": 90361856,
+      "usage": {
+        "rss": 90361856,
+        "heapTotal": 47763456,
+        "heapUsed": 19866256,
+        "external": 2793519,
+        "arrayBuffers": 212200
+      },
+      "cpu": {
+        "user": 3077437,
+        "system": 313874
+      },
+      "loopDelay": {
+        "p99Ms": 37.978111,
+        "maxMs": 102.760447,
+        "resolutionMs": 20
+      }
+    },
+    {
+      "elapsedMs": 20183,
+      "rss": 204386304,
+      "usage": {
+        "rss": 204386304,
+        "heapTotal": 157560832,
+        "heapUsed": 56992320,
+        "external": 2803719,
+        "arrayBuffers": 220240
+      },
+      "cpu": {
+        "user": 9852527,
+        "system": 1121113
+      },
+      "loopDelay": {
+        "p99Ms": 206.438399,
+        "maxMs": 321.650687,
+        "resolutionMs": 20
+      }
+    },
+    {
+      "elapsedMs": 30661,
+      "rss": 212078592,
+      "usage": {
+        "rss": 212078592,
+        "heapTotal": 165322752,
+        "heapUsed": 32634816,
+        "external": 2806432,
+        "arrayBuffers": 225113
+      },
+      "cpu": {
+        "user": 18828847,
+        "system": 1835864
+      },
+      "loopDelay": {
+        "p99Ms": 711.983103,
+        "maxMs": 791.674879,
+        "resolutionMs": 20
+      }
+    }
+  ],
+  "failure": "p95-over-1000ms",
+  "elapsedMs": 34388,
+  "achievedEventsPerSecond": 93.05571711062,
+  "p50Ms": 12,
+  "p95Ms": 1760,
+  "p99Ms": 2382,
+  "latencyIncludes": "parent submission + IPC + SQLite commit + SSE delivery to local HTTP clients",
+  "overflowBucketMs": 10001,
+  "passed": false
+}

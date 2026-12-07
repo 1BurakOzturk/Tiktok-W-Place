@@ -188,3 +188,11 @@ Başlangıç commit'i a405b9e olan koşu tamamlandı: 36.000 kabul edilmiş komu
 İş yükü sınırı açıkça kaydedildi: mevcut üretici aynı kırmızı/mavi deseni tekrar ediyor; 32.928 işlem aynı renge yeniden boyama. Bu kabul edilmiş işlem/akış testidir; her olayda gerçekten renk değiştiren uzun koşu iddiası değildir. İlk dakikalardaki eşzamanlı kısa test/kurulum işlemleri de raporda belirtildi. 24 saat ve hedef barındırma doğrulaması bekliyor.
 
 Kurulum bağımsız kontrolünde yazılamayan varsayılan npm cache'i yerine `/workspace/.cache/birlikte-npm` kullanılarak kilitli kurulum, 72 Node testi, gerçek site/OBS smoke'u ve `npm run dev` sağlık/HTML/persistans kontrolleri geçti; tracked dosyalar değişmedi. Tekrarlanabilir install/start talimatları ve resmî TikTok doküman alanları ortam taslağına kaydedildi. Taslak henüz yayımlanmadı; normal HTTPS denemeleri proxy CONNECT 403 almaya devam ediyor, uygunluk incelemesi tamamlanmış sayılmıyor.
+
+## Gerçek renk değişimli yük üretimi ve döngü kontrolü
+
+Üretici her tuval geçişinde renkleri tersine çeviriyor. Worker önceki/yeni değeri bağımsız karşılaştırıp changedPaintActions sayıyor; eksik değişim başarısız sonuç veriyor. Geçmiş raporlar kendi sabit desen sınırlamalarıyla korundu.
+
+Hızlandırılmış 32 sn/tek okuyucu/100 olay-sn kontrolü 3.200 kabul edilmiş gerçek değişim ve eksiksiz teslimat üretti; ancak p95 1.760 ms ile gecikme hedefinde BAŞARISIZ oldu. Ham [başarısız probe](reports/2026-12-07-canvas-100eps-probe.json) saklandı; test eşiği değiştirilmedi veya sonuç başarıya çevrilmedi. Bu hız ürünün 20 olay-sn başlangıç hedefinden yüksektir.
+
+Ardından hedefte 160 sn/100 okuyucu/20 olay-sn döngü kontrolü geçti: 3.200 kabul edilmiş gerçek piksel değişimi, 320.000 eksiksiz teslimat, 19,924 olay/sn, p95 15 ms/p99 23 ms, bekleyen yok. SQLite LAG kontrolünde aynı renge yeniden boyama 0; yeniden boyanan (1,0) koordinatında renk sırası kırmızı→mavi. [Ham hedef kontrolü](reports/2026-12-07-canvas-color-cycle.json). Bu 160 saniyelik sonuç ayrı bir 30 dakika veya 24 saat koşusu sayılmaz. 72/72 Node testi ve `git diff --check` başarılı; uygulama UI'si değişmediği için tarayıcı paketi tekrar çalıştırılmadı. Önceki rapor commit'inin CI run 47853786933 sonucu ayrıca başarılı.

@@ -14,7 +14,7 @@ Son güncelleme: 6 Aralık 2026. Bu belge tamamlanan prototipi, kalan işleri ve
 - Aşama 7b çoklu kanal, 7c dikey yayın ve 7d panelden sonraki sezon taslağı uygulandı; ilk kanal ekleme/silme dosyayla yapılır.
 - Aşama 8 hediye modeli güncel uygunluk incelemesini bekliyor; ücretli oy gücü kapalı.
 - Aşama 9a/9b PNG/GIF arşivi, koleksiyon ve inceleme arayüzü uygulandı; gerçek sezon/pilot bekliyor.
-- Aşama 10a/b/c sağlık/HTTP dayanıklılığı, yük aracı ve doğrulanmış yedek paketleri uygulandı. 10d arena ve 10e tuval patch akışı 30 dakika yerel yük/geri dönüş koşuları geçti; tuval koşusunun aynı renk yeniden boyama sınırı raporda açık. Gerçek renk değişimli tekrar, çoklu toplam uzun yük, 24 saat dayanıklılık, yayınlama ve gerçek pilot açık.
+- Aşama 10a/b/c sağlık/HTTP dayanıklılığı, yük aracı ve doğrulanmış yedek paketleri uygulandı. 10d arena ve 10e tuval patch akışı 30 dakika yerel yük/geri dönüş koşuları geçti; tuval koşusunun aynı renk yeniden boyama sınırı raporda açık. Gerçek renk değişimli 160 sn/100 bağlantı/20 olay-sn kontrolü geçti; 100 olay-sn probe gecikmede başarısız. Yeni üreticiyle uzun koşu, çoklu toplam uzun yük, 24 saat dayanıklılık, yayınlama ve gerçek pilot açık.
 - Ayrıntılı kanıtlar: [PROGRESS.md](PROGRESS.md).
 
 ## Mevcut durum
