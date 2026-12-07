@@ -51,3 +51,18 @@ Tek kanalda `DATABASE_PATH` yeni hedefi göstermelidir. Çoklu kanalda yeni `CHA
 5. Gözetimli kısa pilot; sonuçları kaydettikten sonra haftalık sezona geçiş.
 
 Henüz kamu alan adı/hosting, yedek zamanlayıcısı veya alarm hizmeti kurulmadı. Cloud kişisel önizlemesi kalıcı kamu yayını yerine geçmez.
+
+## Tekrarlanabilir yerel yük aracı
+
+```sh
+# Varsayılan: 1800 saniye, 100 izleyici, 20 olay/sn, arena
+npm run test:load
+# Aynı yük tuvalde
+npm run test:load -- 1800 100 20 canvas
+# Kısa araç kontrolü; dayanıklılık sonucu sayılmaz
+npm run test:load -- 2 100 20 arena
+```
+
+Araç her çalıştırmada `.runtime/load-*` altında ayrı SQLite ve JSON raporu oluşturur, yalnızca loopback üzerinde rastgele port açar ve TikTok'a bağlanmaz. Server ayrı çocuk süreçtir; üretici ve HTTP SSE okuyucuları ana süreçtedir. Olaylar IPC ile gerçek `Game.ingest`/SQLite yoluna girer; gecikme gönderimden yerel HTTP istemcisinin okumasına kadar ölçülür. Her istemcide içerik sürümü sırası ve toplam teslimat sayısı doğrulanır. `progress.json` 10 saniyede bir, `report.json` bitişte yazılır; eksik teslimat, reddedilen olay veya p95>1 sn sonucu başarısız yapar. En az 60 saniyelik koşuda üretilen hız hedefin %95'inin altına düşerse de başarısız olur. RSS örnekleri ayrı server sürecine aittir; istemci/üretici belleği dahil değildir. 10.001 ms ve üstü histogramın son kovasında toplanır.
+
+Bu araç tarayıcı çizimini, internet/proxy gecikmesini, gerçek TikTok'u, yavaş istemcilerin tüm davranışlarını veya çoklu kanal toplam kapasitesini ölçmez. Başarılı tek bir koşu üretim kapasitesi garantisi değildir. Uzun testte ilerleme dosyası durursa süreç ve ortam bağlantısını kontrol edin; tamamlanmış rapor olmadan başarı ilan etmeyin. Test SQLite'ını üretim veri yoluna taşımayın; inceleme bitince ilgili test dizini silinebilir.

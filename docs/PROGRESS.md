@@ -126,3 +126,9 @@ Son doğrulama: `npm test` 56/56, `npm run test:ui` 10/10 başarılı; demo yeni
 100 eşzamanlı SSE istemcisine gerçek HTTP üzerinden aynı güncelleme ulaştı; 101. bağlantı reddedildi ve ayrılan bağlantının kontenjanı geri açıldı. Bu kısa kapasite kontrolü 30 dakikalık yük veya 24 saat dayanıklılık testi yerine geçmez. İşletim taslağı eklendi; gerçek HTTPS, barındırma, alarm ve yedek zamanlayıcısı kurulmuş değildir.
 
 Doğrulama: 59/59 Node testi ve 10/10 tarayıcı testi başarılı; `git diff --check` temiz. Kasıtlı HTTP hata senaryosundaki sabit hata kaydı beklenen davranıştır. Testin tekrar ürettiği zamanlayıcı kaynaklı ekran görüntüsü değişimleri bu işlev değişikliğine dahil edilmedi.
+
+## Aşama 10b — tekrarlanabilir yük ölçüm aracı
+
+Ayrı server süreci, izole SQLite, gerçek HTTP SSE okuyucuları ve IPC olay üreticisi eklendi. İçerik sürümü sırası, teslimat sayısı, yerel p50/p95/p99, gerçek üretim hızı ve server RSS örnekleri raporlanır. Araç TikTok'a bağlanmaz ve kamu yazma API'si açmaz. Kısa 2 saniyelik kontrolde 100 istemciye 40 olay/4.000 teslimat eksiksiz ulaştı; p95 7 ms. Bu kısa sentetik sonuç 30 dakika/24 saat dayanıklılık kanıtı değildir. Arena/tuval için küçük uçtan uca araç testleri eklendi; uzun ölçüm ayrı aşamadır.
+
+Araç adımının doğrulaması: `npm test` 62/62 başarılı, `git diff --check` temiz. Bu adım uygulama UI'sini değiştirmedi; bir önceki adımın 10/10 tarayıcı doğrulaması geçerlidir. Yeni araç testleri iki modda disk üzerindeki kabul edilmiş action sayısını da kontrol etti.
