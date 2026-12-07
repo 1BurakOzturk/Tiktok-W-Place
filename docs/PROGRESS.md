@@ -180,3 +180,11 @@ Son doğrulama: 71/71 Node testi ve 11/11 tarayıcı testi başarılı; demo yen
 Gerçek HTTP üzerinden aynı anda arena kanalında 100 ve tuval kanalında 100 patch okuyucusu açıldı. Her kanal kendi 101. isteğini reddetti. İki kanalda aynı olay/kullanıcı kimlikleriyle 20'şer kabul edilmiş işlem gönderildi; toplam 4.000 güncelleme her okuyucuda doğru kanal kimliği ve içerik sürümüyle birleştirildi. Arena oyları tuval skor/piksellerine, tuval boyası arenaya geçmedi. Bu kısa yerel kapasite/izolasyon senaryosudur; iki kanalın 30 dakika sürekli yükü veya sekiz kanal kapasitesi değildir.
 
 Doğrulama: `npm test` 72/72 başarılı, `git diff --check` temiz. Uygulama kodu değişmedi; önceki patch uygulamasının 11 tarayıcı testi ve GitHub Actions run 47846920743 başarılı. Bu test hazırlanırken ayrı tek-kanal tuval yük koşusu da aynı makinede çalıştı; uzun koşu raporunda bu eşzamanlı çalışma belirtilecek.
+
+## Aşama 10e — tuval patch akışı 30 dakika yük ve geri dönüş
+
+Başlangıç commit'i a405b9e olan koşu tamamlandı: 36.000 kabul edilmiş komut/3.600.000 eksiksiz teslimat, 30 dk 7,618 sn, 19,916 olay/sn; p95 20 ms/p99 32 ms. SSE gövde sayacı 2,205 GiB. Source ve yeni dosyaya geri yüklenen SQLite bütünlüğü, 36.000 event/action, 3.072 piksel, eşit piksel içeriği ve tekrar olay reddi doğrulandı. Heap/RSS ve per-window loop grafiği üretildi ve görsel olarak incelendi. Ayrıntılı [rapor ve ham kanıtlar](reports/2026-12-07-canvas-load.md) eklendi.
+
+İş yükü sınırı açıkça kaydedildi: mevcut üretici aynı kırmızı/mavi deseni tekrar ediyor; 32.928 işlem aynı renge yeniden boyama. Bu kabul edilmiş işlem/akış testidir; her olayda gerçekten renk değiştiren uzun koşu iddiası değildir. İlk dakikalardaki eşzamanlı kısa test/kurulum işlemleri de raporda belirtildi. 24 saat ve hedef barındırma doğrulaması bekliyor.
+
+Kurulum bağımsız kontrolünde yazılamayan varsayılan npm cache'i yerine `/workspace/.cache/birlikte-npm` kullanılarak kilitli kurulum, 72 Node testi, gerçek site/OBS smoke'u ve `npm run dev` sağlık/HTML/persistans kontrolleri geçti; tracked dosyalar değişmedi. Tekrarlanabilir install/start talimatları ve resmî TikTok doküman alanları ortam taslağına kaydedildi. Taslak henüz yayımlanmadı; normal HTTPS denemeleri proxy CONNECT 403 almaya devam ediyor, uygunluk incelemesi tamamlanmış sayılmıyor.
