@@ -61,15 +61,21 @@ async function start(){
  let game;
  try{const theme=process.env.THEME_FILE?JSON.parse(await fs.readFile(process.env.THEME_FILE,'utf8')):(process.env.THEME_ID||'flags');game=new Game({mode:process.env.GAME_MODE||'arena',cooldown,store,theme});game.tick()}catch(error){store.close();throw error}
  const server=createServer(game);const port=Number(process.env.PORT||3000);
- server.on('error',()=>{console.error('Server listen failed; check PORT.');store.close();process.exitCode=1});
- server.on('close',()=>store.close());
- server.listen(port,'0.0.0.0',()=>console.log(`birlikte listening on ${port}; mode=${game.mode}; source=${simulate?'simulation':enabled?'tiktok':'disabled'}`));
- let connection,timer;
- if(simulate){game.status('simulating','simulation');let i=0;const run=require('node:crypto').randomUUID();timer=setInterval(()=>{i++;game.ingest({type:'chat',id:`demo-${run}-${i}`,userId:`demo-user-${run}-${i}`,text:game.mode==='arena'?`!vote ${game.theme.options[i%game.theme.options.length].id}`:`!paint ${i%64} ${Math.floor(i/64)%48} red`})},2000);}
- if(enabled)connection=await require('./tiktok.cjs').connectTikTok(game,process.env.TIKTOK_USERNAME);
- let stopping=false;
- const stop=()=>{if(stopping)return;stopping=true;clearInterval(timer);connection?.disconnect();server.close();server.closeAllConnections();};
+ let connection,timer,stopping=false;
+ const stop=()=>{if(stopping)return;stopping=true;clearInterval(timer);connection?.disconnect();server.close();server.closeAllConnections()};
+ server.once('close',()=>store.close());
  process.once('SIGTERM',stop);process.once('SIGINT',stop);
+ try{
+  await new Promise((resolve,reject)=>{
+   server.once('error',reject);
+   server.listen(port,'0.0.0.0',()=>{server.off('error',reject);resolve()});
+  });
+  server.on('error',()=>{console.error('Server failed; stopping.');process.exitCode=1;stop()});
+  if(stopping)return;
+  console.log(`birlikte listening on ${server.address().port}; mode=${game.mode}; source=${simulate?'simulation':enabled?'tiktok':'disabled'}`);
+  if(simulate){game.status('simulating','simulation');let i=0;const run=require('node:crypto').randomUUID();timer=setInterval(()=>{i++;game.ingest({type:'chat',id:`demo-${run}-${i}`,userId:`demo-user-${run}-${i}`,text:game.mode==='arena'?`!vote ${game.theme.options[i%game.theme.options.length].id}`:`!paint ${i%64} ${Math.floor(i/64)%48} red`})},2000);}
+  if(enabled)connection=await require('./tiktok.cjs').connectTikTok(game,process.env.TIKTOK_USERNAME);
+ }catch(error){stop();throw error}
 }
 if(require.main===module)start().catch(()=>{console.error('Server configuration invalid. See .env.example.');process.exitCode=1});
 module.exports={createServer};

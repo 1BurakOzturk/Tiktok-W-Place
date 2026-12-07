@@ -144,3 +144,11 @@ Yedek aracı doğrulaması: `npm test` 64/64 başarılı ve `git diff --check` t
 ## Gerçek cihaz ve pilot kayıt hazırlığı
 
 Pano içeriğini başka bir metin alanına yapıştırarak doğrulama, beş dilin aynı hak sınırı, fiziksel mobil/ekran okuyucu, TikTok'a geçiş, ağ dönüşü, OBS örtüşmesi, arşiv geri çekme ve kısa pilot ölçümleri için doldurulacak kabul formu eklendi. Formun tüm gerçek cihaz/hesap/operatör alanları bekliyor; bu belge testlerin yapıldığı veya üretime hazır olunduğu anlamına gelmez. Doküman değişikliği `git diff --check` ile kontrol edildi; uygulama değişmedi.
+
+## Başlangıç hatasında kaynak temizliği
+
+Tek kanallı başlangıç artık portun açılmasını bekler; simülasyon/TikTok kaynağı yalnızca başarılı listen sonrasında açılır. Port çakışmasında store kapatılıp simülasyon timer'ının açık kalması önlendi; başlatma ve kaynak kurulum hatası ortak temiz kapanıştan geçer. Gerçek çocuk süreçle dolu port testi: çıkış kodu 1, dinliyor mesajı yok, kabul edilmiş olay yok ve kapalı-store stack trace'i yok. Mevcut gerçek süreç yeniden başlatma/SQLite geri dönüş testi de geçti. Rastgele port (PORT=0) mesajı artık gerçek açılan portu bildirir.
+
+Süren arena yük ölçümü önceden açılmış bağımsız worker'da devam ediyor; bu düzeltme o worker'ın çalıştırdığı `createServer` davranışını değiştirmedi. Yük raporu koşu başlangıcındaki sürüme ait olarak kaydedilecektir.
+
+Doğrulama: 65/65 Node testi ve 10/10 tarayıcı testi başarılı; `git diff --check` temiz. Zaman kaynaklı yeniden üretilen test ekran görüntüsü bu düzeltmeye dahil edilmedi.

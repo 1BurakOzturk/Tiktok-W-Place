@@ -65,3 +65,12 @@ test('actual server startup restores its SQLite session after shutdown', {timeou
  server=launch(false);
  try{await server.ready;const restored=await (await fetch(`http://127.0.0.1:${port}/api/state`)).json();assert.deepEqual(restored.scores,state.scores);assert.equal(restored.season.startsAt,state.season.startsAt);assert.equal(restored.status,'disabled');assert.equal((await fetch(`http://127.0.0.1:${port}/.runtime/server.db`)).status,404);}finally{await server.stop()}
 });
+
+test('occupied startup port exits cleanly without leaving simulation or a closed-store timer', {timeout:15000},async t=>{
+ const net=require('node:net'),{spawn}=require('node:child_process'),dir=fixture(t),file=path.join(dir,'conflict.sqlite');
+ const occupied=net.createServer();await new Promise(r=>occupied.listen(0,'0.0.0.0',r));t.after(()=>new Promise(r=>occupied.close(r)));
+ const child=spawn(process.execPath,['server/index.cjs'],{env:{...process.env,PORT:String(occupied.address().port),DATABASE_PATH:file,SESSION_ID:'port-conflict',CHANNELS_FILE:'',GAME_MODE:'arena',THEME_ID:'flags',THEME_FILE:'',COOLDOWN_MS:'60000',SIMULATE:'1',TIKTOK_ENABLED:'0'},stdio:['ignore','pipe','pipe']});
+ t.after(()=>{if(child.exitCode===null)child.kill('SIGKILL')});let stdout='',stderr='';child.stdout.on('data',b=>stdout+=b);child.stderr.on('data',b=>stderr+=b);
+ const code=await new Promise((resolve,reject)=>{child.once('error',reject);child.once('exit',resolve)});assert.equal(code,1);assert.ok(!stdout.includes('listening on'));assert.ok(stderr.includes('Server configuration invalid'));assert.ok(!stderr.includes('ERR_INVALID_STATE'));assert.ok(!stderr.includes('at Game.'));
+ const store=new GameStore(file,{session:'port-conflict'});try{assert.equal(store.db.prepare('SELECT count(*) AS n FROM events').get().n,0);assert.equal(new Game({store}).snapshot().status,'disabled')}finally{store.close()}
+});
