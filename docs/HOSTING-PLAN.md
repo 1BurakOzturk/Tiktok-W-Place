@@ -18,13 +18,13 @@ VPS kategorisi daha fazla işletim sorumluluğu getirir. Yönetilen servislerin 
 
 ## Trafik ve gerçek toplam maliyet
 
-Önceki tuval koşusunda 100 yerel web okuyucusu, hedef 20 olay/sn ve 30 dakika için **2.367.145.300 bayt SSE gövdesi** ölçüldü. Aynı trafik sürekli sürerse yaklaşık:
+Gerçek renk değişimli tuval koşusunda 100 yerel web okuyucusu, hedef 20 olay/sn ve yaklaşık 30 dakika için **2.410.379.800 bayt SSE gövdesi** ölçüldü ([rapor](reports/2026-12-07-changing-canvas-load.md)). Aynı trafik sürekli sürerse yaklaşık:
 
-- 7 günde **0,8 TB**, 30 günde **3,4 TB** gövde trafiği.
+- 7 günde **0,8 TB**, 30 günde **3,5 TB** gövde trafiği.
 - HTTP/TCP/TLS başlıkları, statik dosya/arşiv indirmeleri bu sayıya dahil değil.
 - Sıkıştırma kazancı varsayılmıyor; gerçek izleyici sayısı ve komut sıklığıyla trafik değişir.
 
-Bu, 100 TikTok izleyicisi demek değildir; sitede aynı anda 100 açık canlı bağlantı senaryosudur. Sunucu teklifinde ağ kotası ve aşım bedeli RAM kadar önemlidir. Yeni gerçek renk değişimli uzun koşunun gövde ölçümü ayrıca kaydedilecektir.
+Bu, 100 TikTok izleyicisi demek değildir; sitede aynı anda 100 açık canlı bağlantı senaryosudur. Sunucu teklifinde ağ kotası ve aşım bedeli RAM kadar önemlidir.
 
 Karşılaştırılacak toplam: aylık sunucu + IPv4 + vergi + doğrulanmış harici yedek depolaması + beklenen trafik aşımı + alan adının yıllık maliyetinin aylık payı. Alan adında ilk yıl kampanyasıyla yenileme bedeli ayrı kontrol edilir. Uygulamadaki “birlikte” tasarım adı kesin marka/alan adı kararı değildir; alan adı uygunluğu kontrol edilmedi.
 

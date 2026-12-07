@@ -1,0 +1,14 @@
+{
+  "integrity": "ok",
+  "events": 36000,
+  "actions": 36000,
+  "actualChanges": 36000,
+  "sameColorRepaints": 0,
+  "contentVersion": 36000,
+  "pixels": 3072,
+  "replayMatchesSource": true,
+  "restoredPixelsMatchSource": true,
+  "roundsCompleted": 3,
+  "duplicateReason": "duplicate",
+  "backupComplete": true
+}
