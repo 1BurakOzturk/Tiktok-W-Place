@@ -42,10 +42,11 @@ function renderOverlay(){
 }
 function rotateGuide(){guideStep++;renderOverlay()}
 renderOverlay();
-if(['http:','https:'].includes(location.protocol)){
- const stream=new EventSource(channelBase+'/api/events');
- stream.onmessage=event=>{try{state=JSON.parse(event.data);receivedAt=performance.now();renderOverlay()}catch{setText('broadcast-status',t('connectionError'))}};
+function connectOverlay(){
+ const stream=new EventSource(channelBase+'/api/events?patch=1');
+ stream.onmessage=event=>{try{state=LiveState.apply(state,JSON.parse(event.data));receivedAt=performance.now();renderOverlay()}catch{stream.close();setText('broadcast-status',t('connectionError'));setTimeout(connectOverlay,1000)}};
  stream.onerror=()=>{if(state)state.status='disconnected';setText('broadcast-status',t('offline'))};
  window.addEventListener('pagehide',()=>stream.close(),{once:true});
 }
+if(['http:','https:'].includes(location.protocol))connectOverlay();
 setInterval(rotateGuide,8000);setInterval(renderClock,1000);

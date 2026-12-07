@@ -164,3 +164,13 @@ Kaynak ve yedekten yeni dosyaya geri açılan SQLite bütünlüğü, 36.000 even
 Sonraki yük/dayanıklılık koşularında RSS'ye ek olarak heap, external/ArrayBuffer, birikimli worker CPU ve 10 saniyelik pencerelerde olay döngüsü p99/max ölçülüyor. 20 ms histogram çözünürlüğü ve pencere sınırı açıkça belgelendi. Bunlar test aracının ölçümleridir; kamu API'sine özel metrik/donanım bilgisi eklenmedi. Başlamış tuval koşusu eski araç sürümüyle devam ediyor; yeni alanlar o rapora uydurulmayacak.
 
 Doğrulama: 65/65 Node testi başarılı. Ayrı 11 saniyelik araç kontrolünde 55 olay/165 teslimat eksiksiz; ikinci periyodik örneğin gerçek heap/CPU ve sonlu loop p99/max değerleri ayrıca doğrulandı. `git diff --check` temiz. Uygulama arayüzü değişmedi; bu adımda tarayıcı paketi tekrar çalıştırılmadı.
+
+## Tuvalde büyük canlı paketlerinin düzeltilmesi
+
+İlk tam-snapshot tuval koşusu 310 saniyelik ara kayıtta 4.867 olayla yaklaşık 15,70 olay/sn üretebildi; hedef 20 idi. Daha fazla optimizasyon öncesinde bu koşu operatör tarafından erken durduruldu (çıkış 143); tamamlanmış 30 dakika veya başarı sonucu değildir. Son ara kayıt [ham kısmi kanıt](reports/2026-12-07-canvas-baseline-partial.json) olarak saklandı. Üretici/okuyucular aynı makinede olduğundan bu tek başına saf server kapasitesi ölçümü değildir; her pikselde bütün dolu tuvali tekrar taşımak somut bir paket maliyetiydi.
+
+Site/OBS için isteğe bağlı patch protokolü eklendi: ilk/yeniden bağlantıda tam snapshot, sonrasında revizyon tabanlı genel alan/piksel farkı. Parametresiz akış eski biçimini korur. Ortak reducer yanlış/eksik revizyonda yeniden eşitleme ister; tarayıcı/OBS yeni bağlantı açar. Dolu 3.072 piksellik sentetik örnekte bir boya işleminin JSON gövdesi 46.886 yerine 222 bayt oldu (%99,53 azalma); bu örnek paket karşılaştırması tüm koşunun bant genişliği veya kapasite sonucu sayılmaz.
+
+Arena/tuval olayları, geri alma/piksel silme, moderasyon, tur/sezon, gizli kullanıcı bilgisinin aktarılmaması, bozuk/sırası eksik frame, HTTP eski/yeni istemci ve yeniden bağlantı test edildi. Gerçek Chromium'da site ve OBS geçersiz ilk patch sonrası tam snapshot alıp sonraki oyu gösterdi. 100 karışık tam/patch istemcisi aynı kontenjanı paylaşıyor. Gerçek TCP'de okumayı durduran bir SSE istemcisi kapatılırken sağlıklı istemci sonraki revizyonu aldı. Yeni uzun test bu değişiklikler pushlandıktan sonra ayrı veriyle tekrar başlayacak.
+
+Son doğrulama: 71/71 Node testi ve 11/11 tarayıcı testi başarılı; demo yeniden üretildi, `git diff --check` temiz. Yeni yük raporuna SSE gövde bayt sayacı eklendikten sonra 71 Node testi yeniden geçti. Örneğin saatine bağlı ekran görüntüsü farkı bu değişikliğe dahil edilmedi.

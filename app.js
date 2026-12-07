@@ -175,13 +175,13 @@ async function connectBackend(){
     const response=await fetch('/api/channels');
     if(response.ok){const data=await response.json();if(Array.isArray(data.channels)){channelDirectory=data.channels;render(false);scheduleDirectoryRefresh();return;}}
   }catch{}}
-  const stream=new EventSource(channelBase+'/api/events');
+  const stream=new EventSource(channelBase+'/api/events?patch=1');
   stream.onmessage=e=>{try{
-    const previous=JSON.stringify(backendState?.theme),previousMode=backendState?.mode;backendState=JSON.parse(e.data);backendReceivedAt=performance.now();
+    const previous=JSON.stringify(backendState?.theme),previousMode=backendState?.mode;backendState=LiveState.apply(backendState,JSON.parse(e.data));backendReceivedAt=performance.now();
     if(channelBase&&['','#live','#arena','#canvas'].includes(location.hash))history.replaceState(null,'','#'+backendState.mode);
     if(backendState.theme){flagData=backendState.theme.options.map(o=>[o.id,o.emoji,backendState.scores[o.id]||0]);if(!flagData.some(o=>o[0]===country))country=flagData[0][0];}
     if(previous!==JSON.stringify(backendState.theme)||previousMode!==backendState.mode)render(false);else applyBackend();
-  }catch{}};
+  }catch{stream.close();backendState={...backendState,status:'disconnected'};applyBackend();setTimeout(connectBackend,1000)}};
   stream.onerror=()=>{backendState={...backendState,status:'disconnected'};applyBackend()};
 }
 let toastTimer;

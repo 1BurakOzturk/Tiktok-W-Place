@@ -298,6 +298,35 @@ if(typeof module!=='undefined')module.exports={LOCALES,MESSAGES};
 </script><script>// Shared base artwork renderer for the website and broadcast view.
 function paint(canvas,variant=0){const x=canvas.getContext('2d');const colors={sky:'#c8dfe0',water:'#628ca6',mount:'#80977a',dark:'#48664e',light:'#e9e8cb'};x.fillStyle=colors.sky;x.fillRect(0,0,64,48);x.fillStyle='#f6e9a8';x.fillRect(45,6,7,7);for(let col=0;col<64;col++){let h=Math.round(11+Math.sin(col*.16+variant)*6+Math.cos(col*.33)*3);x.fillStyle=colors.mount;x.fillRect(col,25-h,1,h);let h2=Math.round(7+Math.sin(col*.22+2)*5);x.fillStyle=colors.dark;x.fillRect(col,30-h2,1,h2);x.fillStyle=colors.water;x.fillRect(col,30,1,18);if(col%7<3){x.fillStyle='#a3b9bb';x.fillRect(col,33+(col%9),3,1)}}x.fillStyle='#81925d';x.fillRect(0,40,20,8);x.fillRect(51,39,13,9);x.fillStyle='#d6b187';x.fillRect(11,26,10,9);x.fillStyle='#b36650';for(let i=0;i<7;i++)x.fillRect(9+i,26-i,14-2*i,1);x.fillStyle='#3b524c';x.fillRect(14,29,3,6);x.fillStyle='#f0d47b';x.fillRect(18,29,2,2);for(let i=0;i<5;i++){let cx=4+i*13,cy=29+(i%2)*10;x.fillStyle='#344e43';x.fillRect(cx,cy,1,7);x.fillStyle='#557953';x.fillRect(cx-2,cy,5,4);x.fillRect(cx-1,cy-2,3,2)}}
 if(typeof module!=='undefined'&&module.exports)module.exports={paint};
+</script><script>/* Optional SSE patch protocol. Initial/reconnected clients always receive a full snapshot. */
+(function(root){
+ const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+ const safeKey=key=>!['__proto__','prototype','constructor','pixels','revision'].includes(key);
+ const pixelKey=key=>{if(!/^\d{1,2},\d{1,2}$/.test(key))return false;const [x,y]=key.split(',').map(Number);return x<64&&y<48};
+ function encode(previous,next){
+  if(!previous||previous.mode!==next.mode||previous.revision>=next.revision)return next;
+  const changes={},removed=[],set={},remove=[];
+  for(const key of Object.keys(next))if(key!=='pixels'&&key!=='revision'&&JSON.stringify(next[key])!==JSON.stringify(previous[key]))changes[key]=next[key];
+  for(const key of Object.keys(previous))if(key!=='pixels'&&key!=='revision'&&!Object.hasOwn(next,key))removed.push(key);
+  for(const [key,color] of Object.entries(next.pixels||{}))if(previous.pixels?.[key]!==color)set[key]=color;
+  for(const key of Object.keys(previous.pixels||{}))if(!Object.hasOwn(next.pixels||{},key))remove.push(key);
+  return {type:'state-patch',baseRevision:previous.revision,revision:next.revision,changes,removed,pixels:{set,remove}};
+ }
+ function apply(previous,frame){
+  if(!record(frame))throw Error('Invalid state frame');
+  if(frame.type!=='state-patch'){
+   if(!Number.isSafeInteger(frame.revision)||frame.revision<0||!record(frame.pixels)||!record(frame.season))throw Error('Invalid state snapshot');
+   return frame;
+  }
+  if(!previous||frame.baseRevision!==previous.revision||!Number.isSafeInteger(frame.revision)||frame.revision<=frame.baseRevision||!record(frame.changes)||!Array.isArray(frame.removed)||!record(frame.pixels)||!record(frame.pixels.set)||!Array.isArray(frame.pixels.remove))throw Error('State resynchronization required');
+  if(Object.keys(frame.changes).some(key=>!safeKey(key))||frame.removed.some(key=>typeof key!=='string'||!safeKey(key))||frame.pixels.remove.some(key=>typeof key!=='string'||!pixelKey(key))||Object.entries(frame.pixels.set).some(([key,color])=>!pixelKey(key)||typeof color!=='string'||color.length>32))throw Error('Invalid state patch');
+  // Reuse the current pixel map so a single-pixel update does not copy the whole canvas.
+  const next={...previous,...frame.changes,revision:frame.revision};for(const key of frame.removed)delete next[key];
+  for(const key of frame.pixels.remove)delete next.pixels[key];
+  Object.assign(next.pixels,frame.pixels.set);return next;
+ }
+ const api={encode,apply};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.LiveState=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
 </script><script>const channelBase=location.pathname.match(/^\/c\/[a-z][a-z0-9-]{0,31}(?=\/)/)?.[0]||'';
 const main = document.querySelector('main');
 let backendState=null;
@@ -475,13 +504,13 @@ async function connectBackend(){
     const response=await fetch('/api/channels');
     if(response.ok){const data=await response.json();if(Array.isArray(data.channels)){channelDirectory=data.channels;render(false);scheduleDirectoryRefresh();return;}}
   }catch{}}
-  const stream=new EventSource(channelBase+'/api/events');
+  const stream=new EventSource(channelBase+'/api/events?patch=1');
   stream.onmessage=e=>{try{
-    const previous=JSON.stringify(backendState?.theme),previousMode=backendState?.mode;backendState=JSON.parse(e.data);backendReceivedAt=performance.now();
+    const previous=JSON.stringify(backendState?.theme),previousMode=backendState?.mode;backendState=LiveState.apply(backendState,JSON.parse(e.data));backendReceivedAt=performance.now();
     if(channelBase&&['','#live','#arena','#canvas'].includes(location.hash))history.replaceState(null,'','#'+backendState.mode);
     if(backendState.theme){flagData=backendState.theme.options.map(o=>[o.id,o.emoji,backendState.scores[o.id]||0]);if(!flagData.some(o=>o[0]===country))country=flagData[0][0];}
     if(previous!==JSON.stringify(backendState.theme)||previousMode!==backendState.mode)render(false);else applyBackend();
-  }catch{}};
+  }catch{stream.close();backendState={...backendState,status:'disconnected'};applyBackend();setTimeout(connectBackend,1000)}};
   stream.onerror=()=>{backendState={...backendState,status:'disconnected'};applyBackend()};
 }
 let toastTimer;

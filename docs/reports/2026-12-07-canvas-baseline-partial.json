@@ -1,0 +1,150 @@
+{
+  "status": "stopped-early",
+  "reason": "Full snapshot stream did not sustain the target producer rate; stopped for protocol optimization. Not a completed 30-minute run.",
+  "sourceCommit": "8fb901e6803528f26ec2a8ae686970fd28e299e9",
+  "approximateEventsPerSecond": 15.698632699732604,
+  "progress": {
+    "startedAt": "2026-12-07T14:40:50.757Z",
+    "mode": "canvas",
+    "seconds": 1800,
+    "viewers": 100,
+    "eventsPerSecond": 20,
+    "sent": 4867,
+    "accepted": 4866,
+    "received": 486600,
+    "expectedDeliveries": 486700,
+    "pending": 1,
+    "peakWorkerRssBytes": 203706368,
+    "memorySamples": [
+      {
+        "elapsedMs": 0,
+        "rss": 37801984
+      },
+      {
+        "elapsedMs": 9898,
+        "rss": 56524800
+      },
+      {
+        "elapsedMs": 19899,
+        "rss": 57671680
+      },
+      {
+        "elapsedMs": 29899,
+        "rss": 65798144
+      },
+      {
+        "elapsedMs": 39916,
+        "rss": 67084288
+      },
+      {
+        "elapsedMs": 49901,
+        "rss": 82182144
+      },
+      {
+        "elapsedMs": 59901,
+        "rss": 84238336
+      },
+      {
+        "elapsedMs": 69924,
+        "rss": 86241280
+      },
+      {
+        "elapsedMs": 79902,
+        "rss": 118272000
+      },
+      {
+        "elapsedMs": 89902,
+        "rss": 117637120
+      },
+      {
+        "elapsedMs": 99940,
+        "rss": 120680448
+      },
+      {
+        "elapsedMs": 109936,
+        "rss": 120266752
+      },
+      {
+        "elapsedMs": 119908,
+        "rss": 120356864
+      },
+      {
+        "elapsedMs": 129953,
+        "rss": 121483264
+      },
+      {
+        "elapsedMs": 139921,
+        "rss": 173195264
+      },
+      {
+        "elapsedMs": 149965,
+        "rss": 196628480
+      },
+      {
+        "elapsedMs": 159981,
+        "rss": 203706368
+      },
+      {
+        "elapsedMs": 169969,
+        "rss": 196988928
+      },
+      {
+        "elapsedMs": 179934,
+        "rss": 201576448
+      },
+      {
+        "elapsedMs": 189973,
+        "rss": 196141056
+      },
+      {
+        "elapsedMs": 199950,
+        "rss": 194789376
+      },
+      {
+        "elapsedMs": 210002,
+        "rss": 190951424
+      },
+      {
+        "elapsedMs": 220008,
+        "rss": 186818560
+      },
+      {
+        "elapsedMs": 230017,
+        "rss": 189534208
+      },
+      {
+        "elapsedMs": 239989,
+        "rss": 189825024
+      },
+      {
+        "elapsedMs": 250000,
+        "rss": 198045696
+      },
+      {
+        "elapsedMs": 259997,
+        "rss": 198111232
+      },
+      {
+        "elapsedMs": 269990,
+        "rss": 196894720
+      },
+      {
+        "elapsedMs": 280020,
+        "rss": 195940352
+      },
+      {
+        "elapsedMs": 289971,
+        "rss": 189480960
+      },
+      {
+        "elapsedMs": 299982,
+        "rss": 196128768
+      },
+      {
+        "elapsedMs": 310027,
+        "rss": 192290816
+      }
+    ],
+    "failure": null
+  }
+}

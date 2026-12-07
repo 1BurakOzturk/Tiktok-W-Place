@@ -13,12 +13,12 @@ if(process.argv[2]==='--worker'){
  process.on('disconnect',()=>process.exit());server.listen(0,'127.0.0.1',()=>process.send({port:server.address().port,...sample()}));
 }else main().catch(error=>{console.error(error.message);process.exitCode=1});
 async function main(){
- const {fork}=require('node:child_process');
+ const {fork}=require('node:child_process'),{apply}=require('../live-state.js');
  const seconds=Number(process.argv[2]||1800),viewers=Number(process.argv[3]||100),rate=Number(process.argv[4]||20),mode=process.argv[5]||'arena';
  if(!Number.isInteger(seconds)||seconds<1||seconds>86400||!Number.isInteger(viewers)||viewers<1||viewers>100||!Number.isInteger(rate)||rate<1||rate>100||!['arena','canvas'].includes(mode))throw Error('Usage: node scripts/load-test.cjs SECONDS(1..86400) VIEWERS(1..100) EVENTS_PER_SEC(1..100) arena|canvas');
  fs.mkdirSync(path.resolve('.runtime'),{recursive:true});const dir=fs.mkdtempSync(path.resolve('.runtime/load-'));console.log('Load artifacts: '+dir);
  const child=fork(__filename,['--worker',path.join(dir,'load.sqlite'),mode],{stdio:['ignore','inherit','inherit','ipc']});
- let failure=null,sent=0,accepted=0,received=0,peakRss=0,start=0,unexpectedExit=false;
+ let failure=null,sent=0,accepted=0,received=0,receivedBodyBytes=0,peakRss=0,start=0,unexpectedExit=false;
  const streams=[],pending=new Map(),histogram=new Uint32Array(10002),memory=[];
  const fail=reason=>{failure??=reason};
  child.on('error',()=>fail('worker-error'));child.on('exit',()=>{unexpectedExit=true;if(sent<seconds*rate||pending.size)fail('worker-exited')});
@@ -28,19 +28,19 @@ async function main(){
   if(message.memory){peakRss=Math.max(peakRss,message.memory);memory.push({elapsedMs:start?Date.now()-start:0,rss:message.memory,usage:message.usage,cpu:message.cpu,loopDelay:message.loopDelay})}
  });
  const startedAt=new Date().toISOString();let progressTimer,producer;
- const snapshot=()=>({startedAt,mode,seconds,viewers,eventsPerSecond:rate,sent,accepted,received,expectedDeliveries:sent*viewers,pending:pending.size,peakWorkerRssBytes:peakRss,memorySamples:memory,failure});
+ const snapshot=()=>({startedAt,mode,seconds,viewers,eventsPerSecond:rate,sent,accepted,received,receivedBodyBytes,expectedDeliveries:sent*viewers,pending:pending.size,peakWorkerRssBytes:peakRss,memorySamples:memory,failure});
  const save=(name,value)=>{const destination=path.join(dir,name);fs.writeFileSync(destination+'.tmp',JSON.stringify(value,null,2));fs.renameSync(destination+'.tmp',destination)};
  try{
   const port=await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Worker startup timeout')),10000);child.on('message',m=>{if(m.port){clearTimeout(timer);resolve(m.port)}});child.once('error',reject)});
   const base='http://127.0.0.1:'+port;
   async function connect(){return new Promise((resolve,reject)=>{
-   let buffer='',last=0,initialized=false;
-   const req=http.get(base+'/api/events',res=>{
+   let buffer='',last=0,initialized=false,current=null;
+   const req=http.get(base+'/api/events?patch=1',res=>{
     if(res.statusCode!==200){res.resume();return reject(Error('SSE refused'))}
     res.setEncoding('utf8');res.on('data',chunk=>{
-     buffer+=chunk;if(buffer.length>2e6){fail('client-buffer-limit');req.destroy();return}
+     receivedBodyBytes+=Buffer.byteLength(chunk);buffer+=chunk;if(buffer.length>2e6){fail('client-buffer-limit');req.destroy();return}
      let at;while((at=buffer.indexOf('\n\n'))!==-1){const frame=buffer.slice(0,at);buffer=buffer.slice(at+2);if(!frame.startsWith('data: '))continue;
-      let state;try{state=JSON.parse(frame.slice(6))}catch{fail('invalid-frame');continue}
+      let state;try{state=apply(current,JSON.parse(frame.slice(6)));current=state}catch{fail('invalid-frame');continue}
       const seq=state.contentVersion||0;if(!initialized){initialized=true;last=seq;resolve();continue}
       if(seq===last)continue;if(seq!==last+1)fail('missed-or-reordered-update');last=seq;
       const item=pending.get(seq);if(!item){fail('unexpected-update');continue}
