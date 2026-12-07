@@ -66,3 +66,16 @@ npm run test:load -- 2 100 20 arena
 Araç her çalıştırmada `.runtime/load-*` altında ayrı SQLite ve JSON raporu oluşturur, yalnızca loopback üzerinde rastgele port açar ve TikTok'a bağlanmaz. Server ayrı çocuk süreçtir; üretici ve HTTP SSE okuyucuları ana süreçtedir. Olaylar IPC ile gerçek `Game.ingest`/SQLite yoluna girer; gecikme gönderimden yerel HTTP istemcisinin okumasına kadar ölçülür. Her istemcide içerik sürümü sırası ve toplam teslimat sayısı doğrulanır. `progress.json` 10 saniyede bir, `report.json` bitişte yazılır; eksik teslimat, reddedilen olay veya p95>1 sn sonucu başarısız yapar. En az 60 saniyelik koşuda üretilen hız hedefin %95'inin altına düşerse de başarısız olur. RSS örnekleri ayrı server sürecine aittir; istemci/üretici belleği dahil değildir. 10.001 ms ve üstü histogramın son kovasında toplanır.
 
 Bu araç tarayıcı çizimini, internet/proxy gecikmesini, gerçek TikTok'u, yavaş istemcilerin tüm davranışlarını veya çoklu kanal toplam kapasitesini ölçmez. Başarılı tek bir koşu üretim kapasitesi garantisi değildir. Uzun testte ilerleme dosyası durursa süreç ve ortam bağlantısını kontrol edin; tamamlanmış rapor olmadan başarı ilan etmeyin. Test SQLite'ını üretim veri yoluna taşımayın; inceleme bitince ilgili test dizini silinebilir.
+
+## Tüm kanalları tek çalıştırmada yedekleme
+
+```sh
+node scripts/backup-all.cjs --single .runtime/game.sqlite .runtime/backups
+node scripts/backup-all.cjs --channels .runtime/channels .runtime/backups
+```
+
+Her çağrı yeni ve özel izinli `backup-*` dizini oluşturur. Çoklu kipte dizindeki 1–8 geçerli kanal `.sqlite` dosyası alınır; WAL/SHM ve alt dizinler kaynak olarak kullanılmaz. `.sqlite` adlı symlink/dizin veya geçersiz kanal dosya adı reddedilir. Her veritabanı SQLite yedek komutundan geçirilir, kopyası `integrity_check` ile açılır ve sınırlı bellekle SHA-256 özeti hesaplanır. `manifest.json` dosya boyutlarını, özetleri ve başlangıç/bitiş zamanını tutar.
+
+Yalnızca `complete: true` manifesti olan paket tamamlanmıştır. Hata halinde eksik paket inceleme için bırakılır, komut sıfır dışı kodla çıkar. Her veritabanı kendi içinde tutarlıdır; farklı kanallar aynı anda alınmadığından paket kanallar arasında atomik bir anlık görüntü değildir. Kaynak oyun süreçlerini kapatmak gerekmez; geri yükleme için süreçleri durdurmak gerekir. Çoklu geri yüklemede manifestteki adları koruyun ve her dosyayı mevcut `database.cjs restore` komutuyla yeni veri dizinine açın. Tekli kipin dosyası `game.sqlite` adını alır.
+
+Bu komut zamanlayıcı veya harici kopyalama kurmaz, eski yedekleri silmez. Barındırma seçilince servis zamanlayıcısının bu komutun çıkış kodunu ve manifestini kontrol etmesi, harici şifreli kopyayı doğrulaması ve kararlaştırılan saklama politikasını uygulaması gerekir.

@@ -132,3 +132,11 @@ Doğrulama: 59/59 Node testi ve 10/10 tarayıcı testi başarılı; `git diff --
 Ayrı server süreci, izole SQLite, gerçek HTTP SSE okuyucuları ve IPC olay üreticisi eklendi. İçerik sürümü sırası, teslimat sayısı, yerel p50/p95/p99, gerçek üretim hızı ve server RSS örnekleri raporlanır. Araç TikTok'a bağlanmaz ve kamu yazma API'si açmaz. Kısa 2 saniyelik kontrolde 100 istemciye 40 olay/4.000 teslimat eksiksiz ulaştı; p95 7 ms. Bu kısa sentetik sonuç 30 dakika/24 saat dayanıklılık kanıtı değildir. Arena/tuval için küçük uçtan uca araç testleri eklendi; uzun ölçüm ayrı aşamadır.
 
 Araç adımının doğrulaması: `npm test` 62/62 başarılı, `git diff --check` temiz. Bu adım uygulama UI'sini değiştirmedi; bir önceki adımın 10/10 tarayıcı doğrulaması geçerlidir. Yeni araç testleri iki modda disk üzerindeki kabul edilmiş action sayısını da kontrol etti.
+
+## Aşama 10c — tek/çoklu kanal yedek paketi
+
+Tek komutla her kaynak için SQLite tutarlı kopyası, kopya bütünlük kontrolü, sınırlı bellekle SHA-256, özel dosya izinleri ve tamamlanma manifesti üreten araç eklendi. Yedekler yeni dizine yazılır; eksik paket başarı diye sunulmaz. Kanallar arası ortak atomik zaman noktası iddiası yoktur. Testler açık kaynak bağlantıları varken iki kanalın yedeğini, kopyadan skor/tekrar olay korumasını, tekli kipi, hatalı kaynak/eksik manifesti ve geçersiz dosya girdisini doğruladı. Zamanlama/harici şifreli kopya barındırma seçimine bağlıdır; kurulduğu iddia edilmez.
+
+30 dakikalık arena yük ölçümü ayrı test verisinde sürüyor; bu geliştirme sırasında aynı makinede kısa Node testleri de çalıştığından sonuç değerlendirmesinde bu eşzamanlı çalışma belirtilecektir. Ara kontrol (~100 saniye): 1.991 olay/199.100 teslimat, bekleyen yok, raporlanan hata yok. Bu bir final dayanıklılık sonucu değildir.
+
+Yedek aracı doğrulaması: `npm test` 64/64 başarılı ve `git diff --check` temiz. UI değişmediği için bu adımda tarayıcı paketi tekrar çalıştırılmadı.
