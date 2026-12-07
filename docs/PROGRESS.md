@@ -174,3 +174,9 @@ Site/OBS için isteğe bağlı patch protokolü eklendi: ilk/yeniden bağlantıd
 Arena/tuval olayları, geri alma/piksel silme, moderasyon, tur/sezon, gizli kullanıcı bilgisinin aktarılmaması, bozuk/sırası eksik frame, HTTP eski/yeni istemci ve yeniden bağlantı test edildi. Gerçek Chromium'da site ve OBS geçersiz ilk patch sonrası tam snapshot alıp sonraki oyu gösterdi. 100 karışık tam/patch istemcisi aynı kontenjanı paylaşıyor. Gerçek TCP'de okumayı durduran bir SSE istemcisi kapatılırken sağlıklı istemci sonraki revizyonu aldı. Yeni uzun test bu değişiklikler pushlandıktan sonra ayrı veriyle tekrar başlayacak.
 
 Son doğrulama: 71/71 Node testi ve 11/11 tarayıcı testi başarılı; demo yeniden üretildi, `git diff --check` temiz. Yeni yük raporuna SSE gövde bayt sayacı eklendikten sonra 71 Node testi yeniden geçti. Örneğin saatine bağlı ekran görüntüsü farkı bu değişikliğe dahil edilmedi.
+
+## İki kanalda ortak patch kapasitesi ve izolasyon kontrolü
+
+Gerçek HTTP üzerinden aynı anda arena kanalında 100 ve tuval kanalında 100 patch okuyucusu açıldı. Her kanal kendi 101. isteğini reddetti. İki kanalda aynı olay/kullanıcı kimlikleriyle 20'şer kabul edilmiş işlem gönderildi; toplam 4.000 güncelleme her okuyucuda doğru kanal kimliği ve içerik sürümüyle birleştirildi. Arena oyları tuval skor/piksellerine, tuval boyası arenaya geçmedi. Bu kısa yerel kapasite/izolasyon senaryosudur; iki kanalın 30 dakika sürekli yükü veya sekiz kanal kapasitesi değildir.
+
+Doğrulama: `npm test` 72/72 başarılı, `git diff --check` temiz. Uygulama kodu değişmedi; önceki patch uygulamasının 11 tarayıcı testi ve GitHub Actions run 47846920743 başarılı. Bu test hazırlanırken ayrı tek-kanal tuval yük koşusu da aynı makinede çalıştı; uzun koşu raporunda bu eşzamanlı çalışma belirtilecek.

@@ -24,3 +24,25 @@ test('channel routes isolate state, event IDs, moderation, cookies and SSE',asyn
 test('TikTok channels require an explicit runtime opt-in',()=>{
  const x=config();x.channels[0].source='tiktok';x.channels[0].username='fixture_account';assert.throws(()=>createChannelServer(x),/TIKTOK_ENABLED/);
 });
+
+test('two channels independently serve 100 patch viewers and keep identical event IDs isolated',{timeout:20000},async t=>{
+ const {apply}=require('../live-state.js'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'birlikte-patch-channels-')),setup=config();setup.channels[1].id='canvas';setup.channels[1].mode='canvas';
+ const server=createChannelServer(setup,{dataDir:dir});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port,controllers=[];
+ async function open(id){
+  const controller=new AbortController();controllers.push(controller);const response=await fetch(base+'/c/'+id+'/api/events?patch=1',{signal:controller.signal});assert.equal(response.status,200);
+  const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='',state=null;
+  async function read(){while(true){const at=buffer.indexOf('\n\n');if(at>=0){const part=buffer.slice(0,at);buffer=buffer.slice(at+2);if(!part.startsWith('data: '))continue;const frame=JSON.parse(part.slice(6));state=apply(state,frame);return {frame,state}}const chunk=await reader.read();if(chunk.done)throw Error('Unexpected stream end');buffer+=decoder.decode(chunk.value,{stream:true})}}
+  const initial=await read();assert.equal(initial.state.channel.id,id);assert.equal(initial.frame.type,undefined);return {id,read};
+ }
+ try{
+  const streams=await Promise.all(Array.from({length:200},(_,i)=>open(i<100?'flags':'canvas')));
+  assert.equal((await fetch(base+'/c/flags/api/events?patch=1')).status,503);assert.equal((await fetch(base+'/c/canvas/api/events')).status,503);
+  for(let i=0;i<20;i++){
+   const common={type:'chat',id:'shared-'+i,userId:'viewer-'+i};
+   assert.equal(server.channels.get('flags').game.ingest({...common,text:'!vote tr'}).accepted,true);
+   assert.equal(server.channels.get('canvas').game.ingest({...common,text:`!paint ${i} 1 red`}).accepted,true);
+   const frames=await Promise.all(streams.map(async stream=>({id:stream.id,...await stream.read()})));
+   for(const {id,frame,state} of frames){assert.equal(frame.type,'state-patch');assert.equal(state.channel.id,id);assert.equal(state.contentVersion,i+1);if(id==='flags'){assert.equal(state.scores.tr,i+1);assert.deepEqual(state.pixels,{})}else{assert.equal(state.scores.tr,undefined);assert.ok(Object.values(state.scores).every(value=>value===0));assert.equal(state.pixels[`${i},1`],'red');assert.equal(Object.keys(state.pixels).length,i+1)}}
+  }
+ }finally{for(const controller of controllers)controller.abort();server.closeAllConnections();await new Promise(r=>server.close(r));fs.rmSync(dir,{recursive:true,force:true})}
+});
