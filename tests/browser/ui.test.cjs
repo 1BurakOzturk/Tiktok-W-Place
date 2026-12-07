@@ -76,3 +76,22 @@ test('responsive languages, real clipboard paths, fallback and live updates', {t
   await ctx.close();assert.deepEqual(errors,[]);console.log(`${routeChecks} route/viewport checks; clipboard, persistence, command tester and SSE checks passed.`);
  }finally{await browser?.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 });
+
+test('downloaded standalone demo works offline and writes the actual clipboard from file URLs',{timeout:30000},async t=>{
+ const path=require('node:path'),{pathToFileURL}=require('node:url');const server=createServer(new Game());await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
+ try{
+  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined),args:['--no-sandbox']});
+  const context=await browser.newContext({viewport:{width:390,height:844},locale:'tr-TR',reducedMotion:'reduce'});await context.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}));const page=await context.newPage(),errors=[],network=[];
+  page.on('pageerror',error=>errors.push(error.message));page.on('request',request=>{if(/^https?:/.test(request.url()))network.push(request.url())});const file=pathToFileURL(path.resolve('design/birlikte-demo.html')).href;
+  try{await page.goto(file+'#arena')}catch(error){
+   // Managed local Chrome may forbid file URLs. CI must still execute this check.
+   if(process.env.GITHUB_ACTIONS==='true'||!error.message.includes('ERR_BLOCKED_BY_ADMINISTRATOR'))throw error;
+   t.skip('Browser administration blocks file URLs locally; this test remains required in GitHub Actions');return;
+  }
+  await page.selectOption('#language','tr');await page.locator('[data-country="br"]').click();
+  const readContext=await browser.newContext({permissions:['clipboard-read','clipboard-write']}),reader=await readContext.newPage();await reader.goto('http://127.0.0.1:'+server.address().port);await reader.bringToFront();assert.equal(await reader.evaluate(()=>navigator.clipboard.readText()),'!oy br');
+  await page.bringToFront();await page.selectOption('#language','en');await page.goto(file+'#canvas');await page.locator('[data-color="pink"]').click();await page.locator('#painting').press('ArrowRight');const expected=await page.locator('#command').textContent();await page.locator('[data-copy]').first().click();await reader.bringToFront();assert.equal(await reader.evaluate(()=>navigator.clipboard.readText()),expected);assert.ok(expected.startsWith('!paint '));assert.ok(expected.endsWith('pink'));
+  await page.bringToFront();for(const route of ['live','arena','canvas','archive']){await page.goto(file+'#'+route);await page.locator('h1').waitFor();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)}
+  await page.locator('[data-help]').first().click();await page.locator('#command-input').fill('!votar Turquía');await page.locator('#command-test button').click();assert.ok((await page.locator('#command-result').textContent()).includes('Command recognized'));assert.deepEqual(network,[]);assert.deepEqual(errors,[]);
+ }finally{await browser?.close();server.closeAllConnections();await new Promise(r=>server.close(r))}
+});
